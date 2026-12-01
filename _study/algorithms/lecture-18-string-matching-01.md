@@ -1,7 +1,7 @@
 ---
 layout: default
 date: 2026-11-25 00:57:12 +0900
-last_modified_at: 2026-11-25 16:46:01 +0900
+last_modified_at: 2026-11-29 01:51:44 +0900
 title: "Lecture 18: String Matching I"
 course: "Algorithms"
 topic: "Naive Matching, LPS, and KMP"
@@ -16,6 +16,8 @@ keywords:
 ---
 
 # Lecture 18: String Matching I
+
+[Lecture transcript](#lecture-transcript)
 
 문자열 매칭은 긴 문서 $$A$$ 안에서 짧은 패턴 $$P$$가 시작되는 위치를 찾는 문제입니다. 단순한 방법은 패턴을 한 칸씩 옮기며 처음부터 다시 비교합니다. KMP는 실패하기 직전까지 확인한 문자가 **이미 알려 준 접두사·접미사 정보**를 재사용하여 문서 포인터를 뒤로 돌리지 않습니다.
 
@@ -46,7 +48,7 @@ def naive_matching(text, pattern):
     return -1
 ~~~
 
-원문 p. 14의 의사코드는 `A[i:i+m-1]`로 적혀 있습니다. Python slice의 끝 인덱스는 포함되지 않으므로 이 표현은 길이 $$m-1$$만 잘라냅니다. 길이 $$m$$인 패턴과 비교하려면 위 코드처럼 `A[i:i+m]`을 사용해야 합니다.
+강의자료 14–15쪽의 의사코드는 `A[i:i+m-1]`로 적혀 있습니다. 이를 Python에 그대로 옮기면 마지막 글자가 빠집니다. 예를 들어 네 글자 `soar`를 찾을 때 `A[8:11]`은 `soa`이고, `A[8:12]`여야 `soar`입니다. 끝 인덱스는 포함하지 않으므로 길이 $$m$$을 비교하는 코드는 `A[i:i+m]`입니다.
 
 시작점은 최대 $$n-m+1$$개이고 한 위치에서 최대 $$m$$자를 비교합니다. 따라서 최악 시간은
 
@@ -182,7 +184,12 @@ def kmp_matching(text, pattern):
 
 LPS 전처리에서 `i`는 최대 $$m$$까지 증가하고, 실패 때 감소하는 `length`의 총량도 앞서 증가한 총량을 넘지 않습니다. 따라서 전처리는 $$O(m)$$입니다.
 
-탐색에서는 원문 p. 41처럼 잠재량을 다음과 같이 둘 수 있습니다.
+여기서 두 시간을 **곱하지 않고 더하는 이유**는 패턴 표를 문서의 시작점마다 새로 만들지 않기 때문입니다. 표는 한 번 만들고, 문서를 읽는 동안 같은 표를 계속 씁니다. 한 글자에서 여러 번 실패할 수는 있지만, 그때마다 이전에 맞춰 둔 길이 `j`가 줄어듭니다.
+
+<details markdown="block">
+<summary markdown="span">Derivation: Why the search takes linear time</summary>
+
+탐색에서는 강의자료 41쪽처럼 잠재량을 다음과 같이 둘 수 있습니다.
 
 $$
 \Phi= i+(i-j)=2i-j.
@@ -199,6 +206,8 @@ O(m)+O(n)=O(n+m)
 $$
 
 입니다. LPS 배열 때문에 추가 공간은 $$O(m)$$입니다.
+
+</details>
 
 <details markdown="block">
 <summary markdown="span">Code Walkthrough: Return every match, including overlaps</summary>
@@ -284,7 +293,12 @@ def kmp_find_all(text, pattern):
 
 String matching locates a pattern inside a longer text. The naive algorithm restarts the comparison at every candidate position and can take O(nm) time. KMP preprocesses the pattern into border information. On a mismatch, it keeps the text index and moves only the pattern index to the longest valid border. Preprocessing takes O(m), searching takes O(n), and the additional space is O(m).
 
+## Lecture Transcript
+
+[Read the reviewed automatic transcript]({{ "/assets/transcripts/study/algorithms/lecture-18-string-matching-01.html" | relative_url }}){: target="_blank" rel="noopener"}
+
 ## References
 
 - Youngwook Kim, *Algorithms — String Matching (1)*, provided lecture slides, pp. 1–47.
 - [Neo eCampus — Lecture 18: String Matching (1)](https://ecampus.kookmin.ac.kr/mod/ubfile/view.php?id=2007542){: target="_blank" rel="noopener"}
+- [Neo eCampus — Lecture 18 recording](https://ecampus.kookmin.ac.kr/mod/xncommons/view.php?id=2010686){: target="_blank" rel="noopener"}
