@@ -1,7 +1,7 @@
 ---
 layout: default
 date: 2026-10-15 15:18:00 +0900
-last_modified_at: 2026-11-25 16:46:01 +0900
+last_modified_at: 2026-12-01 23:38:13 +0900
 title: "Speech and Audio Recognition Lecture 7: Blind Source Separation"
 course: "Speech and Audio Recognition"
 topic: "Deep Clustering, PIT, Time-Domain Separation, and Unknown Source Counts"
@@ -31,6 +31,8 @@ Source PDF: <a href="{{ "/assets/pdfs/study/speech-and-audio-recognition/speech-
 > **핵심:** 딥 클러스터링(DPCL)은 같은 사람이 낸 소리 조각끼리 묶습니다. PIT는 목소리를 먼저 출력한 뒤 정답과 짝짓는 방법을 비교해 오차가 가장 작은 짝으로 학습합니다. ‘누구의 소리인지 어떻게 묶는가’와 ‘주파수 성분을 쓸지, 파형에서 특징을 직접 배울지’는 별개의 선택입니다.
 
 페이지 번호는 원본 PDF의 물리적 쪽 번호입니다. 아래 수식·작은 수치 예제·그림 해설은 이해를 위한 보충 설명입니다. 슬라이드의 범위를 벗어나거나 조건이 빠진 표현은 마지막 `Source Check`에서 구분합니다.
+
+마이크가 하나면 두 사람의 목소리가 한 신호에 겹칩니다. 마이크를 하나 더 두면 무엇이 달라질까요? 같은 목소리도 마이크마다 조금 다른 시각에 도착합니다. [8강]({{ "/study/speech-and-audio-recognition/lecture-08-multichannel-source-separation-01/" | relative_url }})에서는 듣고 싶은 방향에서 온 소리의 도착 시각을 맞춘 뒤 더합니다. 이것이 delay-and-sum 빔포밍입니다.
 
 ## 전체 흐름
 

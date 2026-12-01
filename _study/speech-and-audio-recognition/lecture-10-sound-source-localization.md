@@ -1,7 +1,7 @@
 ---
 layout: default
 date: 2026-11-25 01:02:29 +0900
-last_modified_at: 2026-11-26 16:10:35 +0900
+last_modified_at: 2026-12-01 23:38:13 +0900
 title: "Lecture 10: Sound Source Localization"
 course: "Speech and Audio Recognition"
 topic: "TDOA, GCC-PHAT, SRP, MVDR, MUSIC, and SELD"
@@ -22,6 +22,8 @@ keywords:
 Source PDF: `speech-audio-lecture-10-sound-source-localization.pdf` — *Sound Source Localization*, 안인규(Inkyu An), 30 slides.
 
 > **핵심:** Sound Source Localization(SSL)은 여러 마이크에 같은 소리가 도착한 **시간차와 위상차**를 이용해 소리가 온 방향을 찾습니다. 먼저 두 녹음이 가장 잘 겹치는 시간차를 찾을 수 있습니다. 또는 여러 후보 방향에 맞춰 녹음을 정렬한 뒤, 어느 방향에서 소리가 가장 강해지는지 비교할 수 있습니다. 더 정교한 방법은 마이크들이 함께 변하는 관계까지 이용합니다. 녹음이 충분하고 두 소리가 배열에 서로 다른 패턴을 남기면, 한 방향처럼 보이던 소리를 두 방향으로 구분할 수 있습니다. GCC-PHAT, SRP, MVDR, MUSIC은 이 접근들의 이름입니다.
+
+[앞 강의]({{ "/study/speech-and-audio-recognition/lecture-09-multichannel-source-separation-02/" | relative_url }})와 [MVDR 실습]({{ "/study/speech-and-audio-recognition/lecture-09-mvdr-lab/" | relative_url }})에서는 듣고 싶은 소리를 남기는 필터를 만들었습니다. 이번에는 질문을 뒤집습니다. **화자의 방향을 미리 알려 주지 않으면, 마이크 신호만으로 어느 쪽에서 말했는지 어떻게 알까요?** 같은 소리가 두 마이크에 도착하는 시각의 차이가 첫 단서입니다.
 
 Lecture 8에서는 목표 방향을 이미 안다고 가정해 마이크를 합치는 필터를 만들었습니다. Lecture 9에서는 목표나 잡음이 두드러진 구간을 골라 마이크 사이의 관계를 추정했습니다. 그렇다면 **필터가 사용할 방향을 녹음만으로 어떻게 찾을 수 있을까요?** 이번 강의는 두 녹음의 시간차, 후보 방향별 출력 크기, 그리고 여러 마이크에서 반복되는 공통 패턴을 차례로 이용해 이 빈칸을 채웁니다.
 

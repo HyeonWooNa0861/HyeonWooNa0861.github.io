@@ -1,7 +1,7 @@
 ---
 layout: default
 date: 2026-10-28 23:10:00 +0900
-last_modified_at: 2026-11-23 16:50:00 +0900
+last_modified_at: 2026-12-01 23:32:32 +0900
 title: "Lecture 13: Object Tracking II"
 course: "Autonomous Driving"
 topic: "Kalman Filtering, SORT, DeepSORT, and MOTA"
@@ -20,7 +20,7 @@ keywords:
 
 Source PDF: [13 Object Tracking (2).pdf]({{ "/assets/pdfs/study/autonomous-driving/lecture-13-object-tracking-02.pdf" | relative_url }})
 
-Tracking에서 같은 객체의 ID를 유지하려면 **다음 위치를 예상하는 일**과 **새 검출이 어느 객체인지를 고르는 일**을 함께 해야 합니다. 검출 box는 조금씩 흔들리고, 객체는 움직이며, 가려지면 검출 자체가 사라지기도 합니다. 이전 위치에 가장 가까운 box를 고르는 것만으로는 이런 변화를 다루기 어렵습니다.
+[12강]({{ "/study/autonomous-driving/lecture-12-object-tracking-01/" | relative_url }})에서는 먼저 한 프레임에서 차를 검출한 뒤, 다음 프레임의 어느 차에 같은 ID를 줄지 골랐습니다. 13강은 이 두 단계를 복습하고 **무엇을 기준으로 짝지을지** 다시 묻습니다. 차가 오른쪽으로 움직인다면 새 검출을 직전 위치와 비교하는 것보다, 속도를 고려해 한 프레임 뒤의 위치와 비교하는 편이 자연스럽습니다. 예측은 비교할 위치를 바꾸고, Hungarian 알고리즘은 그 위치를 바탕으로 짝을 고릅니다. 예측이 배정을 대신하는 것은 아닙니다.
 
 이 강의는 **Kalman filter로 다음 상태를 예측·보정하고, SORT로 예측 box와 현재 검출을 연결한 뒤, DeepSORT의 외형 정보로 ID 연결을 보완하는 과정**을 설명합니다. 마지막에는 MOTA로 미검출·오검출·ID 변경을 집계합니다.
 

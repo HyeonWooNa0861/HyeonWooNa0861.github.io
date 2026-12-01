@@ -1,7 +1,7 @@
 ---
 layout: default
 date: 2026-11-17 00:05:00 +0900
-last_modified_at: 2026-11-25 16:46:01 +0900
+last_modified_at: 2026-12-01 23:38:13 +0900
 title: "Lecture 9: Multi-channel Source Separation I"
 course: "Speech and Audio Recognition"
 topic: "Blind Separation, Spatial Covariance, Multichannel Wiener Filtering, and Mask-based MVDR"
@@ -28,6 +28,8 @@ Source PDF: `speech-audio-lecture-09-1.pdf` — *Multi-channel Source Separation
 한 시각과 한 주파수 칸을 고르면 마이크마다 복소 STFT 값이 하나씩 있습니다. 마이크가 $$M$$개라면 이 값 $$M$$개를 세로로 모은 것이 관측 벡터 $$\mathbf x(t,f)\in\mathbb C^{M}$$입니다. $$t$$는 시간 프레임 번호이고 $$f$$는 주파수 칸 번호입니다. 공분산과 필터는 주파수마다 따로 계산하며, 식이 길어질 때만 $$(t,f)$$를 생략합니다.
 
 같은 소리가 두 마이크에 다른 시각에 도착하면 크기뿐 아니라 **위상차**가 생깁니다(pp. 11–12). 이 채널 관계를 공분산에 모으면, DoA를 직접 주지 않아도 목표의 상대 전달 방향을 추정할 수 있습니다(pp. 15–17). MWF와 MVDR는 같은 공간 방향을 선택할 수 있지만 gain 조건이 다르며(p. 18), mask는 최종 출력을 자르는 대신 필터에 필요한 목표·잡음 통계를 추정하는 데 쓰입니다(pp. 23–24).
+
+[8강의 MVDR]({{ "/study/speech-and-audio-recognition/lecture-08-multichannel-source-separation-02/" | relative_url }})는 원하는 방향의 소리를 보존하면서 다른 소리를 줄이는 필터입니다. 그런데 화자의 방향을 잘못 짚으면 보존하려던 목소리까지 약해질 수 있습니다. 이번에는 방향을 안다고 가정하는 데서 한 걸음 더 나아갑니다. 여러 마이크에 녹음된 혼합음에서 목표 음성과 잡음의 공간적 특성을 각각 어떻게 추정할까요?
 
 ## 1. 같은 출력이라도 공간 필터를 얻는 정보가 다르다
 

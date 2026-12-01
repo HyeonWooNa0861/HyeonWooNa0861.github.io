@@ -1,0 +1,2 @@
+{%- assign note = site.study | where: "url", include.url | first -%}
+{%- if note -%}<a href="{{ note.url | relative_url | escape }}">{{ include.label | escape }}</a>{%- else -%}{{ include.label | escape }}{%- endif -%}

@@ -1,0 +1,58 @@
+# frozen_string_literal: true
+require "minitest/autorun"
+require "jekyll"
+require "nokogiri"
+
+class FinalQuizzesTest < Minitest::Test
+  def self.site
+    @site ||= begin
+      site = Jekyll::Site.new(Jekyll.configuration(
+        "source" => File.expand_path("..", __dir__), "disable_disk_cache" => true,
+        "safe" => true, "strict_front_matter" => true, "quiet" => true
+      ))
+      site.reset
+      site.read
+      site.generate
+      site.render
+      site
+    end
+  end
+
+  def test_final_review_is_the_only_study_note_linking_each_quiz
+    site = self.class.site
+    notes = site.collections.fetch("study").docs
+    %w[algorithms autonomous-driving].each do |course|
+      base = "/study/#{course}/"
+      review = base + "final-review/"
+      quiz = base + "final-quiz/"
+      page = site.pages.find { |p| p.url == quiz }
+      refute_nil page, quiz
+      html = Nokogiri::HTML(page.output)
+      assert html.at_css("a[href='#{review}']"), "quiz must link back to its review"
+      assert_equal [review], notes.select { |d| d.output.include?("href=\"#{quiz}\"") }.map(&:url)
+      catalog = Nokogiri::HTML(site.pages.find { |p| p.url == base }.output)
+      assert catalog.at_css("[aria-labelledby='final-period'] [data-note-kind='review'] a[href='#{review}']")
+      refute catalog.at_css("a[href='#{quiz}']")
+      questions = page.data.fetch("quiz_questions")
+      forms = html.css("form.quiz-item")
+      assert_equal questions.size, forms.size
+      assert forms.any? { |f| f.at_css("input[type='radio']") }
+      assert forms.any? { |f| f.at_css("textarea[required]") }
+      questions.zip(forms).each do |q, form|
+        assert form.at_css("legend").text.include?(q.fetch("prompt"))
+        box = form.at_css(".quiz-feedback[hidden]")
+        assert box && box.text.include?(q.fetch("explanation"))
+        if q["choices"]
+          answer = q.fetch("answer_index")
+          assert_kind_of Integer, answer
+          assert_includes 0...q["choices"].size, answer
+          assert_equal answer.to_s, form["data-answer"]
+          assert_equal q["choices"], form.css("label.quiz-option span").map(&:text)
+          assert_equal q["choices"][answer], box.css("p").first.text.delete_prefix("Answer: ")
+        else
+          assert box.text.include?(q.fetch("sample"))
+        end
+      end
+    end
+  end
+end

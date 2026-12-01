@@ -2,6 +2,8 @@
 # Boundaries: current midterm reviews and the post-midterm lecture handoffs.
 Algorithms:
   final_from: 12
+  final_notes:
+    - final-review
   midterm_notes:
     - midterm-review-through-greedy
   midterm_assignments:
@@ -9,6 +11,8 @@ Algorithms:
     - assignment-02-sorting-and-dynamic-programming
 Autonomous Driving:
   final_from: 12
+  final_notes:
+    - final-review
   midterm_notes:
     - adc-lab-01-two-stage-vs-one-stage
     - perception-overview

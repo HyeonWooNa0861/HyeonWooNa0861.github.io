@@ -1,0 +1,29 @@
+<link rel="stylesheet" href="{{ '/assets/css/final-quiz.css' | relative_url }}">
+<section class="final-quiz" aria-label="Practice questions">
+  <p data-score role="status" class="quiz-score">{{ page.quiz_questions.size | escape }} questions</p>
+  <noscript>Enable JavaScript to check answers and compare written responses.</noscript>
+  {% for question in page.quiz_questions %}
+  {% assign number = forloop.index %}
+  <form class="quiz-item" autocomplete="off" data-question data-answer="{{ question.answer_index | escape }}">
+    <fieldset>
+      <legend><small>{{ number | escape }} / {{ page.quiz_questions.size | escape }} · {% if question.choices %}Multiple choice{% else %}Written response{% endif %}</small>{{ question.prompt | escape }}</legend>
+      {% if question.choices %}
+      {% for choice in question.choices %}
+      <label class="quiz-option"><input type="radio" name="q{{ number | escape }}" value="{{ forloop.index0 | escape }}" required> <span>{{ choice | escape }}</span></label>
+      {% endfor %}
+      {% else %}
+      <label for="response-{{ number | escape }}">Your response</label>
+      <textarea id="response-{{ number | escape }}" rows="3" required></textarea>
+      {% endif %}
+    </fieldset>
+    <button type="submit" hidden>{% if question.choices %}Check answer{% else %}Compare answer{% endif %}</button>
+    <div class="quiz-feedback" hidden>
+      <strong data-result tabindex="-1"></strong>
+      {% if question.choices %}<p><b>Answer:</b> {{ question.choices[question.answer_index] | escape }}</p>
+      {% else %}<p><b>Sample answer:</b> {{ question.sample | escape }}</p>{% endif %}
+      <p><b>{% if question.choices %}Why:{% else %}Criteria:{% endif %}</b> {{ question.explanation | escape }}</p>
+    </div>
+  </form>
+  {% endfor %}
+</section>
+<script defer src="{{ '/assets/js/final-quiz.js' | relative_url }}"></script>
