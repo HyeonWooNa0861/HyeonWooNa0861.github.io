@@ -66,6 +66,30 @@ class StudyPeriodsTest < Minitest::Test
     end
   end
 
+  def test_transcript_attachments_belong_to_lecture_notes_not_catalogs
+    site = self.class.site
+    site.pages.select { |p| p.url.match?(%r{\A/study/(?:[^/]+/)?\z}) }.each do |page|
+      html = Nokogiri::HTML(page.output)
+      assert_empty html.css('a[href*="/assets/transcripts/study/"]'), page.url
+    end
+    referenced = site.collections.fetch("study").docs.flat_map do |doc|
+      Nokogiri::HTML(doc.output).css('a[href^="/assets/transcripts/study/"]').map { |a| a["href"] }
+    end.uniq
+    assets = Dir.chdir(ROOT) { Dir["assets/transcripts/study/**/*.html"].map { |path| "/#{path}" } }
+    # These three existing assets predate their lecture posts. Require their
+    # attachments as soon as the corresponding post is in the build.
+    pending = %w[
+      algorithms/lecture-14-minimum-spanning-tree
+      algorithms/lecture-15-single-source-shortest-path
+      autonomous-driving/lecture-15-prediction-02
+    ].filter_map do |slug|
+      next if File.file?(File.join(ROOT, "_study", "#{slug}.md"))
+      suffix = slug.start_with?("autonomous-driving/") ? "-transcript" : ""
+      "/assets/transcripts/study/#{slug}#{suffix}.html"
+    end
+    assert_equal (assets - pending).sort, referenced.sort
+  end
+
   def test_unclassified_courses_are_not_assigned_an_exam_period
     doc = catalog("cs231n")
     assert_empty doc.css('[data-study-period="midterm"], [data-study-period="final"], .study-period-legend')
