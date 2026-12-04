@@ -133,7 +133,7 @@ quiz_questions:
 
 # Algorithms: Final Quiz
 
-Practice Lecture 12–20 with multiple-choice and written-response questions. Select or write an answer before revealing feedback. These are author-created study questions, not official exam questions.
+Practice Lectures 12–20 with multiple-choice and written-response questions. Select or write an answer before revealing feedback.
 
 [Return to Algorithms Final Review]({{ "/study/algorithms/final-review/" | relative_url }})
 

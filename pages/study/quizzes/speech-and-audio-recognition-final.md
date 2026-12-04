@@ -178,7 +178,7 @@ quiz_questions:
 
 # Speech and Audio Recognition: Final Quiz
 
-Practice Lectures 6–11 with multiple-choice, numeric, and written-response questions. Numeric answers are checked with the displayed unit and a small rounding tolerance. These are author-created study questions, not official exam questions.
+Practice Lectures 6–11 with multiple-choice, numeric, and written-response questions. Numeric answers are checked with the displayed unit and a small rounding tolerance.
 
 [Back to the final review]({{ "/study/speech-and-audio-recognition/final-review/" | relative_url }})
 
