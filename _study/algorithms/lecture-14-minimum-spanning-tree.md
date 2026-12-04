@@ -1,6 +1,7 @@
 ---
 layout: default
 date: 2026-11-30 10:53:14 +0900
+last_modified_at: 2026-12-04 18:40:27 +0900
 title: "Lecture 14: Minimum Spanning Tree"
 course: "Algorithms"
 topic: "Connecting a Graph with Kruskal and Prim"
@@ -70,6 +71,11 @@ keywords:
 | CD=4 | 선택 | D가 기존 집합 밖에 있음 | 7 |
 
 정점이 4개이므로 간선 3개를 고른 시점에 끝납니다. 결과는 `{AB, BC, CD}`, 총비용은 7입니다.
+
+<figure class="study-source-figure">
+  <a href="/assets/pdfs/study/algorithms/lecture-14-minimum-spanning-tree.pdf#page=15" target="_blank" rel="noopener"><img src="/assets/images/study/algorithms/source-figures/lecture-14-p15-kruskal.png" alt="가중치가 표시된 두 그래프에서 Kruskal의 간선 선택을 비교하는 슬라이드" loading="lazy"></a>
+  <figcaption>Lecture 14, p. 15. 가중치 5인 간선의 양 끝점을 먼저 찾습니다. Kruskal은 출발점까지의 거리가 아니라 간선 자체의 비용을 비교합니다. 싼 간선이라도 양 끝이 이미 연결돼 있으면 건너뜁니다.</figcaption>
+</figure>
 
 ### 왜 서로소 집합이 필요한가
 
@@ -165,5 +171,7 @@ Union by rank와 path compression을 함께 쓰면 일련의 서로소 집합 �
 [Read the lecture transcript]({{ '/assets/transcripts/study/algorithms/lecture-14-minimum-spanning-tree.html' | relative_url }}){: target="_blank" rel="noopener"}
 
 ## Source Materials
+
+- [Lecture 14 slides (PDF)](/assets/pdfs/study/algorithms/lecture-14-minimum-spanning-tree.pdf)
 
 - [Lecture 14: Minimum Spanning Tree · eCampus recording](https://ecampus.kookmin.ac.kr/mod/xncommons/viewer.php?id=1994505){: target="_blank" rel="noopener"}

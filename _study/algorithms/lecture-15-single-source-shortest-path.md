@@ -1,6 +1,7 @@
 ---
 layout: default
 date: 2026-11-30 10:53:15 +0900
+last_modified_at: 2026-12-04 18:40:27 +0900
 title: "Lecture 15: Single-Source Shortest Path"
 course: "Algorithms"
 topic: "Relaxation with Dijkstra and Bellman-Ford"
@@ -126,6 +127,11 @@ def dijkstra(graph, source):
 
 따라서 **음수 순환이 없다는 조건만으로 Dijkstra를 사용할 수 있는 것은 아닙니다.** 음수 간선 하나만 있어도 확정 논리가 실패할 수 있습니다.
 
+<figure class="study-source-figure">
+  <a href="/assets/pdfs/study/algorithms/lecture-15-single-source-shortest-path.pdf#page=24" target="_blank" rel="noopener"><img src="/assets/images/study/algorithms/source-figures/lecture-15-p24-negative-edges.png" alt="음수 간선이 있는 그래프와 음수 순환이 있는 그래프의 차이를 다룬 슬라이드" loading="lazy"></a>
+  <figcaption>Lecture 15, p. 24. 음수 간선과 음수 순환을 구분해 보세요. 음수 간선 하나만 있어도 Dijkstra가 먼저 확정한 거리가 나중에 줄 수 있습니다. 반면 출발점에서 도달 가능한 음수 순환을 거쳐 목적지까지 갈 수 있다면, 그 순환을 한 번 더 돌 때마다 비용이 줄어 최솟값 자체가 없습니다.</figcaption>
+</figure>
+
 ## 4. Bellman–Ford: 모든 간선을 반복 완화한다
 
 Bellman–Ford는 가까운 정점을 먼저 확정하지 않습니다. 강의자료 p. 26–27처럼 `dist[s]=0`, 나머지는 무한대로 두고 모든 간선에 완화를 적용합니다. 이 전체 순회를 $$V-1$$번 반복합니다.
@@ -213,5 +219,7 @@ Dijkstra보다 느리지만 음수 간선을 처리하고, 도달 가능한 음�
 [Read the lecture transcript]({{ '/assets/transcripts/study/algorithms/lecture-15-single-source-shortest-path.html' | relative_url }}){: target="_blank" rel="noopener"}
 
 ## Source Materials
+
+- [Lecture 15 slides (PDF)](/assets/pdfs/study/algorithms/lecture-15-single-source-shortest-path.pdf)
 
 - [Lecture 15: Single-Source Shortest Path · eCampus recording](https://ecampus.kookmin.ac.kr/mod/xncommons/viewer.php?id=1996148){: target="_blank" rel="noopener"}

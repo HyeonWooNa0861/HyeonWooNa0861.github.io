@@ -1,7 +1,7 @@
 ---
 layout: default
 date: 2026-11-19 14:56:38 +0900
-last_modified_at: 2026-11-25 16:46:01 +0900
+last_modified_at: 2026-12-04 18:35:12 +0900
 title: "Speech and Audio Recognition: Lecture 9 MVDR Beamforming Lab"
 course: "Speech and Audio Recognition"
 topic: "Direction-Based and Mask-Based Beamforming"
@@ -174,6 +174,11 @@ MWF 식의 우변에는 $$\boldsymbol\Phi_S\mathbf u_r=\phi_r\tilde{\mathbf a}$$
 
 설명자료 7–8쪽은 같은 혼합음의 비교입니다. 왼쪽 막대는 **높을수록 좋은** SI-SDR(dB), 오른쪽은 **낮을수록 좋은** WER(%)입니다. 회색은 마이크 1 혼합음, 파랑은 주로 방향 기반, 초록은 oracle 마스크, 주황은 추정 마스크 활용, 빨강은 DNN 파형을 직접 사용한 경우입니다. 아래는 저장된 결과에서 비교 기준이 되는 행만 골라 정리했습니다. 전체 노트북은 재실행하지 않았습니다.
 
+<figure>
+  <a href="{{ "/assets/images/study/speech-and-audio-recognition/final-review/lecture-09-lab-p08-sisdr-wer.png" | relative_url }}" target="_blank" rel="noopener"><img src="{{ "/assets/images/study/speech-and-audio-recognition/final-review/lecture-09-lab-p08-sisdr-wer.png" | relative_url }}" alt="동일한 혼합음에서 방향 기반, oracle 마스크, 추정 마스크, 단일 채널 DNN 출력의 SI-SDR과 WER을 비교한 MVDR 실습 결과" loading="lazy"></a>
+  <figcaption>왼쪽 SI-SDR은 높을수록, 오른쪽 WER은 낮을수록 좋습니다. 색은 방향 기반, oracle 마스크, 추정 마스크, DNN 파형 직접 출력을 구분합니다. Source: <a href="{{ "/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-09-mvdr-lab-guide.pdf#page=8" | relative_url }}">Lecture 9 MVDR lab guide, p. 8</a>.</figcaption>
+</figure>
+
 | Method | SI-SDR (dB) | PESQ | STOI | WER (%) |
 |---|---:|---:|---:|---:|
 | Mixture (mic 1) | −0.16 | 1.11 | 0.66 | 30.6 |
@@ -267,8 +272,8 @@ A와 B는 한쪽을 고정하고 다른 쪽을 독립적으로 바꿉니다. 따
 ## Source Materials
 
 - <a href="https://ecampus.kookmin.ac.kr/mod/ubfile/view.php?id=2005510" target="_blank" rel="noopener">Lecture 9 MVDR lab notebook — KMU eCampus</a>
-- <a href="https://ecampus.kookmin.ac.kr/mod/ubfile/view.php?id=2005511" target="_blank" rel="noopener">Lecture 9 lab guide — KMU eCampus</a>
+- <a href="{{ "/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-09-mvdr-lab-guide.pdf" | relative_url }}">Lecture 9 MVDR lab guide PDF</a> · <a href="https://ecampus.kookmin.ac.kr/mod/ubfile/view.php?id=2005511" target="_blank" rel="noopener">KMU eCampus source</a>
 - <a href="https://huggingface.co/speechbrain/sepformer-whamr16k" target="_blank" rel="noopener">SpeechBrain SepFormer model card (WHAMR!, 16 kHz)</a>
 - <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.stft.html" target="_blank" rel="noopener">SciPy STFT reference</a>
 
-실습 원문 두 건은 eCampus 수강자 로그인이 필요합니다.
+실습 노트북 원문은 eCampus 수강자 로그인이 필요합니다.

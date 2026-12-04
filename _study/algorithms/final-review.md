@@ -1,7 +1,7 @@
 ---
 layout: default
 date: 2026-12-01 22:59:01 +0900
-last_modified_at: 2026-12-04 16:32:05 +0900
+last_modified_at: 2026-12-04 18:40:27 +0900
 title: "Algorithms: Final Review"
 course: "Algorithms"
 topic: "Comprehensive Review from Graph Basics through NP-Completeness"
@@ -77,7 +77,10 @@ Minimum Spanning Tree는 연결된 무방향 가중 그래프에서 모든 정�
 
 Kruskal은 간선 정렬과 Union-Find가 중심입니다. Prim은 priority queue와 방문 집합이 중심입니다. 두 방법 모두 cut을 가로지르는 안전한 최소 간선을 고릅니다.
 
-**원문 위치:** Lecture 14 PDF p. 13은 Kruskal의 정렬·cycle 검사 순서, p. 25는 Prim의 트리 경계 확장을 제시합니다. [Lecture 14 정식 강의 글]({{ "/study/algorithms/lecture-14-minimum-spanning-tree/" | relative_url }})에서 두 알고리즘의 연결을 이어서 확인합니다.
+<figure class="study-source-figure">
+  <a href="/assets/pdfs/study/algorithms/lecture-14-minimum-spanning-tree.pdf#page=15" target="_blank" rel="noopener"><img src="/assets/images/study/algorithms/source-figures/lecture-14-p15-kruskal.png" alt="가중치가 표시된 두 그래프에서 Kruskal의 간선 선택을 비교하는 슬라이드" loading="lazy"></a>
+  <figcaption>Lecture 14, p. 15. 가중치 5인 간선의 양 끝점을 먼저 찾습니다. Kruskal은 출발점까지의 거리가 아니라 간선 자체의 비용을 비교합니다. 싼 간선이라도 양 끝이 이미 연결돼 있으면 건너뜁니다.</figcaption>
+</figure>
 
 다음 최단 경로도 가중 그래프를 다루지만 목표가 다릅니다. MST는 모든 정점을 잇는 **전체 간선 비용**, 최단 경로는 한 출발지에서 각 목적지까지 가는 **경로 비용**을 줄입니다.
 
@@ -92,7 +95,10 @@ $$
 - **Dijkstra:** 모든 간선 가중치가 0 이상일 때 사용합니다. 아직 확정하지 않은 정점 중 거리가 가장 작은 정점을 확정합니다.
 - **Bellman–Ford:** 음수 간선을 허용합니다. 모든 간선을 $$\lvert V\rvert-1$$번 완화하고, 한 번 더 완화하여 도달 가능한 음수 cycle을 검사합니다.
 
-**원문 위치:** Lecture 15 PDF p. 12는 Dijkstra의 비음수 가중치 조건, p. 24는 음수 간선 반례, p. 27은 Bellman–Ford의 전체 간선 relaxation을 설명합니다. [Lecture 15 정식 강의 글]({{ "/study/algorithms/lecture-15-single-source-shortest-path/" | relative_url }})에서 예제와 적용 조건을 이어서 확인합니다.
+<figure class="study-source-figure">
+  <a href="/assets/pdfs/study/algorithms/lecture-15-single-source-shortest-path.pdf#page=24" target="_blank" rel="noopener"><img src="/assets/images/study/algorithms/source-figures/lecture-15-p24-negative-edges.png" alt="음수 간선이 있는 그래프와 음수 순환이 있는 그래프의 차이를 다룬 슬라이드" loading="lazy"></a>
+  <figcaption>Lecture 15, p. 24. 음수 간선과 음수 순환을 구분해 보세요. 음수 간선 하나만 있어도 Dijkstra가 먼저 확정한 거리가 나중에 줄 수 있습니다. 반면 출발점에서 도달 가능한 음수 순환을 거쳐 목적지까지 갈 수 있다면, 그 순환을 한 번 더 돌 때마다 비용이 줄어 최솟값 자체가 없습니다.</figcaption>
+</figure>
 
 MST는 선택한 **전체 간선 합**을 줄입니다. 최단 경로는 출발지에서 목적지까지의 **경로 합**을 줄입니다.
 
@@ -136,9 +142,17 @@ TSP를 끝으로 그래프 문제에서 문자열 검색으로 주제가 전환�
 
 **KMP**는 왼쪽부터 비교합니다. 실패하면 LPS(Longest Proper Prefix which is also Suffix)를 이용해 패턴만 옮깁니다. 문서 포인터를 뒤로 돌리지 않아 전처리와 탐색을 합해 $$O(n+m)$$입니다.
 
+<figure class="study-source-figure">
+  <a href="/assets/pdfs/study/algorithms/lecture-18-string-matching-01.pdf#page=21" target="_blank" rel="noopener"><img src="/assets/images/study/algorithms/source-figures/lecture-18-p21-failure-function.png" alt="같은 패턴에 대한 LPS 값과 불일치 위치에서 읽는 실패 함수 값을 비교한 표" loading="lazy"></a>
+  <figcaption>Lecture 18, p. 21. 패턴의 같은 글자를 기준으로 두 행을 비교합니다. LPS는 그 글자까지 맞았을 때 남길 수 있는 길이입니다. 이 강의의 실패 함수 표는 그 글자에서 틀렸을 때 쓰므로, 바로 앞 글자까지의 LPS를 읽습니다.</figcaption>
+</figure>
+
 **Horspool**은 현재 구간의 오른쪽 끝 글자를 보고 jump table만큼 이동합니다. **Boyer–Moore**는 bad character rule과 good suffix rule을 함께 사용하고 더 큰 안전한 이동 폭을 택합니다.
 
-**원문 위치:** Lecture 18 PDF pp. 18–21은 LPS와 $$\pi$$ 배열을, [Lecture 18 공식 슬라이드 페이지](https://ecampus.kookmin.ac.kr/mod/ubfile/view.php?id=2007542){: target="_blank" rel="noopener"}에서 확인할 수 있습니다(로그인 필요). Lecture 19 PDF p. 13은 Horspool jump, pp. 21–22는 Boyer–Moore의 두 규칙을 비교하며, [Lecture 19 공식 슬라이드 페이지](https://ecampus.kookmin.ac.kr/mod/ubfile/view.php?id=2009381){: target="_blank" rel="noopener"}도 로그인이 필요합니다.
+<figure class="study-source-figure">
+  <a href="/assets/pdfs/study/algorithms/lecture-19-string-matching-02.pdf#page=13" target="_blank" rel="noopener"><img src="/assets/images/study/algorithms/source-figures/lecture-19-p13-horspool-jump.png" alt="Horspool의 패턴별 문자 이동 표를 만드는 예시" loading="lazy"></a>
+  <figcaption>Lecture 19, p. 13. 패턴 ‘rational’에서 마지막 글자 바로 왼쪽의 ‘a’를 찾습니다. 창의 오른쪽 끝에서 ‘a’를 만났다면 한 칸만 옮겨도 두 글자가 다시 정렬됩니다. 앞쪽에도 ‘a’가 있지만, 그 위치까지 한꺼번에 건너뛰면 가능한 일치를 놓칠 수 있습니다.</figcaption>
+</figure>
 
 공통 원리는 실패에서 얻은 정보를 다음 위치에 재사용하는 것입니다. KMP는 prefix·suffix를 이용해 왼쪽 비교 흐름을 유지합니다. Boyer–Moore 계열은 패턴 오른쪽부터 비교해 큰 이동을 노립니다.
 
@@ -153,7 +167,10 @@ KMP와 Horspool·Boyer–Moore는 같은 문자열 검색 문제를 서로 다�
 - **NP-hard:** 모든 NP 문제가 다항 시간 환원될 만큼 어렵습니다. NP에 속할 필요는 없습니다.
 - **NP-complete:** NP에 속하면서 NP-hard입니다.
 
-**원문 위치:** Lecture 20 PDF pp. 21–25는 P·NP·NP-hard·NP-complete의 포함 관계를, pp. 27–29는 환원 조건과 Hamiltonian Cycle에서 TSP로의 변환을 설명합니다. [Lecture 20 공식 슬라이드 페이지](https://ecampus.kookmin.ac.kr/mod/ubfile/view.php?id=2011551){: target="_blank" rel="noopener"} (로그인 필요)
+<figure class="study-source-figure">
+  <a href="/assets/pdfs/study/algorithms/lecture-20-np-completeness.pdf#page=25" target="_blank" rel="noopener"><img src="/assets/images/study/algorithms/source-figures/lecture-20-p25-np-complete.png" alt="NP와 NP-hard의 공통 영역으로 NP-complete를 표시한 도식" loading="lazy"></a>
+  <figcaption>Lecture 20, p. 25. 두 조건이 겹치는 곳을 보세요. 답의 후보를 다항 시간에 검사할 수 있어야 하고(NP), 모든 NP 문제가 그 문제로 다항 시간에 환원되어야 합니다(NP-hard). 이 그림은 P와 NP가 다르다는 증명이 아닙니다.</figcaption>
+</figure>
 
 Polynomial-time reduction은 한 문제를 다른 문제의 입력으로 효율적으로 바꾸어 **어려움의 관계**를 비교하는 도구입니다. 새 문제 $$B$$의 어려움을 보이는 상세 절차에서는 알려진 NP-hard 문제 $$A$$를 $$A\le_p B$$ 방향으로 변환하고, NP-complete까지 주장하려면 $$B\in NP$$도 확인합니다.
 
@@ -201,10 +218,10 @@ Hamiltonian Cycle을 TSP 결정 문제로 바꿀 때 원래 간선 비용을 1, 
 
 - Lecture 12: [Graph Basics study note]({{ "/study/algorithms/lecture-12-graph-basics/" | relative_url }}) · [published lecture PDF]({{ "/assets/pdfs/study/algorithms/lecture-12-graph-basics.pdf" | relative_url }})
 - Lecture 13: [Disjoint Sets study note]({{ "/study/algorithms/lecture-13-disjoint-sets/" | relative_url }}) · [published lecture PDF]({{ "/assets/pdfs/study/algorithms/lecture-13-disjoint-sets.pdf" | relative_url }})
-- Lecture 14: [Minimum Spanning Tree study note]({{ "/study/algorithms/lecture-14-minimum-spanning-tree/" | relative_url }}) · [official eCampus lecture page](https://ecampus.kookmin.ac.kr/mod/xncommons/viewer.php?id=1994505){: target="_blank" rel="noopener"} (로그인 필요)
-- Lecture 15: [Single-Source Shortest Path study note]({{ "/study/algorithms/lecture-15-single-source-shortest-path/" | relative_url }}) · [official eCampus lecture page](https://ecampus.kookmin.ac.kr/mod/xncommons/viewer.php?id=1996148){: target="_blank" rel="noopener"} (로그인 필요)
+- Lecture 14: [Lecture PDF](/assets/pdfs/study/algorithms/lecture-14-minimum-spanning-tree.pdf) · [Minimum Spanning Tree study note]({{ "/study/algorithms/lecture-14-minimum-spanning-tree/" | relative_url }}) · [official eCampus lecture page](https://ecampus.kookmin.ac.kr/mod/xncommons/viewer.php?id=1994505){: target="_blank" rel="noopener"} (로그인 필요)
+- Lecture 15: [Lecture PDF](/assets/pdfs/study/algorithms/lecture-15-single-source-shortest-path.pdf) · [Single-Source Shortest Path study note]({{ "/study/algorithms/lecture-15-single-source-shortest-path/" | relative_url }}) · [official eCampus lecture page](https://ecampus.kookmin.ac.kr/mod/xncommons/viewer.php?id=1996148){: target="_blank" rel="noopener"} (로그인 필요)
 - Lecture 16: [Topological Sorting study note]({{ "/study/algorithms/lecture-16-topological-sorting/" | relative_url }}) · [published lecture PDF]({{ "/assets/pdfs/study/algorithms/lecture-16-topological-sorting.pdf" | relative_url }})
 - Lecture 17: [Traveling Salesman Problem study note]({{ "/study/algorithms/lecture-17-traveling-salesman-problem/" | relative_url }}) · [published lecture PDF]({{ "/assets/pdfs/study/algorithms/lecture-17-traveling-salesman-problem.pdf" | relative_url }})
-- Lecture 18: [String Matching I study note]({{ "/study/algorithms/lecture-18-string-matching-01/" | relative_url }}) · [official eCampus slides](https://ecampus.kookmin.ac.kr/mod/ubfile/view.php?id=2007542){: target="_blank" rel="noopener"} (로그인 필요)
-- Lecture 19: [String Matching II study note]({{ "/study/algorithms/lecture-19-string-matching-02/" | relative_url }}) · [official eCampus slides](https://ecampus.kookmin.ac.kr/mod/ubfile/view.php?id=2009381){: target="_blank" rel="noopener"} (로그인 필요)
-- Lecture 20: [NP-Completeness · official eCampus slides](https://ecampus.kookmin.ac.kr/mod/ubfile/view.php?id=2011551){: target="_blank" rel="noopener"} (로그인 필요)
+- Lecture 18: [Lecture PDF](/assets/pdfs/study/algorithms/lecture-18-string-matching-01.pdf) · [String Matching I study note]({{ "/study/algorithms/lecture-18-string-matching-01/" | relative_url }}) · [official eCampus slides](https://ecampus.kookmin.ac.kr/mod/ubfile/view.php?id=2007542){: target="_blank" rel="noopener"} (로그인 필요)
+- Lecture 19: [Lecture PDF](/assets/pdfs/study/algorithms/lecture-19-string-matching-02.pdf) · [String Matching II study note]({{ "/study/algorithms/lecture-19-string-matching-02/" | relative_url }}) · [official eCampus slides](https://ecampus.kookmin.ac.kr/mod/ubfile/view.php?id=2009381){: target="_blank" rel="noopener"} (로그인 필요)
+- Lecture 20: [Lecture PDF](/assets/pdfs/study/algorithms/lecture-20-np-completeness.pdf) · [NP-Completeness · official eCampus slides](https://ecampus.kookmin.ac.kr/mod/ubfile/view.php?id=2011551){: target="_blank" rel="noopener"} (로그인 필요)

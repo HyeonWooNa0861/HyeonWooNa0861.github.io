@@ -56,6 +56,18 @@ keywords: ["Source Separation", "PIT", "MVDR", "Spatial Covariance", "Sound Sour
   <figcaption>그림 읽기: 이 마스크는 최종 스펙트럼이 아니라 각 프레임의 외적에 곱하는 가중치입니다. Source: <a href="{{ "/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-09-1.pdf#page=23" | relative_url }}">Lecture 9-1 PDF, p. 23</a>.</figcaption>
 </figure>
 
+<figure>
+  <img src="/assets/images/study/speech-and-audio-recognition/lecture-09-2/slide-16.png" alt="실수 마스크부터 복소 스펙트럼 직접 예측까지, 네 가지 방법의 출력과 제약을 비교한 표" loading="lazy">
+  <figcaption>9-2강에서는 ‘신경망이 무엇을 내놓는가’를 기준으로 표를 읽습니다. 마스크로 공간 필터를 계산하는 방식은 필터에 목표 방향 보존 조건을 걸 수 있습니다. 반면 목표 스펙트럼을 직접 예측하면 표현은 더 자유롭지만, 그 조건이 자동으로 지켜지지는 않습니다. <a href="/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-09-2.pdf#page=16">Lecture 9-2 PDF, p. 16</a>.</figcaption>
+</figure>
+
+9강 실습은 같은 혼합음에 방향 기반 필터와 마스크 기반 필터를 적용한 뒤, 출력 음질과 인식 결과를 함께 비교합니다. 아래 결과에서는 SI-SDR은 높을수록, WER은 낮을수록 좋습니다. 추정 마스크 Souden MVDR은 SepFormer 파형을 그대로 쓴 경우보다 두 지표가 모두 나았지만, 한 방과 한 혼합음의 결과이므로 방법 전체의 순위로 일반화할 수 없습니다. 실제 청취에서는 목표 발음이 보존됐는지와 간섭이 얼마나 남았는지를 따로 확인해야 합니다. [9강 MVDR 실습](/study/speech-and-audio-recognition/lecture-09-mvdr-lab/)
+
+<figure>
+  <a href="{{ "/assets/images/study/speech-and-audio-recognition/final-review/lecture-09-lab-p08-sisdr-wer.png" | relative_url }}" target="_blank" rel="noopener"><img src="{{ "/assets/images/study/speech-and-audio-recognition/final-review/lecture-09-lab-p08-sisdr-wer.png" | relative_url }}" alt="동일한 혼합음에서 방향 기반, oracle 마스크, 추정 마스크, 단일 채널 DNN 출력의 SI-SDR과 WER을 비교한 MVDR 실습 결과" loading="lazy"></a>
+  <figcaption>그림 읽기: 왼쪽 SI-SDR은 오른쪽으로 길수록 좋고, 오른쪽 WER은 짧을수록 좋습니다. 색은 필터 입력 정보가 방향인지, oracle 마스크인지, 추정 마스크인지, DNN 파형 직접 출력인지 구분합니다. Source: <a href="{{ "/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-09-mvdr-lab-guide.pdf#page=8" | relative_url }}">Lecture 9 MVDR lab guide, p. 8</a>.</figcaption>
+</figure>
+
 <details markdown="block">
 <summary>두 마이크로 만든 행렬을 직접 읽어 보기</summary>
 
@@ -78,7 +90,7 @@ MVDR의 목표 보존 조건 **wᴴa = 1**에서 a는 목표음의 채널별 응
 
 <figure>
   <a href="{{ "/assets/images/study/speech-and-audio-recognition/final-review/lecture-10-p05-gcc-phat.png" | relative_url }}" target="_blank" rel="noopener"><img src="{{ "/assets/images/study/speech-and-audio-recognition/final-review/lecture-10-p05-gcc-phat.png" | relative_url }}" alt="일반 상호상관과 GCC-PHAT의 지연 추정 곡선을 비교하고 실제 시간차의 뾰족한 피크를 표시한 강의 슬라이드" loading="lazy"></a>
-  <figcaption>그림 읽기: 회색 상호상관보다 빨간 GCC-PHAT 곡선에서 초록 점선의 실제 지연 약 0.38 ms가 더 뾰족한 피크로 나타납니다. Source: <a href="https://ecampus.kookmin.ac.kr/mod/ubfile/view.php?id=2008131" target="_blank" rel="noopener">Lecture 10 PDF, p. 5 · eCampus login</a>.</figcaption>
+  <figcaption>그림 읽기: 회색 상호상관보다 빨간 GCC-PHAT 곡선에서 초록 점선의 실제 지연 약 0.38 ms가 더 뾰족한 피크로 나타납니다. Source: <a href="{{ "/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-10-sound-source-localization.pdf#page=5" | relative_url }}">Lecture 10 PDF, p. 5</a>.</figcaption>
 </figure>
 
 | 방법 | 무엇을 비교하나요? |
@@ -90,7 +102,7 @@ MVDR의 목표 보존 조건 **wᴴa = 1**에서 a는 목표음의 채널별 응
 
 <figure>
   <a href="{{ "/assets/images/study/speech-and-audio-recognition/final-review/lecture-10-p17-das-mvdr-music.png" | relative_url }}" target="_blank" rel="noopener"><img src="{{ "/assets/images/study/speech-and-audio-recognition/final-review/lecture-10-p17-das-mvdr-music.png" | relative_url }}" alt="같은 두 음원 방향을 DAS, MVDR, MUSIC 공간 스펙트럼으로 비교한 강의 슬라이드" loading="lazy"></a>
-  <figcaption>그림 읽기: 두 초록 점선 사이에서 DAS는 넓게 뭉치고 MVDR과 MUSIC은 더 좁은 피크를 만듭니다. MUSIC 곡선의 높이는 파워가 아니라 피크 위치만 의미합니다. Source: <a href="https://ecampus.kookmin.ac.kr/mod/ubfile/view.php?id=2008131" target="_blank" rel="noopener">Lecture 10 PDF, p. 17 · eCampus login</a>.</figcaption>
+  <figcaption>그림 읽기: 두 초록 점선 사이에서 DAS는 넓게 뭉치고 MVDR과 MUSIC은 더 좁은 피크를 만듭니다. MUSIC 곡선의 높이는 파워가 아니라 피크 위치만 의미합니다. Source: <a href="{{ "/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-10-sound-source-localization.pdf#page=17" | relative_url }}">Lecture 10 PDF, p. 17</a>.</figcaption>
 </figure>
 
 [10강: 음원 방향 추정](/study/speech-and-audio-recognition/lecture-10-sound-source-localization/)
@@ -101,31 +113,31 @@ MVDR의 목표 보존 조건 **wᴴa = 1**에서 a는 목표음의 채널별 응
 
 <figure>
   <a href="{{ "/assets/images/study/speech-and-audio-recognition/final-review/lecture-11-p29-fdtd-grid.png" | relative_url }}" target="_blank" rel="noopener"><img src="{{ "/assets/images/study/speech-and-audio-recognition/final-review/lecture-11-p29-fdtd-grid.png" | relative_url }}" alt="방 평면을 격자로 나누고 음원 마이크 가구와 격자 간격을 표시한 FDTD 강의 슬라이드" loading="lazy"></a>
-  <figcaption>그림 읽기: 2 kHz까지 계산하려면 파장당 약 8개 격자가 필요해 Δx가 약 2.1 cm가 됩니다. 음원 격자점에 impulse를 넣고 마이크 격자점의 시간 기록을 읽으면 RIR이 됩니다. Source: <a href="https://ecampus.kookmin.ac.kr/mod/ubfile/view.php?id=2012373" target="_blank" rel="noopener">Lecture 11 PDF, p. 29 · eCampus login</a>.</figcaption>
+  <figcaption>그림 읽기: 2 kHz까지 계산하려면 파장당 약 8개 격자가 필요해 Δx가 약 2.1 cm가 됩니다. 음원 격자점에 impulse를 넣고 마이크 격자점의 시간 기록을 읽으면 RIR이 됩니다. Source: <a href="{{ "/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-11-sound-propagation-and-synthesis.pdf#page=29" | relative_url }}">Lecture 11 PDF, p. 29</a>.</figcaption>
 </figure>
 
 <figure>
   <a href="{{ "/assets/images/study/speech-and-audio-recognition/final-review/lecture-11-p30-fdtd-update.png" | relative_url }}" target="_blank" rel="noopener"><img src="{{ "/assets/images/study/speech-and-audio-recognition/final-review/lecture-11-p30-fdtd-update.png" | relative_url }}" alt="한 격자점의 압력을 네 이웃과 이전 두 시각의 값으로 갱신하며 파동이 퍼지는 수치 예시 강의 슬라이드" loading="lazy"></a>
-  <figcaption>그림 읽기: n=0의 중앙 impulse가 n=1, 2, 3에서 네 이웃으로 번지는 수치를 따라가면 FDTD의 시간 갱신을 볼 수 있습니다. Source: <a href="https://ecampus.kookmin.ac.kr/mod/ubfile/view.php?id=2012373" target="_blank" rel="noopener">Lecture 11 PDF, p. 30 · eCampus login</a>.</figcaption>
+  <figcaption>그림 읽기: n=0의 중앙 impulse가 n=1, 2, 3에서 네 이웃으로 번지는 수치를 따라가면 FDTD의 시간 갱신을 볼 수 있습니다. Source: <a href="{{ "/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-11-sound-propagation-and-synthesis.pdf#page=30" | relative_url }}">Lecture 11 PDF, p. 30</a>.</figcaption>
 </figure>
 
 **12월 3일: 도착 경로를 계산합니다.** 파장이 물체보다 충분히 짧으면 직접음과 반사음을 경로로 근사할 수 있습니다. 3.43 m 경로는 약 10 ms 뒤에 도착하고, 6.86 m 경로는 약 20 ms 뒤에 도착합니다. 위치가 고정된 선형 공간에서 각 도착의 시각과 세기를 모은 응답이 **RIR**입니다. 마른 음성과 RIR을 컨볼루션하면 그 마이크에서 들릴 음성을 합성합니다. 분리 학습용 혼합을 만들 때는 음성과 잡음에 **각 위치의 RIR을 따로** 적용한 뒤 기준 마이크에서 목표 SNR을 맞춥니다. [기하음향과 RIR 강의 글](/study/speech-and-audio-recognition/2026-12-03-room-impulse-response/)
 
 <figure>
   <a href="{{ "/assets/images/study/speech-and-audio-recognition/final-review/lecture-11-p59-rir.png" | relative_url }}" target="_blank" rel="noopener"><img src="{{ "/assets/images/study/speech-and-audio-recognition/final-review/lecture-11-p59-rir.png" | relative_url }}" alt="직접음 초기 반사 후기 잔향을 시간축에서 구분한 Room Impulse Response 강의 슬라이드" loading="lazy"></a>
-  <figcaption>그림 읽기: 가장 먼저 도착한 파란 직접음, 약 50 ms 안의 주황 초기 반사, 조밀하게 감쇠하는 초록 후기 잔향을 시간 순서로 읽습니다. Source: <a href="https://ecampus.kookmin.ac.kr/mod/ubfile/view.php?id=2012373" target="_blank" rel="noopener">Lecture 11 PDF, p. 59 · eCampus login</a>.</figcaption>
+  <figcaption>그림 읽기: 가장 먼저 도착한 파란 직접음, 약 50 ms 안의 주황 초기 반사, 조밀하게 감쇠하는 초록 후기 잔향을 시간 순서로 읽습니다. Source: <a href="{{ "/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-11-sound-propagation-and-synthesis.pdf#page=59" | relative_url }}">Lecture 11 PDF, p. 59</a>.</figcaption>
 </figure>
 
 **시간과 에너지 비를 구분하면 RIR 지표를 읽을 수 있습니다.** EDC는 특정 시각 **뒤에 남은** 에너지의 비율입니다. T30 방식과 EDT는 이 곡선의 서로 다른 구간에서 60 dB 감쇠 시간을 추정합니다. DRR과 C50은 시간이 아니라 에너지의 비를 dB로 나타냅니다.
 
 <figure>
   <a href="{{ "/assets/images/study/speech-and-audio-recognition/final-review/lecture-11-p61-edc.png" | relative_url }}" target="_blank" rel="noopener"><img src="{{ "/assets/images/study/speech-and-audio-recognition/final-review/lecture-11-p61-edc.png" | relative_url }}" alt="RIR 에너지에서 Schroeder 역적분으로 EDC를 만들고 T30과 EDT의 회귀 구간을 비교한 강의 슬라이드" loading="lazy"></a>
-  <figcaption>그림 읽기: 파란 EDC에서 빨간 T30은 −5∼−35 dB, 초록 EDT는 0∼−10 dB 구간의 기울기를 각각 60 dB 감쇠 시간으로 외삽합니다. Source: <a href="https://ecampus.kookmin.ac.kr/mod/ubfile/view.php?id=2012373" target="_blank" rel="noopener">Lecture 11 PDF, p. 61 · eCampus login</a>.</figcaption>
+  <figcaption>그림 읽기: 파란 EDC에서 빨간 T30은 −5∼−35 dB, 초록 EDT는 0∼−10 dB 구간의 기울기를 각각 60 dB 감쇠 시간으로 외삽합니다. Source: <a href="{{ "/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-11-sound-propagation-and-synthesis.pdf#page=61" | relative_url }}">Lecture 11 PDF, p. 61</a>.</figcaption>
 </figure>
 
 <figure>
   <a href="{{ "/assets/images/study/speech-and-audio-recognition/final-review/lecture-11-p63-drr-c50.png" | relative_url }}" target="_blank" rel="noopener"><img src="{{ "/assets/images/study/speech-and-audio-recognition/final-review/lecture-11-p63-drr-c50.png" | relative_url }}" alt="직접음 창 50 ms 이내 초기 반사 후기 잔향의 에너지 구간으로 DRR과 C50을 정의한 강의 슬라이드" loading="lazy"></a>
-  <figcaption>그림 읽기: DRR은 직접음과 나머지 에너지를 나누지만, C50은 직접음 도착 뒤 50 ms까지를 분자에 함께 넣습니다. Source: <a href="https://ecampus.kookmin.ac.kr/mod/ubfile/view.php?id=2012373" target="_blank" rel="noopener">Lecture 11 PDF, p. 63 · eCampus login</a>.</figcaption>
+  <figcaption>그림 읽기: DRR은 직접음과 나머지 에너지를 나누지만, C50은 직접음 도착 뒤 50 ms까지를 분자에 함께 넣습니다. Source: <a href="{{ "/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-11-sound-propagation-and-synthesis.pdf#page=63" | relative_url }}">Lecture 11 PDF, p. 63</a>.</figcaption>
 </figure>
 
 <details markdown="block">
@@ -194,7 +206,7 @@ MVDR의 목표 보존 조건 **wᴴa = 1**에서 a는 목표음의 채널별 응
 | 8-2강 | [빔 패턴과 MVDR](/study/speech-and-audio-recognition/lecture-08-multichannel-source-separation-02/) | [슬라이드 PDF](/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-08-2.pdf) |
 | 9-1강 | [공간 공분산과 필터](/study/speech-and-audio-recognition/lecture-09-multichannel-source-separation-01/) | [슬라이드 PDF](/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-09-1.pdf) |
 | 9-2강 | [신경망을 이용한 다채널 분리](/study/speech-and-audio-recognition/lecture-09-multichannel-source-separation-02/) | [슬라이드 PDF](/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-09-2.pdf) |
-| 9강 실습 | [MVDR 필터를 적용하고 결과 듣기](/study/speech-and-audio-recognition/lecture-09-mvdr-lab/) | <a href="https://ecampus.kookmin.ac.kr/mod/ubfile/view.php?id=2005511" target="_blank" rel="noopener">실습 안내서 · eCampus 로그인</a> |
-| 10강 | [음원 위치 추정](/study/speech-and-audio-recognition/lecture-10-sound-source-localization/) | <a href="https://ecampus.kookmin.ac.kr/mod/ubfile/view.php?id=2008131" target="_blank" rel="noopener">강의자료 · eCampus 로그인</a> |
-| 11강 · 12월 1일 | 파동 방정식과 FDTD | <a href="https://ecampus.kookmin.ac.kr/mod/ubfile/view.php?id=2012373" target="_blank" rel="noopener">11강 공통 자료 2–33쪽 · eCampus 로그인</a> |
-| 11강 · 12월 3일 | [기하음향·RIR·감쇠 지표](/study/speech-and-audio-recognition/2026-12-03-room-impulse-response/) | <a href="https://ecampus.kookmin.ac.kr/mod/ubfile/view.php?id=2012373" target="_blank" rel="noopener">11강 공통 자료 25–73쪽 · eCampus 로그인</a> |
+| 9강 실습 | [MVDR 필터를 적용하고 결과 듣기](/study/speech-and-audio-recognition/lecture-09-mvdr-lab/) | [실습 안내서 PDF](/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-09-mvdr-lab-guide.pdf) |
+| 10강 | [음원 위치 추정](/study/speech-and-audio-recognition/lecture-10-sound-source-localization/) | [슬라이드 PDF](/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-10-sound-source-localization.pdf) |
+| 11강 · 12월 1일 | 파동 방정식과 FDTD | [공통 슬라이드 PDF 2–33쪽](/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-11-sound-propagation-and-synthesis.pdf#page=2) |
+| 11강 · 12월 3일 | [기하음향·RIR·감쇠 지표](/study/speech-and-audio-recognition/2026-12-03-room-impulse-response/) | [공통 슬라이드 PDF 25–73쪽](/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-11-sound-propagation-and-synthesis.pdf#page=25) |

@@ -1,7 +1,7 @@
 ---
 layout: default
 date: 2026-11-29 00:58:10 +0900
-last_modified_at: 2026-11-29 02:31:38 +0900
+last_modified_at: 2026-12-04 18:40:27 +0900
 title: "Lecture 19: String Matching II"
 course: "Algorithms"
 topic: "Right-to-Left Matching with Horspool and Boyer–Moore"
@@ -62,6 +62,11 @@ def horspool(text, pattern):
 
 </details>
 
+<figure class="study-source-figure">
+  <a href="/assets/pdfs/study/algorithms/lecture-19-string-matching-02.pdf#page=13" target="_blank" rel="noopener"><img src="/assets/images/study/algorithms/source-figures/lecture-19-p13-horspool-jump.png" alt="Horspool의 패턴별 문자 이동 표를 만드는 예시" loading="lazy"></a>
+  <figcaption>Lecture 19, p. 13. 패턴 ‘rational’에서 마지막 글자 바로 왼쪽의 ‘a’를 찾습니다. 창의 오른쪽 끝에서 ‘a’를 만났다면 한 칸만 옮겨도 두 글자가 다시 정렬됩니다. 앞쪽에도 ‘a’가 있지만, 그 위치까지 한꺼번에 건너뛰면 가능한 일치를 놓칠 수 있습니다.</figcaption>
+</figure>
+
 ## Boyer–Moore: 이미 맞은 꼬리도 단서입니다
 
 21쪽에서 패턴 `calintin`의 끝 `in`은 맞았지만 바로 왼쪽의 `t`는 문서의 `a`와 다릅니다. 이제 독립적인 단서가 두 개 있습니다.
@@ -105,5 +110,7 @@ def horspool(text, pattern):
 
 ## Source Materials
 
-- Youngwook Kim, *Algorithms — String Matching (2)*, pp. 9–23. [Neo eCampus · Lecture 19 slides](https://ecampus.kookmin.ac.kr/mod/ubfile/view.php?id=2009381){: target="_blank" rel="noopener"}. 강의자료는 수강 권한이 필요합니다.
+- [Lecture 19 slides (PDF)](/assets/pdfs/study/algorithms/lecture-19-string-matching-02.pdf)
+
+- Youngwook Kim, *Algorithms — String Matching (2)*, pp. 9–23. [Neo eCampus · Lecture 19 slides](https://ecampus.kookmin.ac.kr/mod/ubfile/view.php?id=2009381){: target="_blank" rel="noopener"}. eCampus에서 열려면 수강 계정이 필요합니다.
 - [Neo eCampus · Lecture 19 recording](https://ecampus.kookmin.ac.kr/mod/xncommons/view.php?id=2010688){: target="_blank" rel="noopener"}

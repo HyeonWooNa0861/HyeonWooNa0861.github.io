@@ -1,7 +1,7 @@
 ---
 layout: default
 date: 2026-11-25 00:57:12 +0900
-last_modified_at: 2026-11-29 01:51:44 +0900
+last_modified_at: 2026-12-04 18:40:27 +0900
 title: "Lecture 18: String Matching I"
 course: "Algorithms"
 topic: "Naive Matching, LPS, and KMP"
@@ -140,6 +140,11 @@ $$
 $$
 
 따라서 같은 패턴에서 원문의 배열은 `[0, 0, 1, 0, 0, 1, 2, 2]`가 됩니다. 두 배열은 서로 모순되지 않습니다. **배열의 각 칸이 어느 prefix를 뜻하는지**가 다릅니다. 구현을 섞으면 fallback 인덱스가 한 칸 어긋나므로, 표준 방식은 `j = lps[j-1]`, 강의 방식은 `j = pi[j]`를 사용해야 합니다.
+
+<figure class="study-source-figure">
+  <a href="/assets/pdfs/study/algorithms/lecture-18-string-matching-01.pdf#page=21" target="_blank" rel="noopener"><img src="/assets/images/study/algorithms/source-figures/lecture-18-p21-failure-function.png" alt="같은 패턴에 대한 LPS 값과 불일치 위치에서 읽는 실패 함수 값을 비교한 표" loading="lazy"></a>
+  <figcaption>Lecture 18, p. 21. 패턴의 같은 글자를 기준으로 두 행을 비교합니다. LPS는 그 글자까지 맞았을 때 남길 수 있는 길이입니다. 이 강의의 실패 함수 표는 그 글자에서 틀렸을 때 쓰므로, 바로 앞 글자까지의 LPS를 읽습니다.</figcaption>
+</figure>
 
 ## 5. KMP 탐색: 문서 포인터는 되돌리지 않습니다
 
@@ -298,6 +303,8 @@ String matching locates a pattern inside a longer text. The naive algorithm rest
 [Read the reviewed automatic transcript]({{ "/assets/transcripts/study/algorithms/lecture-18-string-matching-01.html" | relative_url }}){: target="_blank" rel="noopener"}
 
 ## References
+
+- [Lecture 18 slides (PDF)](/assets/pdfs/study/algorithms/lecture-18-string-matching-01.pdf)
 
 - Youngwook Kim, *Algorithms — String Matching (1)*, provided lecture slides, pp. 1–47.
 - [Neo eCampus — Lecture 18: String Matching (1)](https://ecampus.kookmin.ac.kr/mod/ubfile/view.php?id=2007542){: target="_blank" rel="noopener"}

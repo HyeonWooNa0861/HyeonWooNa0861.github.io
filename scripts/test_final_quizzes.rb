@@ -63,6 +63,12 @@ class FinalQuizzesTest < Minitest::Test
         else
           assert_equal "written", form["data-kind"]
           assert box.text.include?(q.fetch("sample"))
+          self_grade = box.at_css("fieldset.quiz-self-grade")
+          refute_nil self_grade
+          assert_equal "Self-grade this response", self_grade.at_css("legend")&.text
+          grade_buttons = self_grade.css("button[type='button'][data-self-grade]")
+          assert_equal %w[correct incorrect], grade_buttons.map { |button| button["data-self-grade"] }
+          assert grade_buttons.all? { |button| button["aria-pressed"] == "false" }
         end
       end
       if course == "speech-and-audio-recognition"

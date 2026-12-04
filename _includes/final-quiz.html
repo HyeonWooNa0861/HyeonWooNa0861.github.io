@@ -31,6 +31,13 @@
       {% elsif kind == "number" %}<p><b>Answer:</b> {{ answer_display | escape }}{% if question.unit %} {{ question.unit | escape }}{% endif %}</p>
       {% else %}<p><b>Sample answer:</b> {{ question.sample | escape }}</p>{% endif %}
       <p><b>{% if kind == "written" %}Criteria:{% else %}Why:{% endif %}</b> {{ question.explanation | escape }}</p>
+      {% if kind == "written" %}
+      <fieldset class="quiz-self-grade">
+        <legend>Self-grade this response</legend>
+        <button type="button" data-self-grade="correct" aria-pressed="false">Mark correct</button>
+        <button type="button" data-self-grade="incorrect" aria-pressed="false">Mark incorrect</button>
+      </fieldset>
+      {% endif %}
     </div>
   </form>
   {% endfor %}

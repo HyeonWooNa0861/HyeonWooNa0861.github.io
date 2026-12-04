@@ -1,7 +1,7 @@
 ---
 layout: default
 date: 2026-11-25 00:00:07 +0900
-last_modified_at: 2026-11-25 16:46:01 +0900
+last_modified_at: 2026-12-04 18:35:00 +0900
 title: "Lecture 19: Planning and Control III"
 course: "Autonomous Driving"
 topic: "End-to-End Interpretable Neural Motion Planning"
@@ -20,7 +20,7 @@ keywords:
 
 # Lecture 19: Planning and Control III
 
-Source Materials: [Planning & Control III lecture material](https://ecampus.kookmin.ac.kr/mod/ubfile/view.php?id=2007540){: target="_blank" rel="noopener"}
+Source PDF: [Planning & Control III lecture PDF]({{ "/assets/pdfs/study/autonomous-driving/lecture-19-planning-control-03.pdf" | relative_url }}) · [official eCampus page](https://ecampus.kookmin.ac.kr/mod/ubfile/view.php?id=2007540){: target="_blank" rel="noopener"}
 
 Lecture 18에서 다룬 end-to-end model은 sensor 입력을 steering이나 acceleration 같은 actuator command로 바로 바꿉니다. 구조는 간단하지만 사고가 났을 때 “무엇을 보고 이 명령을 냈는가”를 확인하기 어렵습니다. 이번 강의는 이 black-box 문제를 줄이기 위해 **학습 가능한 model 안에 사람이 읽을 수 있는 중간 결과를 남기는 방법**을 설명합니다.
 
@@ -40,6 +40,11 @@ End-to-End Interpretable Neural Motion Planner는 이 문제를 multi-task learn
 
 1. **Perception output:** 주변 actor의 현재·미래 bounding box
 2. **Planning output:** 미래 시각별 위치의 선호도를 나타내는 cost volume
+
+<figure class="study-source-figure" id="adc-19-p14">
+  <a href="{{ "/assets/images/study/autonomous-driving/lecture-19/p14-neural-motion-planner.png" | relative_url }}"><img src="{{ "/assets/images/study/autonomous-driving/lecture-19/p14-neural-motion-planner.png" | relative_url }}" alt="LiDAR와 HD map을 받은 Neural Motion Planner가 미래 actor box와 시공간 cost volume 및 ego trajectory를 함께 출력하는 강의 슬라이드" loading="lazy"></a>
+  <figcaption>Source: <a href="{{ "/assets/pdfs/study/autonomous-driving/lecture-19-planning-control-03.pdf#page=14" | relative_url }}">lecture PDF, p. 14</a>. 왼쪽 입력에서 detection·prediction용 미래 box와 planning용 cost volume을 함께 만드는 구조입니다.</figcaption>
+</figure>
 
 최종 trajectory는 이 결과를 후처리하여 구합니다. 즉, neural network가 actuator command를 바로 내는 대신 **검사 가능한 판단 재료**를 먼저 냅니다.
 
@@ -106,6 +111,11 @@ Cost volume은 하나의 정답 경로만 출력하지 않습니다. 여러 위�
 3. 모든 timestep의 cost를 더합니다.
 4. 누적 cost가 가장 낮은 후보를 선택합니다.
 
+<figure class="study-source-figure" id="adc-19-p23">
+  <a href="{{ "/assets/images/study/autonomous-driving/lecture-19/p23-trajectory-sampling.png" | relative_url }}"><img src="{{ "/assets/images/study/autonomous-driving/lecture-19/p23-trajectory-sampling.png" | relative_url }}" alt="조향각과 등가속도 조건으로 차량이 실행할 수 있는 여러 trajectory 후보를 먼저 생성하는 강의 슬라이드" loading="lazy"></a>
+  <figcaption>Source: <a href="{{ "/assets/pdfs/study/autonomous-driving/lecture-19-planning-control-03.pdf#page=23" | relative_url }}">lecture PDF, p. 23</a>. 각 미래 시각의 최저 pixel을 독립적으로 잇지 않고 steering과 acceleration으로 실행 가능한 후보 집합을 먼저 만듭니다.</figcaption>
+</figure>
+
 후보 trajectory $$s=(s_1,\ldots,s_T)$$의 점수는 다음과 같습니다.
 
 $$
@@ -141,6 +151,11 @@ Candidate A는 처음 두 시각에는 더 좋아 보이지만, 마지막 위치
 Training data에는 사람이 실제로 운전한 ground-truth trajectory가 있지만, 모든 grid 위치의 정답 cost는 없습니다. “이 pixel의 cost는 0.7이어야 한다”는 label을 직접 만들기 어렵기 때문입니다.
 
 강의에서는 운전자가 직진한 장면에 좌회전 후보도 생성된 경우를 예로 듭니다. 여기서 좌회전은 **차량이 할 수 없는 동작**이 아니라 **그 장면에서 운전자가 선택하지 않은 비교 경로**입니다. 이런 후보를 *sampled negative*라고 합니다. 추론할 때 가장 싼 경로를 고르므로, 학습할 때는 사람이 실제로 주행한 경로의 비용이 비교 경로보다 일정한 차이만큼 낮아지도록 합니다.
+
+<figure class="study-source-figure" id="adc-19-p28">
+  <a href="{{ "/assets/images/study/autonomous-driving/lecture-19/p28-max-margin-training.png" | relative_url }}"><img src="{{ "/assets/images/study/autonomous-driving/lecture-19/p28-max-margin-training.png" | relative_url }}" alt="Human driver trajectory에는 낮은 cost를, sampled negative trajectory에는 높은 cost를 주도록 perception과 planning loss를 함께 학습하는 강의 슬라이드" loading="lazy"></a>
+  <figcaption>Source: <a href="{{ "/assets/pdfs/study/autonomous-driving/lecture-19-planning-control-03.pdf#page=28" | relative_url }}">lecture PDF, p. 28</a>. 위쪽 perception loss와 아래쪽 max-margin planning loss가 shared backbone을 함께 학습합니다.</figcaption>
+</figure>
 
 $$
 J(s_{\mathrm{human}})+m_i
@@ -291,3 +306,8 @@ Perception loss는 주변 actor의 classification과 localization·future motion
 
 - Zeng et al., [End-To-End Interpretable Neural Motion Planner](https://openaccess.thecvf.com/content_CVPR_2019/html/Zeng_End-To-End_Interpretable_Neural_Motion_Planner_CVPR_2019_paper.html){: target="_blank" rel="noopener"}, CVPR 2019.
 - [Official demo video](https://youtu.be/sOPgdIMUC0Y?t=1430){: target="_blank" rel="noopener"}
+
+## Source Materials
+
+- [Planning & Control III lecture PDF]({{ "/assets/pdfs/study/autonomous-driving/lecture-19-planning-control-03.pdf" | relative_url }})
+- [Official eCampus lecture material](https://ecampus.kookmin.ac.kr/mod/ubfile/view.php?id=2007540){: target="_blank" rel="noopener"}

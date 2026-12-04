@@ -1,7 +1,7 @@
 ---
 layout: default
 date: 2026-12-01 22:20:00 +0900
-last_modified_at: 2026-12-04 16:32:12 +0900
+last_modified_at: 2026-12-04 18:35:00 +0900
 title: "Autonomous Driving Computing: Final Review"
 course: "Autonomous Driving"
 topic: "Object Tracking, Motion Prediction, Planning, Control, and Simulation"
@@ -43,6 +43,11 @@ Object detection은 현재 frame의 box를 찾습니다. Object tracking은 다�
 
 Lecture 12의 Hungarian algorithm은 일대일 배정을 해결하지만, 검출 box가 흔들리거나 잠시 가려지면 거리만으로 연결하기 어렵습니다. 그래서 Lecture 13은 이전 움직임으로 현재 위치를 먼저 예측하는 Kalman filter와, 이를 배정 과정에 묶은 SORT·DeepSORT로 이어집니다.
 
+<figure class="study-source-figure" id="final-review-data-association">
+  <a href="{{ "/assets/images/study/autonomous-driving/source-captures/adc-12-p16.png" | relative_url }}"><img src="{{ "/assets/images/study/autonomous-driving/source-captures/adc-12-p16.png" | relative_url }}" alt="이전 frame의 두 track과 현재 frame의 두 detection 사이 가능한 연결 네 개와 거리 비용을 나타낸 이분 그래프" loading="lazy"></a>
+  <figcaption>Source: <a href="{{ "/assets/pdfs/study/autonomous-driving/lecture-12-object-tracking-01.pdf#page=16" | relative_url }}">Lecture 12, p. 16</a>. 왼쪽 track과 오른쪽 detection 사이 모든 후보를 비용과 함께 만든 뒤, 한 행과 한 열을 한 번씩 쓰는 전체 배정을 고릅니다.</figcaption>
+</figure>
+
 ### Kalman filter, SORT, DeepSORT
 
 | 방법 | 맡는 일 | 추가 단서 | 남는 한계 |
@@ -77,6 +82,16 @@ Tracking은 과거에서 현재까지의 궤적을 줍니다. Prediction은 이 
 
 - **Raster:** map과 actor history를 이미지 layer로 그려 CNN에 넣습니다. 구현이 직관적이지만 빈 공간까지 계산하고 해상도에 영향을 받습니다.
 - **VectorNet:** lane과 actor history를 선분들의 polyline으로 표현합니다. 한 polyline 안의 특징을 모은 뒤 polyline 사이 관계를 계산합니다. 도로 구조를 직접 보존하지만 vector map과 관계 모델링이 필요합니다.
+
+<figure class="study-source-figure" id="final-review-raster-context">
+  <a href="{{ "/assets/images/study/autonomous-driving/lecture-14-p18.png" | relative_url }}"><img src="{{ "/assets/images/study/autonomous-driving/lecture-14-p18.png" | relative_url }}" alt="교차로의 HD map과 actor를 관심 차량 중심의 raster image로 바꾸어 CNN 입력으로 사용하는 강의 슬라이드" loading="lazy"></a>
+  <figcaption>Source: <a href="{{ "/assets/pdfs/study/autonomous-driving/lecture-14-prediction-01.pdf#page=18" | relative_url }}">Lecture 14, p. 18</a>. 왼쪽의 vector map과 actor 정보를 오른쪽 고정 격자에 색 layer로 그려 CNN 입력을 만드는 흐름입니다.</figcaption>
+</figure>
+
+<figure class="study-source-figure" id="final-review-vectornet-interaction">
+  <a href="{{ "/assets/images/study/autonomous-driving/lecture-15/p16-vectornet-interaction.png" | relative_url }}"><img src="{{ "/assets/images/study/autonomous-driving/lecture-15/p16-vectornet-interaction.png" | relative_url }}" alt="차선 횡단보도와 actor trajectory의 input vector를 polyline subgraph로 묶고 global interaction graph에서 서로 연결하는 VectorNet 강의 슬라이드" loading="lazy"></a>
+  <figcaption>Source: <a href="{{ "/assets/pdfs/study/autonomous-driving/lecture-15-prediction-02.pdf#page=16" | relative_url }}">Lecture 15, p. 16</a>. 점과 선분을 polyline별 feature로 모은 뒤, 오른쪽 global graph에서 lane·crosswalk·actor 사이 관계를 계산합니다.</figcaption>
+</figure>
 
 Actor-centric 좌표계를 쓰면 관심 차량을 원점에 두고 진행 방향을 한 축으로 고정합니다. 장면이 회전해도 관심 차량을 기준으로 비슷한 문제로 볼 수 있습니다.
 
@@ -156,6 +171,11 @@ Neural Motion Planner는 여러 LiDAR sweep과 HD map을 BEV grid에서 처리�
 - **Perception head:** 주변 actor의 현재·미래 box를 예측합니다.
 - **Cost volume head:** 미래 시각과 위치마다 ego vehicle이 지나갈 비용을 예측합니다.
 
+<figure class="study-source-figure" id="final-review-neural-motion-planner">
+  <a href="{{ "/assets/images/study/autonomous-driving/lecture-19/p14-neural-motion-planner.png" | relative_url }}"><img src="{{ "/assets/images/study/autonomous-driving/lecture-19/p14-neural-motion-planner.png" | relative_url }}" alt="LiDAR와 HD map을 받은 Neural Motion Planner가 미래 actor box와 시공간 cost volume 및 ego trajectory를 함께 출력하는 강의 슬라이드" loading="lazy"></a>
+  <figcaption>Source: <a href="{{ "/assets/pdfs/study/autonomous-driving/lecture-19-planning-control-03.pdf#page=14" | relative_url }}">Lecture 19, p. 14</a>. 공식 강의의 핵심 구조는 detection·prediction용 미래 box와 planning용 cost volume을 같은 입력에서 함께 만드는 것입니다.</figcaption>
+</figure>
+
 <figure class="study-source-figure" id="final-review-lidar-bev-lab">
   <a href="{{ "/assets/images/study/autonomous-driving/source-captures/adc-assignment3-kitti-bev.png" | relative_url }}"><img src="{{ "/assets/images/study/autonomous-driving/source-captures/adc-assignment3-kitti-bev.png" | relative_url }}" alt="LiDAR 원점을 기준으로 전방 x와 좌측 y 위치를 나타내고 높이 z를 색으로 표시한 KITTI BEV 실습 출력" loading="lazy"></a>
   <figcaption>Lab connection — source: <a href="{{ "/assets/notebooks/study/autonomous-driving/assignment-03-lidar-3d-object-detection.ipynb" | relative_url }}">Assignment 3 notebook, cell 12 (0-based), saved output</a>. 빨간 삼각형에서 시작해 가로축 전방 x, 세로축 좌측 y, 점 색의 높이 z를 읽습니다. 초록 box는 GT이므로 model prediction으로 읽지 않습니다.</figcaption>
@@ -175,6 +195,11 @@ GPT-Driver는 주변 객체, 주행 목표, 예상 움직임을 글로 받고 re
 
 LMDrive는 camera·LiDAR 특징과 navigation instruction을 함께 사용합니다. Instruction은 **어디로 갈지**, 센서는 **지금 갈 수 있는지** 알려 줍니다. Q-Former나 adapter는 sensor feature를 language model이 사용할 표현으로 연결합니다.
 
+<figure class="study-source-figure" id="final-review-lmdrive-architecture">
+  <a href="{{ "/assets/images/study/autonomous-driving/lecture-20/p37-lmdrive-architecture.png" | relative_url }}"><img src="{{ "/assets/images/study/autonomous-driving/lecture-20/p37-lmdrive-architecture.png" | relative_url }}" alt="여러 시각의 camera와 LiDAR 특징 및 navigation instruction을 Q-Former와 adapter로 language model에 넣어 control signal을 출력하는 LMDrive 강의 슬라이드" loading="lazy"></a>
+  <figcaption>Source: <a href="{{ "/assets/pdfs/study/autonomous-driving/lecture-20-planning-control-04.pdf#page=37" | relative_url }}">Lecture 20, p. 37</a>. 아래에서 multi-view sensor와 instruction을 각각 token으로 만들고, 가운데 language model을 거쳐 위쪽 control signal과 instruction 완료 여부를 출력합니다.</figcaption>
+</figure>
+
 원본 구조도는 <a href="https://openaccess.thecvf.com/content/CVPR2024/papers/Shao_LMDrive_Closed-Loop_End-to-End_Driving_with_Large_Language_Models_CVPR_2024_paper.pdf#page=5" target="_blank" rel="noopener">LMDrive paper, Figure 4</a>에서 확인할 수 있습니다. 왼쪽의 multi-view camera·LiDAR encoder에서 visual token을 만들고, 가운데 Q-Former와 adapter를 거쳐 오른쪽 language model이 instruction과 history를 함께 읽는 순서입니다.
 
 운전자 trajectory와의 L2 distance는 imitation 정도를 봅니다. Collision rate와 lane violation rate는 안전과 규칙 준수를 봅니다. 운전자와 조금 달라도 충돌이 적을 수 있으므로 한 지표만으로 모델을 평가하면 안 됩니다. 녹화된 장면에서 평가한 충돌률은 행동이 다음 장면을 바꾸는 완전한 closed-loop 결과와도 다릅니다.
@@ -185,12 +210,22 @@ Lecture 20의 metric과 language model만으로는 드문 사고 장면을 충�
 
 실제 도로에서는 사고나 드문 edge case를 반복해서 수집하기 어렵습니다. Simulation은 차량의 행동을 다음 상태와 센서 관측으로 바꾸므로 closed-loop 학습과 평가에 사용할 수 있습니다.
 
+<figure class="study-source-figure" id="final-review-simulation-edge-cases">
+  <a href="{{ "/assets/images/study/autonomous-driving/lecture-21/p16-simulation-edge-cases.png" | relative_url }}"><img src="{{ "/assets/images/study/autonomous-driving/lecture-21/p16-simulation-edge-cases.png" | relative_url }}" alt="실제 도로에서 사고 edge case를 모으기 어렵기 때문에 simulation을 도입한다는 동기와 충돌 장면 예시를 보여 주는 강의 슬라이드" loading="lazy"></a>
+  <figcaption>Source: <a href="{{ "/assets/pdfs/study/autonomous-driving/lecture-21-simulation.pdf#page=16" | relative_url }}">Lecture 21, p. 16</a>. Open-loop 데이터와 실제 도로 closed-loop 시행착오 모두 드문 사고 상황을 충분히 반복하기 어려워 simulation이 필요합니다.</figcaption>
+</figure>
+
 | 방식 | 다음 장면을 만드는 원리 | 장점 | 확인할 한계 |
 |---|---|---|---|
 | CARLA 같은 물리 기반 방식 | 사람이 구현한 도로·물리·센서 규칙 | 내부 상태와 정답을 얻기 쉽고 조건을 반복 가능 | 구현 비용, 현실과 다른 rendering·physics |
 | Diffusion world model | 주행 데이터에서 noise 제거와 장면 변화를 학습 | 복잡한 영상을 데이터에서 생성 | 물리적 타당성, 긴 시간 일관성, 데이터 편향 |
 
 Epona는 초기 주행 frame을 조건으로 미래 영상을 생성하는 diffusion world model입니다. 생성 영상이 자연스럽게 보여도 차량 운동과 안전 규칙이 정확하다는 보장은 없습니다. Sim-to-real 검증이 별도로 필요합니다.
+
+<figure class="study-source-figure" id="final-review-diffusion-process">
+  <a href="{{ "/assets/images/study/autonomous-driving/lecture-21/p24-diffusion-process.png" | relative_url }}"><img src="{{ "/assets/images/study/autonomous-driving/lecture-21/p24-diffusion-process.png" | relative_url }}" alt="깨끗한 이미지에 노이즈를 더하는 forward process와 U-Net으로 노이즈를 반복 제거하는 reverse diffusion process를 비교한 강의 슬라이드" loading="lazy"></a>
+  <figcaption>Source: <a href="{{ "/assets/pdfs/study/autonomous-driving/lecture-21-simulation.pdf#page=24" | relative_url }}">Lecture 21, p. 24</a>. 위쪽은 학습용 forward noising, 아래쪽은 생성용 reverse denoising입니다. 주행 world model은 이 복원 과정에 과거 frame과 trajectory 조건을 더합니다.</figcaption>
+</figure>
 
 Epona의 공개 원본 개요는 <a href="https://arxiv.org/abs/2506.24113" target="_blank" rel="noopener">official paper, Figure 1</a>에서 확인할 수 있습니다. A–D 패널은 장기 미래 장면 생성, trajectory 조건 제어, 교통 지식, motion planning을 각각 보여 주므로 영상 품질과 planner 성능을 같은 주장으로 합치지 않습니다.
 
@@ -240,16 +275,16 @@ Epona의 공개 원본 개요는 <a href="https://arxiv.org/abs/2506.24113" targ
 
 | 회차 | 주제 | 열 수 있는 자료 |
 |---:|---|---|
-| 12 | Object Tracking I | [Published study note](/study/autonomous-driving/lecture-12-object-tracking-01/) |
-| 13 | Object Tracking II | [Published study note](/study/autonomous-driving/lecture-13-object-tracking-02/) |
-| 14 | Prediction I | [Published study note](/study/autonomous-driving/lecture-14-prediction-01/) |
-| 15 | Prediction II | <a href="https://ecampus.kookmin.ac.kr/mod/xncommons/viewer.php?id=1995771" target="_blank" rel="noopener">Official eCampus recording</a> — login required |
-| 16 | Prediction III | [Published study note](/study/autonomous-driving/lecture-16-prediction-03/) |
-| 17 | Planning and Control I | [Published study note](/study/autonomous-driving/lecture-17-planning-control-01/) |
-| 18 | Planning and Control II | [Published study note](/study/autonomous-driving/lecture-18-planning-control-02/) |
-| 19 | Planning and Control III | [Published study note](/study/autonomous-driving/lecture-19-planning-control-03/) |
-| 20 | Planning and Control IV | [Published study note](/study/autonomous-driving/lecture-20-planning-control-04/) |
-| 21 | Simulation | <a href="https://ecampus.kookmin.ac.kr/mod/ubfile/view.php?id=2011550" target="_blank" rel="noopener">Official eCampus lecture material</a> · <a href="https://ecampus.kookmin.ac.kr/mod/xncommons/viewer.php?id=2012943" target="_blank" rel="noopener">recording</a> — login required |
+| 12 | Object Tracking I | [Lecture PDF](/assets/pdfs/study/autonomous-driving/lecture-12-object-tracking-01.pdf) · [Published study note](/study/autonomous-driving/lecture-12-object-tracking-01/) |
+| 13 | Object Tracking II | [Lecture PDF](/assets/pdfs/study/autonomous-driving/lecture-13-object-tracking-02.pdf) · [Published study note](/study/autonomous-driving/lecture-13-object-tracking-02/) |
+| 14 | Prediction I | [Lecture PDF](/assets/pdfs/study/autonomous-driving/lecture-14-prediction-01.pdf) · [Published study note](/study/autonomous-driving/lecture-14-prediction-01/) |
+| 15 | Prediction II | [Lecture PDF](/assets/pdfs/study/autonomous-driving/lecture-15-prediction-02.pdf) · <a href="https://ecampus.kookmin.ac.kr/mod/xncommons/viewer.php?id=1995771" target="_blank" rel="noopener">Official eCampus recording</a> — login required |
+| 16 | Prediction III | [Lecture PDF](/assets/pdfs/study/autonomous-driving/lecture-16-prediction-03.pdf) · [Published study note](/study/autonomous-driving/lecture-16-prediction-03/) |
+| 17 | Planning and Control I | [Lecture PDF](/assets/pdfs/study/autonomous-driving/lecture-17-planning-control-01.pdf) · [Published study note](/study/autonomous-driving/lecture-17-planning-control-01/) |
+| 18 | Planning and Control II | [Lecture PDF](/assets/pdfs/study/autonomous-driving/lecture-18-planning-control-02.pdf) · [Published study note](/study/autonomous-driving/lecture-18-planning-control-02/) |
+| 19 | Planning and Control III | [Lecture PDF](/assets/pdfs/study/autonomous-driving/lecture-19-planning-control-03.pdf) · [Published study note](/study/autonomous-driving/lecture-19-planning-control-03/) |
+| 20 | Planning and Control IV | [Lecture PDF](/assets/pdfs/study/autonomous-driving/lecture-20-planning-control-04.pdf) · [Published study note](/study/autonomous-driving/lecture-20-planning-control-04/) |
+| 21 | Simulation | [Lecture PDF](/assets/pdfs/study/autonomous-driving/lecture-21-simulation.pdf) · <a href="https://ecampus.kookmin.ac.kr/mod/xncommons/viewer.php?id=2012943" target="_blank" rel="noopener">Official eCampus recording</a> — login required |
 
 ### Lab and assignment connection
 
