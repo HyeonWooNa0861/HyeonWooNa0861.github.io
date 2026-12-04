@@ -27,13 +27,23 @@
   for (const item of items) {
     const feedback = item.querySelector(".quiz-feedback");
     const result = item.querySelector("[data-result]");
+    const answerDetail = item.querySelector("[data-answer-detail]");
     const response = item.querySelector("[data-response]");
     const kind = item.dataset.kind || (response ? "written" : "choice");
     const selfGradeButtons = [...item.querySelectorAll("[data-self-grade]")];
     const resetSelfGrade = () => selfGradeButtons.forEach(button => { button.setAttribute("aria-pressed", "false"); });
+    const clearAnswerDetail = () => {
+      answerDetail.textContent = "";
+      answerDetail.hidden = true;
+    };
+    const showAnswerDetail = text => {
+      answerDetail.textContent = text;
+      answerDetail.hidden = false;
+    };
     item.querySelector("button").hidden = false;
     item.addEventListener("submit", event => {
       event.preventDefault();
+      clearAnswerDetail();
       if (response) {
         if (!response.value.trim()) {
           response.setCustomValidity(kind === "written" ? "Write your answer before comparing." : "Enter a number before checking.");
@@ -52,12 +62,17 @@
         const correct = Number.isFinite(value) && Math.abs(value - answer) <= tolerance;
         results.set(item, correct ? "correct" : "incorrect");
         result.textContent = correct ? "Correct" : "Not quite";
+        if (!correct) {
+          const unit = item.dataset.answerUnit ? ` ${item.dataset.answerUnit}` : "";
+          showAnswerDetail(`Your answer: ${response.value.trim()}. Expected: ${item.dataset.answerDisplay}${unit}. Review the worked explanation below.`);
+        }
       } else {
         const choice = item.querySelector("input:checked");
         if (!choice) return;
         const correct = choice.value === item.dataset.answer;
         results.set(item, correct ? "correct" : "incorrect");
         result.textContent = correct ? "Correct" : "Not quite";
+        if (!correct) showAnswerDetail(`Why this choice is not correct: ${choice.dataset.wrongReason}`);
       }
       feedback.hidden = false;
       updateScore();
@@ -71,6 +86,10 @@
         const grade = button.dataset.selfGrade;
         results.set(item, grade);
         result.textContent = grade === "correct" ? "Self-graded: Correct" : "Self-graded: Incorrect";
+        clearAnswerDetail();
+        if (grade === "incorrect") {
+          showAnswerDetail("Compare your response with the sample answer and criteria, then revise the parts that do not yet meet the criteria.");
+        }
         updateScore();
         result.focus();
       });
@@ -79,6 +98,7 @@
       if (response) response.setCustomValidity("");
       feedback.hidden = true;
       resetSelfGrade();
+      clearAnswerDetail();
       if (results.delete(item)) updateScore();
     });
   }

@@ -9,12 +9,12 @@
   {% assign response_label = question.response_label | default: "Numeric answer" %}
   {% assign answer_display = question.answer_display | default: question.answer %}
   {% assign unit_label = question.unit_label | default: question.unit %}
-  <form class="quiz-item" autocomplete="off" data-question data-kind="{{ kind | escape }}" data-answer="{{ expected_answer | escape }}" data-tolerance="{{ question.tolerance | escape }}">
+  <form class="quiz-item" autocomplete="off" data-question data-kind="{{ kind | escape }}" data-answer="{{ expected_answer | escape }}" data-tolerance="{{ question.tolerance | escape }}" data-answer-display="{{ answer_display | escape }}" data-answer-unit="{{ question.unit | escape }}">
     <fieldset>
       <legend><small>{{ number | escape }} / {{ page.quiz_questions.size | escape }}{% if question.topic %} · {{ question.topic | escape }}{% endif %} · {% if kind == "choice" %}Multiple choice{% elsif kind == "number" %}Numeric response{% else %}Written response{% endif %}</small>{{ question.prompt | escape }}</legend>
       {% if question.choices %}
       {% for choice in question.choices %}
-      <label class="quiz-option"><input type="radio" name="q{{ number | escape }}" value="{{ forloop.index0 | escape }}" required> <span>{{ choice | escape }}</span></label>
+      <label class="quiz-option"><input type="radio" name="q{{ number | escape }}" value="{{ forloop.index0 | escape }}" data-wrong-reason="{{ question.wrong_reasons[forloop.index0] | escape }}" required> <span>{{ choice | escape }}</span></label>
       {% endfor %}
       {% elsif kind == "number" %}
       <label for="response-{{ number | escape }}">{{ response_label | escape }}</label>
@@ -27,9 +27,10 @@
     <button type="submit" hidden>{% if kind == "written" %}Compare answer{% else %}Check answer{% endif %}</button>
     <div class="quiz-feedback" hidden>
       <strong data-result tabindex="-1"></strong>
-      {% if kind == "choice" %}<p><b>Answer:</b> {{ question.choices[question.answer_index] | escape }}</p>
-      {% elsif kind == "number" %}<p><b>Answer:</b> {{ answer_display | escape }}{% if question.unit %} {{ question.unit | escape }}{% endif %}</p>
-      {% else %}<p><b>Sample answer:</b> {{ question.sample | escape }}</p>{% endif %}
+      <p class="quiz-answer-detail" data-answer-detail hidden></p>
+      {% if kind == "choice" %}<p class="quiz-answer"><b>Answer:</b> {{ question.choices[question.answer_index] | escape }}</p>
+      {% elsif kind == "number" %}<p class="quiz-answer"><b>Answer:</b> {{ answer_display | escape }}{% if question.unit %} {{ question.unit | escape }}{% endif %}</p>
+      {% else %}<p class="quiz-answer"><b>Sample answer:</b> {{ question.sample | escape }}</p>{% endif %}
       <p><b>{% if kind == "written" %}Criteria:{% else %}Why:{% endif %}</b> {{ question.explanation | escape }}</p>
       {% if kind == "written" %}
       <fieldset class="quiz-self-grade">

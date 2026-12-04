@@ -48,7 +48,19 @@ class FinalQuizzesTest < Minitest::Test
           assert_includes 0...q["choices"].size, answer
           assert_equal answer.to_s, form["data-answer"]
           assert_equal q["choices"], form.css("label.quiz-option span").map(&:text)
-          assert_equal q["choices"][answer], box.css("p").first.text.delete_prefix("Answer: ")
+          assert_equal q["choices"][answer], box.at_css("p.quiz-answer").text.delete_prefix("Answer: ")
+          reasons = q.fetch("wrong_reasons")
+          assert_equal q["choices"].size, reasons.size
+          reasons.each_with_index do |reason, index|
+            if index == answer
+              assert_nil reason
+            else
+              assert_kind_of String, reason
+              refute_empty reason.strip
+              assert_match(/[가-힣]/, reason)
+            end
+          end
+          assert_equal reasons.map(&:to_s), form.css("input[type='radio']").map { |input| input["data-wrong-reason"] }
         elsif q.key?("answer")
           answer = q.fetch("answer")
           tolerance = q.fetch("tolerance")
@@ -70,6 +82,8 @@ class FinalQuizzesTest < Minitest::Test
           assert_equal %w[correct incorrect], grade_buttons.map { |button| button["data-self-grade"] }
           assert grade_buttons.all? { |button| button["aria-pressed"] == "false" }
         end
+        detail = form.at_css("[data-answer-detail][hidden]")
+        assert detail, "each question needs a resettable answer-detail region"
       end
       if course == "speech-and-audio-recognition"
         assert_equal 15, questions.size

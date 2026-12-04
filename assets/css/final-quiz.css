@@ -19,6 +19,7 @@
 .final-quiz :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .final-quiz .quiz-feedback { margin-top: 1rem; border-inline-start: .2rem solid var(--accent); padding-inline-start: 1rem; }
 .final-quiz .quiz-feedback p { margin: .35rem 0; text-indent: 0; }
+.final-quiz .quiz-answer-detail { padding: .55rem .7rem; background: var(--accent-soft); }
 .final-quiz .quiz-self-grade { margin-top: 1rem; }
 .final-quiz .quiz-self-grade legend { margin-bottom: .2rem; font-size: 1rem; }
 .final-quiz .quiz-self-grade button { margin-inline-end: .45rem; }
