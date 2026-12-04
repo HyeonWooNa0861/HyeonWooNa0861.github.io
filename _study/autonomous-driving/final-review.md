@@ -1,6 +1,7 @@
 ---
 layout: default
 date: 2026-12-01 22:20:00 +0900
+last_modified_at: 2026-12-04 16:32:12 +0900
 title: "Autonomous Driving Computing: Final Review"
 course: "Autonomous Driving"
 topic: "Object Tracking, Motion Prediction, Planning, Control, and Simulation"
@@ -16,7 +17,7 @@ keywords:
 
 # Autonomous Driving Computing: Final Review
 
-> **핵심:** 기말 범위는 **Lecture 12 Object Tracking부터 Lecture 21 Simulation까지**입니다. 흐름은 현재 객체를 시간축으로 연결하고, 미래 움직임을 여러 후보로 예측하고, 실행 가능한 ego trajectory를 선택하고, control로 실행한 뒤, closed-loop 환경에서 결과를 다시 관찰하는 과정입니다.
+앞차가 횡단보도 앞에서 감속합니다. 자율주행차는 먼저 여러 화면에 보이는 차가 **같은 앞차**인지 확인하고, 그 차가 멈출지 계속 갈지 예측합니다. 그다음에야 내 차가 언제 어디서 감속할지 정하고 브레이크를 제어합니다. 내가 감속하면 앞차와의 거리도 달라집니다. 그 결과를 다시 관찰해 다음 행동을 고르는 것이 **폐루프(closed-loop)**입니다. 12강의 추적부터 21강의 시뮬레이션까지, 각 단계가 이 상황에서 어떤 질문에 답하는지 살펴봅니다.
 
 > [**Open the Final Quiz**]({{ "/study/autonomous-driving/final-quiz/" | relative_url }})
 
@@ -49,6 +50,11 @@ Lecture 12의 Hungarian algorithm은 일대일 배정을 해결하지만, 검출
 | Kalman filter | 이전 상태에서 현재 위치와 속도를 추정 | motion model과 measurement | 비선형 운동, 긴 가림, 잘못된 noise 가정 |
 | SORT | Kalman prediction과 Hungarian association을 연결 | motion과 box overlap | 객체가 교차하면 ID switch 가능 |
 | DeepSORT | SORT에 appearance feature와 matching cascade 추가 | motion과 appearance | domain shift와 외형 유사성에 영향 |
+
+<figure class="study-source-figure" id="final-review-sort-pipeline">
+  <a href="{{ "/assets/images/study/autonomous-driving/source-captures/adc-13-p13.png" | relative_url }}"><img src="{{ "/assets/images/study/autonomous-driving/source-captures/adc-13-p13.png" | relative_url }}" alt="Video detector와 Kalman prediction을 IoU matrix 및 assignment로 결합하고 결과를 tracker에 되먹이는 SORT 강의 슬라이드" loading="lazy"></a>
+  <figcaption>Source: <a href="{{ "/assets/pdfs/study/autonomous-driving/lecture-13-object-tracking-02.pdf#page=13" | relative_url }}">Lecture 13, p. 13</a>. 왼쪽의 detector 출력과 아래의 Kalman prediction을 가운데 IoU matrix에서 비교하고, assignment 결과가 오른쪽 tracker와 다음 prediction으로 돌아가는 순서로 읽습니다.</figcaption>
+</figure>
 
 Kalman filter는 tracker 전체가 아니라 **상태 추정기**입니다. SORT와 DeepSORT는 검출, 추정, 배정, track 관리를 묶은 시스템입니다.
 
@@ -96,6 +102,11 @@ $$
 4. 전체 trajectory를 다시 scoring합니다.
 5. 유사한 경로를 줄여 다양한 최종 후보를 남깁니다.
 
+<figure class="study-source-figure" id="final-review-tnt-pipeline">
+  <a href="{{ "/assets/images/study/autonomous-driving/lecture-16-p22.png" | relative_url }}"><img src="{{ "/assets/images/study/autonomous-driving/lecture-16-p22.png" | relative_url }}" alt="HD map과 actor에서 target 후보를 만들고 VectorNet, target prediction, motion estimation, trajectory scoring을 거쳐 K개 경로를 남기는 TNT 강의 슬라이드" loading="lazy"></a>
+  <figcaption>Source: <a href="{{ "/assets/pdfs/study/autonomous-driving/lecture-16-prediction-03.pdf#page=22" | relative_url }}">Lecture 16, p. 22</a>. 위쪽은 context encoding부터 trajectory scoring까지 왼쪽에서 오른쪽으로 읽고, 아래쪽의 N, M, K는 target 후보, 생성 trajectory, 최종 trajectory가 줄어드는 순서로 읽습니다.</figcaption>
+</figure>
+
 Target score와 trajectory score는 다릅니다. Target이 좋아도 그곳까지 가는 중간 경로가 나쁠 수 있습니다. NMS와 비슷한 선택은 중복을 줄일 뿐, 모든 가능한 미래나 안전을 보장하지 않습니다.
 
 여러 미래를 예측했다면 다음 질문은 **ego vehicle이 그 가능성을 보고 어떻게 움직일 것인가**입니다. 이 때문에 Lecture 17은 주변 actor의 prediction을 입력으로 받아 route, behavior, motion planning을 차례로 설명합니다.
@@ -109,6 +120,11 @@ Target score와 trajectory score는 다릅니다. Target이 좋아도 그곳까�
 | Path | 시간 정보가 없는 공간 곡선 |
 | Trajectory | 각 위치에 도달할 시간이 붙은 path |
 | Control command | steering, throttle, brake 같은 구동기 입력 |
+
+<figure class="study-source-figure" id="final-review-planning-overview">
+  <a href="{{ "/assets/images/study/autonomous-driving/lecture-17/p12-planning-overview.jpg" | relative_url }}"><img src="{{ "/assets/images/study/autonomous-driving/lecture-17/p12-planning-overview.jpg" | relative_url }}" alt="Perception과 prediction이 정리한 도로 장면에서 안전한 path 또는 trajectory를 만드는 planning 목표를 설명한 강의 슬라이드" loading="lazy"></a>
+  <figcaption>Source: <a href="{{ "/assets/pdfs/study/autonomous-driving/lecture-17-planning-control-01.pdf#page=12" | relative_url }}">Lecture 17, p. 12</a>. 가운데 BEV 장면에서 장애물과 다른 actor의 미래를 먼저 보고, 그 사이로 ego vehicle이 따라갈 안전한 path 또는 시간 trajectory를 만든다고 읽습니다.</figcaption>
+</figure>
 
 Route planning은 도로망을 weighted directed graph로 보고 Dijkstra나 A*로 경로를 찾을 수 있습니다. A*는 현재까지의 비용 $$g$$와 남은 비용 추정 $$h$$를 합친 $$f=g+h$$로 탐색 순서를 정합니다. Behavior planning의 FSM은 전환 조건을 읽기 쉽지만, 정의하지 않은 상태와 guard 충돌을 자동으로 없애지 않습니다.
 
@@ -124,6 +140,11 @@ Lecture 17의 세 단계 구조는 중간 판단을 확인하기 쉽지만, 모�
 
 **Open-loop learning**은 기록된 전문가 상태와 행동을 학습합니다. 학습이 쉽지만 모델의 작은 실수가 다음 입력을 바꾸는 상황을 데이터에서 보지 못할 수 있습니다. **Closed-loop learning**은 행동이 다음 상태를 바꾸고, 그 결과가 다시 입력으로 돌아옵니다. Distribution shift를 직접 다룰 수 있지만 실제 도로에서 위험한 exploration을 하기 어렵습니다.
 
+<figure class="study-source-figure" id="final-review-closed-loop">
+  <a href="{{ "/assets/images/study/autonomous-driving/lecture-18/p28-closed-loop-rl.jpg" | relative_url }}"><img src="{{ "/assets/images/study/autonomous-driving/lecture-18/p28-closed-loop-rl.jpg" | relative_url }}" alt="Model의 action이 environment를 바꾸고 observation과 reward가 다시 model로 돌아오는 closed-loop reinforcement learning 강의 슬라이드" loading="lazy"></a>
+  <figcaption>Source: <a href="{{ "/assets/pdfs/study/autonomous-driving/lecture-18-planning-control-02.pdf#page=28" | relative_url }}">Lecture 18, p. 28</a>. Model의 action이 environment를 바꾸고, 바뀐 상태의 observation과 reward가 다시 model로 돌아오는 원을 따라 읽습니다.</figcaption>
+</figure>
+
 Actor–critic에서는 actor가 행동을 만들고 critic이 state–action의 장기 return을 평가합니다. Reward가 잘못 정의되면 높은 return이 곧 안전한 운전을 뜻하지 않을 수 있습니다.
 
 End-to-end model이 command만 바로 내면 빠르게 연결할 수 있지만, 무엇을 보고 그 결정을 했는지 조사하기 어렵습니다. Lecture 19의 Neural Motion Planner는 주변 actor의 box와 cost volume을 중간 출력으로 함께 보여 이 판단 근거를 확인하려고 합니다.
@@ -134,6 +155,13 @@ Neural Motion Planner는 여러 LiDAR sweep과 HD map을 BEV grid에서 처리�
 
 - **Perception head:** 주변 actor의 현재·미래 box를 예측합니다.
 - **Cost volume head:** 미래 시각과 위치마다 ego vehicle이 지나갈 비용을 예측합니다.
+
+<figure class="study-source-figure" id="final-review-lidar-bev-lab">
+  <a href="{{ "/assets/images/study/autonomous-driving/source-captures/adc-assignment3-kitti-bev.png" | relative_url }}"><img src="{{ "/assets/images/study/autonomous-driving/source-captures/adc-assignment3-kitti-bev.png" | relative_url }}" alt="LiDAR 원점을 기준으로 전방 x와 좌측 y 위치를 나타내고 높이 z를 색으로 표시한 KITTI BEV 실습 출력" loading="lazy"></a>
+  <figcaption>Lab connection — source: <a href="{{ "/assets/notebooks/study/autonomous-driving/assignment-03-lidar-3d-object-detection.ipynb" | relative_url }}">Assignment 3 notebook, cell 12 (0-based), saved output</a>. 빨간 삼각형에서 시작해 가로축 전방 x, 세로축 좌측 y, 점 색의 높이 z를 읽습니다. 초록 box는 GT이므로 model prediction으로 읽지 않습니다.</figcaption>
+</figure>
+
+실습의 한 frame BEV는 LiDAR 입력의 좌표와 희소성을 확인하는 그림입니다. Neural Motion Planner는 여기에 10개 sweep의 시간 정보와 HD map channel을 더합니다. 전체 network와 cost volume의 원본 구조는 <a href="https://openaccess.thecvf.com/content_CVPR_2019/papers/Zeng_End-To-End_Interpretable_Neural_Motion_Planner_CVPR_2019_paper.pdf#page=2" target="_blank" rel="noopener">CVPR 2019 paper, Figure 1</a>에서 확인할 수 있습니다.
 
 각 미래 시각에서 cost가 가장 낮은 pixel만 이어 붙이면 차량이 갑자기 방향을 바꾸는 경로가 될 수 있습니다. 그래서 steering과 acceleration 조건을 사용해 **실행 가능한 trajectory 후보를 먼저 만들고**, 각 후보가 지나가는 위치의 cost를 시간축으로 합산합니다.
 
@@ -146,6 +174,8 @@ Neural Motion Planner는 여러 LiDAR sweep과 HD map을 BEV grid에서 처리�
 GPT-Driver는 주변 객체, 주행 목표, 예상 움직임을 글로 받고 reasoning과 trajectory 좌표를 출력합니다. 중간 판단을 읽을 수 있지만 설명이 그럴듯하다는 사실만으로 안전을 보장하지 않습니다.
 
 LMDrive는 camera·LiDAR 특징과 navigation instruction을 함께 사용합니다. Instruction은 **어디로 갈지**, 센서는 **지금 갈 수 있는지** 알려 줍니다. Q-Former나 adapter는 sensor feature를 language model이 사용할 표현으로 연결합니다.
+
+원본 구조도는 <a href="https://openaccess.thecvf.com/content/CVPR2024/papers/Shao_LMDrive_Closed-Loop_End-to-End_Driving_with_Large_Language_Models_CVPR_2024_paper.pdf#page=5" target="_blank" rel="noopener">LMDrive paper, Figure 4</a>에서 확인할 수 있습니다. 왼쪽의 multi-view camera·LiDAR encoder에서 visual token을 만들고, 가운데 Q-Former와 adapter를 거쳐 오른쪽 language model이 instruction과 history를 함께 읽는 순서입니다.
 
 운전자 trajectory와의 L2 distance는 imitation 정도를 봅니다. Collision rate와 lane violation rate는 안전과 규칙 준수를 봅니다. 운전자와 조금 달라도 충돌이 적을 수 있으므로 한 지표만으로 모델을 평가하면 안 됩니다. 녹화된 장면에서 평가한 충돌률은 행동이 다음 장면을 바꾸는 완전한 closed-loop 결과와도 다릅니다.
 
@@ -162,7 +192,9 @@ Lecture 20의 metric과 language model만으로는 드문 사고 장면을 충�
 
 Epona는 초기 주행 frame을 조건으로 미래 영상을 생성하는 diffusion world model입니다. 생성 영상이 자연스럽게 보여도 차량 운동과 안전 규칙이 정확하다는 보장은 없습니다. Sim-to-real 검증이 별도로 필요합니다.
 
-## 8. 한 문제를 끝까지 연결합니다
+Epona의 공개 원본 개요는 <a href="https://arxiv.org/abs/2506.24113" target="_blank" rel="noopener">official paper, Figure 1</a>에서 확인할 수 있습니다. A–D 패널은 장기 미래 장면 생성, trajectory 조건 제어, 교통 지식, motion planning을 각각 보여 주므로 영상 품질과 planner 성능을 같은 주장으로 합치지 않습니다.
+
+## 마지막 핵심 정리: 한 교차로에서 각 단계가 내리는 판단
 
 교차로에서 앞 차량이 감속하고 보행자가 진입하는 상황을 생각해 보겠습니다.
 
@@ -187,15 +219,38 @@ Epona는 초기 주행 frame을 조건으로 미래 영상을 생성하는 diffu
 - L2, collision rate, lane violation rate가 답하는 질문을 구분할 수 있습니까?
 - 물리 기반 simulation과 diffusion world model의 장단점을 비교할 수 있습니까?
 
-## Source Notes
+<details markdown="block">
+<summary markdown="span">Review Answers: Final checklist</summary>
 
-- [Lecture 12: Object Tracking I]({{ "/study/autonomous-driving/lecture-12-object-tracking-01/" | relative_url }})
-- [Lecture 13: Object Tracking II]({{ "/study/autonomous-driving/lecture-13-object-tracking-02/" | relative_url }})
-- [Lecture 14: Prediction I]({{ "/study/autonomous-driving/lecture-14-prediction-01/" | relative_url }})
-- {% include study-note-reference.html url="/study/autonomous-driving/lecture-15-prediction-02/" label="Lecture 15: Prediction II" %}
-- [Lecture 16: Prediction III]({{ "/study/autonomous-driving/lecture-16-prediction-03/" | relative_url }})
-- [Lecture 17: Planning and Control I]({{ "/study/autonomous-driving/lecture-17-planning-control-01/" | relative_url }})
-- [Lecture 18: Planning and Control II]({{ "/study/autonomous-driving/lecture-18-planning-control-02/" | relative_url }})
-- [Lecture 19: Planning and Control III]({{ "/study/autonomous-driving/lecture-19-planning-control-03/" | relative_url }})
-- [Lecture 20: Planning and Control IV]({{ "/study/autonomous-driving/lecture-20-planning-control-04/" | relative_url }})
-- {% include study-note-reference.html url="/study/autonomous-driving/lecture-21-simulation/" label="Lecture 21: Simulation" %}
+1. Detection은 한 frame의 객체를 찾고 tracking은 같은 객체의 ID를 시간축으로 유지합니다. Prediction은 다른 actor의 미래 후보를 만들고 planning은 ego vehicle의 trajectory를 선택합니다.
+2. 개별 최근접 선택은 여러 track이 같은 detection을 고를 수 있습니다. Hungarian algorithm은 전체 비용합을 비교하면서 일대일 배정을 찾습니다.
+3. Kalman filter는 상태를 예측·보정하는 추정기입니다. SORT는 이 예측을 detection과 배정·track 관리에 연결하고, DeepSORT는 appearance matching과 cascade를 더합니다.
+4. ADE는 전체 horizon의 평균 위치 오차이고 FDE는 마지막 위치 오차입니다. 마지막 점을 맞혀 FDE가 작아도 중간 경로가 틀리면 ADE는 클 수 있습니다.
+5. Route는 도로망의 큰 구간, path는 시간 없는 공간 곡선, trajectory는 시간 정보가 붙은 path, command는 steering·throttle·brake 입력입니다.
+6. Open-loop는 기록된 입력과 정답 행동을 비교합니다. Closed-loop는 model action이 다음 상태를 바꾸고 그 관측이 다시 model에 들어옵니다.
+7. 시각별 최저 cost 위치는 서로 독립적이어서 차량 동역학을 어길 수 있습니다. Steering·acceleration 조건을 만족하는 후보를 먼저 만든 뒤 경로 전체 cost를 합산해야 합니다.
+8. L2는 운전자 trajectory와의 유사도, collision rate는 충돌, lane violation rate는 차선·주행 영역 위반을 봅니다. 한 지표가 다른 두 질문에 답하지 않습니다.
+9. 물리 기반 simulation은 상태와 규칙을 명시해 반복하기 쉽지만 현실 차이가 남습니다. Diffusion world model은 데이터의 복잡한 장면을 생성하지만 물리적 타당성과 장기 일관성을 별도로 검증해야 합니다.
+
+</details>
+
+## Source Materials
+
+기말 복습 범위는 **Lecture 12 Object Tracking I부터 Lecture 21 Simulation까지**입니다. eCampus 자료와 녹화는 로그인이 필요합니다.
+
+| 회차 | 주제 | 열 수 있는 자료 |
+|---:|---|---|
+| 12 | Object Tracking I | [Published study note](/study/autonomous-driving/lecture-12-object-tracking-01/) |
+| 13 | Object Tracking II | [Published study note](/study/autonomous-driving/lecture-13-object-tracking-02/) |
+| 14 | Prediction I | [Published study note](/study/autonomous-driving/lecture-14-prediction-01/) |
+| 15 | Prediction II | <a href="https://ecampus.kookmin.ac.kr/mod/xncommons/viewer.php?id=1995771" target="_blank" rel="noopener">Official eCampus recording</a> — login required |
+| 16 | Prediction III | [Published study note](/study/autonomous-driving/lecture-16-prediction-03/) |
+| 17 | Planning and Control I | [Published study note](/study/autonomous-driving/lecture-17-planning-control-01/) |
+| 18 | Planning and Control II | [Published study note](/study/autonomous-driving/lecture-18-planning-control-02/) |
+| 19 | Planning and Control III | [Published study note](/study/autonomous-driving/lecture-19-planning-control-03/) |
+| 20 | Planning and Control IV | [Published study note](/study/autonomous-driving/lecture-20-planning-control-04/) |
+| 21 | Simulation | <a href="https://ecampus.kookmin.ac.kr/mod/ubfile/view.php?id=2011550" target="_blank" rel="noopener">Official eCampus lecture material</a> · <a href="https://ecampus.kookmin.ac.kr/mod/xncommons/viewer.php?id=2012943" target="_blank" rel="noopener">recording</a> — login required |
+
+### Lab and assignment connection
+
+별도 기말 실습·과제 범위는 확인되지 않았습니다. Lab 1–2와 Assignments 1–3은 중간고사 복습 자료입니다. 이 글의 LiDAR BEV 그림은 [Assignment 3: LiDAR 3D Object Detection]({{ "/assignment/autonomous-driving/assignment-03-lidar-3d-object-detection/" | relative_url }})에서 Neural Motion Planner 입력을 읽는 **선행 실습 연결**로만 재사용했으며, 기말 범위를 확장하지 않습니다.

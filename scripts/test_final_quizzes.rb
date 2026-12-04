@@ -21,7 +21,7 @@ class FinalQuizzesTest < Minitest::Test
   def test_final_review_is_the_only_study_note_linking_each_quiz
     site = self.class.site
     notes = site.collections.fetch("study").docs
-    %w[algorithms autonomous-driving].each do |course|
+    %w[algorithms autonomous-driving speech-and-audio-recognition].each do |course|
       base = "/study/#{course}/"
       review = base + "final-review/"
       quiz = base + "final-quiz/"
@@ -49,9 +49,27 @@ class FinalQuizzesTest < Minitest::Test
           assert_equal answer.to_s, form["data-answer"]
           assert_equal q["choices"], form.css("label.quiz-option span").map(&:text)
           assert_equal q["choices"][answer], box.css("p").first.text.delete_prefix("Answer: ")
+        elsif q.key?("answer")
+          answer = q.fetch("answer")
+          tolerance = q.fetch("tolerance")
+          assert_kind_of Numeric, answer
+          assert_operator tolerance, :>, 0
+          assert_equal "number", form["data-kind"]
+          assert_equal answer.to_s, form["data-answer"]
+          assert_equal tolerance.to_s, form["data-tolerance"]
+          assert form.at_css("input[type='text'][inputmode='decimal'][data-response][required]")
+          assert_equal q.fetch("unit_label", q["unit"]), form.at_css(".quiz-unit")&.text
+          assert box.text.include?(q.fetch("answer_display", answer.to_s))
         else
+          assert_equal "written", form["data-kind"]
           assert box.text.include?(q.fetch("sample"))
         end
+      end
+      if course == "speech-and-audio-recognition"
+        assert_equal 15, questions.size
+        assert_equal 9, questions.count { |q| q["choices"] }
+        assert_equal 5, questions.count { |q| q.key?("answer") }
+        assert_equal 1, questions.count { |q| q["sample"] }
       end
     end
   end

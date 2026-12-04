@@ -4,24 +4,33 @@
   <noscript>Enable JavaScript to check answers and compare written responses.</noscript>
   {% for question in page.quiz_questions %}
   {% assign number = forloop.index %}
-  <form class="quiz-item" autocomplete="off" data-question data-answer="{{ question.answer_index | escape }}">
+  {% if question.choices %}{% assign kind = "choice" %}{% elsif question.answer != nil %}{% assign kind = "number" %}{% else %}{% assign kind = "written" %}{% endif %}
+  {% if kind == "choice" %}{% assign expected_answer = question.answer_index %}{% else %}{% assign expected_answer = question.answer %}{% endif %}
+  {% assign response_label = question.response_label | default: "Numeric answer" %}
+  {% assign answer_display = question.answer_display | default: question.answer %}
+  {% assign unit_label = question.unit_label | default: question.unit %}
+  <form class="quiz-item" autocomplete="off" data-question data-kind="{{ kind | escape }}" data-answer="{{ expected_answer | escape }}" data-tolerance="{{ question.tolerance | escape }}">
     <fieldset>
-      <legend><small>{{ number | escape }} / {{ page.quiz_questions.size | escape }} · {% if question.choices %}Multiple choice{% else %}Written response{% endif %}</small>{{ question.prompt | escape }}</legend>
+      <legend><small>{{ number | escape }} / {{ page.quiz_questions.size | escape }}{% if question.topic %} · {{ question.topic | escape }}{% endif %} · {% if kind == "choice" %}Multiple choice{% elsif kind == "number" %}Numeric response{% else %}Written response{% endif %}</small>{{ question.prompt | escape }}</legend>
       {% if question.choices %}
       {% for choice in question.choices %}
       <label class="quiz-option"><input type="radio" name="q{{ number | escape }}" value="{{ forloop.index0 | escape }}" required> <span>{{ choice | escape }}</span></label>
       {% endfor %}
+      {% elsif kind == "number" %}
+      <label for="response-{{ number | escape }}">{{ response_label | escape }}</label>
+      <span class="quiz-number"><input id="response-{{ number | escape }}" type="text" inputmode="decimal" data-response required>{% if unit_label %} <span class="quiz-unit">{{ unit_label | escape }}</span>{% endif %}</span>
       {% else %}
       <label for="response-{{ number | escape }}">Your response</label>
-      <textarea id="response-{{ number | escape }}" rows="3" required></textarea>
+      <textarea id="response-{{ number | escape }}" rows="3" data-response required></textarea>
       {% endif %}
     </fieldset>
-    <button type="submit" hidden>{% if question.choices %}Check answer{% else %}Compare answer{% endif %}</button>
+    <button type="submit" hidden>{% if kind == "written" %}Compare answer{% else %}Check answer{% endif %}</button>
     <div class="quiz-feedback" hidden>
       <strong data-result tabindex="-1"></strong>
-      {% if question.choices %}<p><b>Answer:</b> {{ question.choices[question.answer_index] | escape }}</p>
+      {% if kind == "choice" %}<p><b>Answer:</b> {{ question.choices[question.answer_index] | escape }}</p>
+      {% elsif kind == "number" %}<p><b>Answer:</b> {{ answer_display | escape }}{% if question.unit %} {{ question.unit | escape }}{% endif %}</p>
       {% else %}<p><b>Sample answer:</b> {{ question.sample | escape }}</p>{% endif %}
-      <p><b>{% if question.choices %}Why:{% else %}Criteria:{% endif %}</b> {{ question.explanation | escape }}</p>
+      <p><b>{% if kind == "written" %}Criteria:{% else %}Why:{% endif %}</b> {{ question.explanation | escape }}</p>
     </div>
   </form>
   {% endfor %}

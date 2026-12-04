@@ -1,6 +1,7 @@
 ---
 layout: default
 date: 2026-12-01 22:59:01 +0900
+last_modified_at: 2026-12-04 16:32:05 +0900
 title: "Algorithms: Final Review"
 course: "Algorithms"
 topic: "Comprehensive Review from Graph Basics through NP-Completeness"
@@ -37,7 +38,7 @@ keywords:
 | Lecture 18–19 | 긴 문자열에서 패턴 위치를 찾습니까? | KMP, Horspool, Boyer–Moore |
 | Lecture 20 | 해결·검증·환원 가능성을 분류합니까? | P, NP, NP-hard, NP-complete |
 
-Lecture 12–20 PDF에는 별도의 `Practice` 표제로 제시된 문항·해답 묶음이 없습니다. Lecture 15·16은 Assignment #3 공지를 포함하지만, 현재 공개된 Algorithms Assignment 글은 중간 범위의 Assignment 1·2뿐입니다. 따라서 이 글과 Final Quiz의 새 문항은 **강의 개념을 조합한 작성자 연습문제**이며 공식 기출·정답이 아닙니다.
+복습 질문과 퀴즈는 강의 개념을 적용해 보는 연습문제이며, 공식 기출문제가 아닙니다.
 
 ## 1. Graph Basics: 문제를 그래프로 바꾸기
 
@@ -47,6 +48,11 @@ Lecture 12–20 PDF에는 별도의 `Practice` 표제로 제시된 문항·해�
 
 DFS는 한 경로를 깊게 탐색합니다. BFS는 시작점에서 간선 수가 같은 정점을 한 층씩 방문합니다. 비가중 그래프에서 BFS level은 최소 간선 수입니다. 간선 비용이 다르면 최소 비용을 뜻하지 않습니다.
 
+<figure class="study-source-figure">
+  <a href="{{ "/assets/pdfs/study/algorithms/lecture-12-graph-basics.pdf#page=29" | relative_url }}" target="_blank" rel="noopener"><img src="{{ "/assets/images/study/algorithms/lecture-12/bfs-levels.jpg" | relative_url }}" alt="시작 정점 0에서 정점 1, 2, 3을 level 1로 방문하고 정점 4를 level 2에서 방문하는 BFS 원본 슬라이드" loading="lazy"></a>
+  <figcaption>Lecture 12 PDF p. 29. 정점 `0`에서 시작해 점선의 Level 0, 1, 2를 위에서 아래로 읽습니다. 노란 번호는 queue에서 처음 발견되는 순서이며, level은 가중치 합이 아니라 최소 간선 수입니다.</figcaption>
+</figure>
+
 Lecture 12는 그래프를 **인접 행렬·인접 리스트로 표현하는 법**과 **DFS·BFS로 순회하는 법**을 함께 정리합니다. Lecture 13은 이 기초 위에서, 그래프의 연결 집합이 합쳐질 때 소속을 빠르게 관리하는 문제로 넘어갑니다.
 
 ## 2. Disjoint Sets: 연결 여부를 빠르게 갱신하기
@@ -54,6 +60,11 @@ Lecture 12는 그래프를 **인접 행렬·인접 리스트로 표현하는 법
 Union-Find는 서로 겹치지 않는 집합을 forest로 관리합니다. `find(x)`는 집합의 root를 찾고, `union(x, y)`는 두 root가 다를 때 합칩니다.
 
 Union by rank는 낮은 트리를 높은 트리 아래에 붙입니다. Path compression은 `find`가 지나간 정점을 root에 가깝게 연결합니다. 배열의 중간 parent 값은 집합 대표가 아닐 수 있으므로, 같은 집합 여부는 `find(x) == find(y)`로 확인합니다.
+
+<figure class="study-source-figure">
+  <a href="{{ "/assets/pdfs/study/algorithms/lecture-13-disjoint-sets.pdf#page=19" | relative_url }}" target="_blank" rel="noopener"><img src="{{ "/assets/images/study/algorithms/source-figures/lecture-13-p19-path-compression.jpg" | relative_url }}" alt="find-set 10이 10, 8, 5, 2, 1 경로를 찾은 뒤 방문한 정점을 root 1에 직접 연결하는 path compression 원본 슬라이드" loading="lazy"></a>
+  <figcaption>Lecture 13 PDF p. 19. 왼쪽에서 `10 → 8 → 5 → 2 → 1`로 root를 찾고, 오른쪽에서 그 경로의 정점이 root `1`을 직접 가리키는 변화를 읽습니다. 원문 재귀 코드의 반환값 보완은 Lecture 13 해설을 따릅니다.</figcaption>
+</figure>
 
 이 자료구조는 다음 강의의 Kruskal을 준비합니다. 간선의 두 끝점이 이미 같은 집합이면 그 간선을 더할 때 cycle이 생기고, 서로 다른 집합이면 선택한 뒤 두 집합을 합칠 수 있습니다.
 
@@ -65,6 +76,8 @@ Minimum Spanning Tree는 연결된 무방향 가중 그래프에서 모든 정�
 - **Prim:** 현재 트리와 바깥 정점을 잇는 간선 중 가장 싼 간선을 고릅니다.
 
 Kruskal은 간선 정렬과 Union-Find가 중심입니다. Prim은 priority queue와 방문 집합이 중심입니다. 두 방법 모두 cut을 가로지르는 안전한 최소 간선을 고릅니다.
+
+**원문 위치:** Lecture 14 PDF p. 13은 Kruskal의 정렬·cycle 검사 순서, p. 25는 Prim의 트리 경계 확장을 제시합니다. [Lecture 14 정식 강의 글]({{ "/study/algorithms/lecture-14-minimum-spanning-tree/" | relative_url }})에서 두 알고리즘의 연결을 이어서 확인합니다.
 
 다음 최단 경로도 가중 그래프를 다루지만 목표가 다릅니다. MST는 모든 정점을 잇는 **전체 간선 비용**, 최단 경로는 한 출발지에서 각 목적지까지 가는 **경로 비용**을 줄입니다.
 
@@ -79,6 +92,8 @@ $$
 - **Dijkstra:** 모든 간선 가중치가 0 이상일 때 사용합니다. 아직 확정하지 않은 정점 중 거리가 가장 작은 정점을 확정합니다.
 - **Bellman–Ford:** 음수 간선을 허용합니다. 모든 간선을 $$\lvert V\rvert-1$$번 완화하고, 한 번 더 완화하여 도달 가능한 음수 cycle을 검사합니다.
 
+**원문 위치:** Lecture 15 PDF p. 12는 Dijkstra의 비음수 가중치 조건, p. 24는 음수 간선 반례, p. 27은 Bellman–Ford의 전체 간선 relaxation을 설명합니다. [Lecture 15 정식 강의 글]({{ "/study/algorithms/lecture-15-single-source-shortest-path/" | relative_url }})에서 예제와 적용 조건을 이어서 확인합니다.
+
 MST는 선택한 **전체 간선 합**을 줄입니다. 최단 경로는 출발지에서 목적지까지의 **경로 합**을 줄입니다.
 
 그다음 위상 정렬에서는 비용을 줄이는 대신, directed edge가 뜻하는 선후 관계를 지키는 순서를 찾습니다.
@@ -89,6 +104,11 @@ MST는 선택한 **전체 간선 합**을 줄입니다. 최단 경로는 출발�
 
 - **Kahn:** indegree가 0인 정점을 꺼내고 나가는 간선을 제거합니다.
 - **DFS postorder:** 후속 정점을 모두 처리한 뒤 현재 정점을 stack에 넣고 순서를 뒤집습니다.
+
+<figure class="study-source-figure">
+  <a href="{{ "/assets/pdfs/study/algorithms/lecture-16-topological-sorting.pdf#page=20" | relative_url }}" target="_blank" rel="noopener"><img src="{{ "/assets/images/study/algorithms/lecture-16/p20-kahn-example.jpg" | relative_url }}" alt="라면 조리 작업 DAG에서 진입 차수가 0인 작업을 제거하며 초록색 정렬 리스트를 늘리는 Kahn 알고리즘 원본 슬라이드" loading="lazy"></a>
+  <figcaption>Lecture 16 PDF p. 20. 화살표를 따라 네 패널을 읽고, 각 단계에서 선행 작업이 모두 끝난 정점을 아래 초록색 정렬 리스트의 오른쪽에 붙입니다. 동시에 가능한 작업이 여럿이면 다른 유효한 순서도 생깁니다.</figcaption>
+</figure>
 
 Kahn이 $$\lvert V\rvert$$개보다 적게 출력하면 cycle이 있습니다. indegree 0인 정점이 여러 개라면 가능한 순서가 여러 개일 수 있습니다.
 
@@ -103,6 +123,11 @@ TSP는 모든 정점을 정확히 한 번씩 방문하고 출발점으로 돌아
 
 Lower bound는 실제 가능한 최소 완성 비용을 넘지 않아야 합니다. 너무 크면 최적해가 있는 가지를 잘못 제거합니다. 가지치기는 실제 탐색량을 줄이지만 최악의 factorial 성장을 없애지는 않습니다.
 
+<figure class="study-source-figure">
+  <a href="{{ "/assets/pdfs/study/algorithms/lecture-17-traveling-salesman-problem.pdf#page=30" | relative_url }}" target="_blank" rel="noopener"><img src="{{ "/assets/images/study/algorithms/lecture-17/p30-lower-bound.jpg" | relative_url }}" alt="다섯 정점의 최소 출발 간선 비용으로 root lower bound 33을 만들고 첫 방문 정점별 하한을 계산하는 TSP branch-and-bound 원본 슬라이드" loading="lazy"></a>
+  <figcaption>Lecture 17 PDF p. 30. 오른쪽 위에서 각 정점의 최소 출발 비용 `10, 10, 7, 3, 3`을 합쳐 root 하한 `33`을 만듭니다. 아래 가지는 첫 간선을 고정한 비용과 아직 고정되지 않은 최소 비용을 더해 비교합니다.</figcaption>
+</figure>
+
 TSP를 끝으로 그래프 문제에서 문자열 검색으로 주제가 전환됩니다. TSP의 state-space tree와 가지치기는 완전탐색 후보를 줄이는 마지막 그래프 사례입니다.
 
 ## 7. String Matching: 확인한 비교를 재사용하기
@@ -112,6 +137,8 @@ TSP를 끝으로 그래프 문제에서 문자열 검색으로 주제가 전환�
 **KMP**는 왼쪽부터 비교합니다. 실패하면 LPS(Longest Proper Prefix which is also Suffix)를 이용해 패턴만 옮깁니다. 문서 포인터를 뒤로 돌리지 않아 전처리와 탐색을 합해 $$O(n+m)$$입니다.
 
 **Horspool**은 현재 구간의 오른쪽 끝 글자를 보고 jump table만큼 이동합니다. **Boyer–Moore**는 bad character rule과 good suffix rule을 함께 사용하고 더 큰 안전한 이동 폭을 택합니다.
+
+**원문 위치:** Lecture 18 PDF pp. 18–21은 LPS와 $$\pi$$ 배열을, [Lecture 18 공식 슬라이드 페이지](https://ecampus.kookmin.ac.kr/mod/ubfile/view.php?id=2007542){: target="_blank" rel="noopener"}에서 확인할 수 있습니다(로그인 필요). Lecture 19 PDF p. 13은 Horspool jump, pp. 21–22는 Boyer–Moore의 두 규칙을 비교하며, [Lecture 19 공식 슬라이드 페이지](https://ecampus.kookmin.ac.kr/mod/ubfile/view.php?id=2009381){: target="_blank" rel="noopener"}도 로그인이 필요합니다.
 
 공통 원리는 실패에서 얻은 정보를 다음 위치에 재사용하는 것입니다. KMP는 prefix·suffix를 이용해 왼쪽 비교 흐름을 유지합니다. Boyer–Moore 계열은 패턴 오른쪽부터 비교해 큰 이동을 노립니다.
 
@@ -126,11 +153,13 @@ KMP와 Horspool·Boyer–Moore는 같은 문자열 검색 문제를 서로 다�
 - **NP-hard:** 모든 NP 문제가 다항 시간 환원될 만큼 어렵습니다. NP에 속할 필요는 없습니다.
 - **NP-complete:** NP에 속하면서 NP-hard입니다.
 
+**원문 위치:** Lecture 20 PDF pp. 21–25는 P·NP·NP-hard·NP-complete의 포함 관계를, pp. 27–29는 환원 조건과 Hamiltonian Cycle에서 TSP로의 변환을 설명합니다. [Lecture 20 공식 슬라이드 페이지](https://ecampus.kookmin.ac.kr/mod/ubfile/view.php?id=2011551){: target="_blank" rel="noopener"} (로그인 필요)
+
 Polynomial-time reduction은 한 문제를 다른 문제의 입력으로 효율적으로 바꾸어 **어려움의 관계**를 비교하는 도구입니다. 새 문제 $$B$$의 어려움을 보이는 상세 절차에서는 알려진 NP-hard 문제 $$A$$를 $$A\le_p B$$ 방향으로 변환하고, NP-complete까지 주장하려면 $$B\in NP$$도 확인합니다.
 
 Hamiltonian Cycle을 TSP 결정 문제로 바꿀 때 원래 간선 비용을 1, 없는 간선 비용을 2로 두고 $$K=n$$으로 둡니다. 비용 $$n$$ 이하인 TSP 순회와 원래 그래프의 Hamiltonian cycle이 서로 동치입니다.
 
-## 9. 문제 표현으로 도구 고르기
+## 마지막 핵심 정리: 문제 표현으로 도구 고르기
 
 | 문제 표현 | 도구 | 확인할 조건 |
 |---|---|---|
@@ -153,16 +182,29 @@ Hamiltonian Cycle을 TSP 결정 문제로 바꿀 때 원래 간선 비용을 1, 
 6. KMP의 LPS와 Boyer–Moore의 good suffix는 어떤 정보를 재사용합니까?
 7. P, NP, NP-hard, NP-complete는 각각 해결·검증·난이도를 어떤 기준으로 구분합니까?
 
+<details markdown="block">
+<summary markdown="span">정답과 해설</summary>
+
+1. BFS는 모든 간선을 같은 비용 1로 보고 level을 늘리므로 비가중 그래프의 최소 간선 수를 찾습니다. Dijkstra는 서로 다른 비음수 가중치의 누적합을 비교하므로 priority queue에서 현재 거리가 가장 작은 정점을 확정합니다.
+2. Kruskal은 간선 $$(u,v)$$를 보기 전에 `find(u)`와 `find(v)`를 비교합니다. 두 root가 같으면 이미 경로가 있어 새 간선이 cycle을 만들므로 버리고, 다르면 간선을 고른 뒤 두 집합을 합칩니다.
+3. 음수 간선은 나중에 방문한 정점에서 이미 확정한 정점으로 더 싼 경로를 만들 수 있습니다. Dijkstra는 확정한 거리를 다시 낮추지 않는다는 전제가 깨지므로 사용할 수 없습니다.
+4. Kahn이 정점을 $$\lvert V\rvert$$개보다 적게 출력하거나 DFS가 현재 재귀 경로로 돌아가는 간선을 찾으면 cycle 때문에 순서가 없습니다. 처리 시점에 indegree 0인 정점이 둘 이상이면 그중 어느 것을 먼저 골라도 되므로 여러 유효 순서가 생길 수 있습니다.
+5. Lower bound는 어떤 실제 완성 순회의 비용보다 크지 않은 낙관적 하한이어야 합니다. 하한이 현재 최선 비용 이상인 가지는 더 좋아질 수 없으므로 버릴 수 있지만, 실제 최소 완성 비용보다 크게 잡으면 최적해를 잘못 제거할 수 있습니다.
+6. KMP의 LPS는 이미 맞은 패턴 접두부 안에서 접두사와 접미사가 겹치는 길이를 재사용합니다. Good suffix는 오른쪽에서 이미 맞은 접미사의 다른 출현 위치나 패턴 접두사와의 일치를 재사용합니다. 둘 다 성공한 비교를 보존하지만 이동 기준과 비교 방향이 다릅니다.
+7. P는 결정 문제를 다항 시간에 해결할 수 있는 집합이고, NP는 주어진 인증서를 다항 시간에 검증할 수 있는 집합입니다. NP-hard는 모든 NP 문제에서 다항 시간 환원이 가능할 만큼 어렵다는 관계이며 NP 소속을 요구하지 않습니다. NP-complete는 NP이면서 NP-hard인 결정 문제입니다.
+
+</details>
+
 [Algorithms Final Quiz에서 직접 답하기]({{ "/study/algorithms/final-quiz/" | relative_url }})
 
 ## Source Materials
 
-- [Lecture 12: Graph Basics]({{ "/study/algorithms/lecture-12-graph-basics/" | relative_url }})
-- [Lecture 13: Disjoint Sets]({{ "/study/algorithms/lecture-13-disjoint-sets/" | relative_url }})
-- {% include study-note-reference.html url="/study/algorithms/lecture-14-minimum-spanning-tree/" label="Lecture 14: Minimum Spanning Tree" %}
-- {% include study-note-reference.html url="/study/algorithms/lecture-15-single-source-shortest-path/" label="Lecture 15: Single-Source Shortest Path" %}
-- [Lecture 16: Topological Sorting]({{ "/study/algorithms/lecture-16-topological-sorting/" | relative_url }})
-- [Lecture 17: Traveling Salesman Problem]({{ "/study/algorithms/lecture-17-traveling-salesman-problem/" | relative_url }})
-- [Lecture 18: String Matching I]({{ "/study/algorithms/lecture-18-string-matching-01/" | relative_url }})
-- [Lecture 19: String Matching II]({{ "/study/algorithms/lecture-19-string-matching-02/" | relative_url }})
-- {% include study-note-reference.html url="/study/algorithms/lecture-20-np-completeness/" label="Lecture 20: NP-Completeness" %}
+- Lecture 12: [Graph Basics study note]({{ "/study/algorithms/lecture-12-graph-basics/" | relative_url }}) · [published lecture PDF]({{ "/assets/pdfs/study/algorithms/lecture-12-graph-basics.pdf" | relative_url }})
+- Lecture 13: [Disjoint Sets study note]({{ "/study/algorithms/lecture-13-disjoint-sets/" | relative_url }}) · [published lecture PDF]({{ "/assets/pdfs/study/algorithms/lecture-13-disjoint-sets.pdf" | relative_url }})
+- Lecture 14: [Minimum Spanning Tree study note]({{ "/study/algorithms/lecture-14-minimum-spanning-tree/" | relative_url }}) · [official eCampus lecture page](https://ecampus.kookmin.ac.kr/mod/xncommons/viewer.php?id=1994505){: target="_blank" rel="noopener"} (로그인 필요)
+- Lecture 15: [Single-Source Shortest Path study note]({{ "/study/algorithms/lecture-15-single-source-shortest-path/" | relative_url }}) · [official eCampus lecture page](https://ecampus.kookmin.ac.kr/mod/xncommons/viewer.php?id=1996148){: target="_blank" rel="noopener"} (로그인 필요)
+- Lecture 16: [Topological Sorting study note]({{ "/study/algorithms/lecture-16-topological-sorting/" | relative_url }}) · [published lecture PDF]({{ "/assets/pdfs/study/algorithms/lecture-16-topological-sorting.pdf" | relative_url }})
+- Lecture 17: [Traveling Salesman Problem study note]({{ "/study/algorithms/lecture-17-traveling-salesman-problem/" | relative_url }}) · [published lecture PDF]({{ "/assets/pdfs/study/algorithms/lecture-17-traveling-salesman-problem.pdf" | relative_url }})
+- Lecture 18: [String Matching I study note]({{ "/study/algorithms/lecture-18-string-matching-01/" | relative_url }}) · [official eCampus slides](https://ecampus.kookmin.ac.kr/mod/ubfile/view.php?id=2007542){: target="_blank" rel="noopener"} (로그인 필요)
+- Lecture 19: [String Matching II study note]({{ "/study/algorithms/lecture-19-string-matching-02/" | relative_url }}) · [official eCampus slides](https://ecampus.kookmin.ac.kr/mod/ubfile/view.php?id=2009381){: target="_blank" rel="noopener"} (로그인 필요)
+- Lecture 20: [NP-Completeness · official eCampus slides](https://ecampus.kookmin.ac.kr/mod/ubfile/view.php?id=2011551){: target="_blank" rel="noopener"} (로그인 필요)

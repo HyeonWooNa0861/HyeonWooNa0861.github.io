@@ -23,6 +23,9 @@ Autonomous Driving:
     - assignment-03-lidar-3d-object-detection
 Speech and Audio Recognition:
   final_from: 6
+  final_notes:
+    - 2026-12-03-room-impulse-response
+    - final-review
   midterm_notes:
     - asr-tokenization-and-decoding-lab
     - midterm-review
