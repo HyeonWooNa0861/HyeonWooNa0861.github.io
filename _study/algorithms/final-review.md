@@ -1,7 +1,7 @@
 ---
 layout: default
 date: 2026-12-01 22:59:01 +0900
-last_modified_at: 2026-12-04 18:40:27 +0900
+last_modified_at: 2026-12-05 17:42:10 +0900
 title: "Algorithms: Final Review"
 course: "Algorithms"
 topic: "Comprehensive Review from Graph Basics through NP-Completeness"
@@ -29,39 +29,82 @@ keywords:
 
 | 범위 | 핵심 질문 | 도구 |
 |---|---|---|
-| Lecture 12 | 관계를 어떻게 저장하고 방문합니까? | Adjacency matrix/list, DFS, BFS |
-| Lecture 13 | 두 원소가 같은 집합인지 반복 확인합니까? | Union-Find |
-| Lecture 14 | 모든 정점을 가장 싼 총비용으로 연결합니까? | Kruskal, Prim |
-| Lecture 15 | 한 출발지에서 각 정점까지 가장 싼 경로가 필요합니까? | Dijkstra, Bellman–Ford |
-| Lecture 16 | 선행 조건을 지키는 순서가 필요합니까? | Kahn, DFS postorder |
-| Lecture 17 | 모든 정점을 한 번씩 도는 최소 비용 순회를 찾습니까? | Backtracking, branch-and-bound |
-| Lecture 18–19 | 긴 문자열에서 패턴 위치를 찾습니까? | KMP, Horspool, Boyer–Moore |
-| Lecture 20 | 해결·검증·환원 가능성을 분류합니까? | P, NP, NP-hard, NP-complete |
+| [Lecture 12](#1-graph-basics-문제를-그래프로-바꾸기) | 관계를 어떻게 저장하고 방문합니까? | Adjacency matrix/list, DFS, BFS |
+| [Lecture 13](#2-disjoint-sets-연결-여부를-빠르게-갱신하기) | 두 원소가 같은 집합인지 반복 확인합니까? | Union-Find |
+| [Lecture 14](#3-mst-전체-연결-비용을-줄이기) | 모든 정점을 가장 싼 총비용으로 연결합니까? | Kruskal, Prim |
+| [Lecture 15](#4-shortest-path-경로-비용을-줄이기) | 한 출발지에서 각 정점까지 가장 싼 경로가 필요합니까? | Dijkstra, Bellman–Ford |
+| [Lecture 16](#5-topological-sorting-의존-관계를-순서로-바꾸기) | 선행 조건을 지키는 순서가 필요합니까? | Kahn, DFS postorder |
+| [Lecture 17](#6-tsp-후보를-체계적으로-줄이기) | 모든 정점을 한 번씩 도는 최소 비용 순회를 찾습니까? | Backtracking, branch-and-bound |
+| [Lecture 18–19](#7-string-matching-확인한-비교를-재사용하기) | 긴 문자열에서 패턴 위치를 찾습니까? | Naive, KMP, Horspool, Boyer–Moore |
+| [Lecture 20](#8-np-completeness-해결과-검증을-구분하기) | 해결·검증·환원 가능성을 분류합니까? | P, NP, NP-hard, NP-complete |
 
 ## 1. Graph Basics: 문제를 그래프로 바꾸기
 
 그래프는 정점 $$V$$와 간선 $$E$$로 관계를 표현합니다. 문제에서 방향, 가중치, 연결성부터 확인합니다.
 
-**인접 행렬**은 두 정점의 연결 여부를 $$O(1)$$에 확인하지만 공간이 $$O(\lvert V\rvert^2)$$입니다. **인접 리스트**는 실제 간선만 저장하여 공간이 $$O(\lvert V\rvert+\lvert E\rvert)$$입니다. 인접 리스트에서 DFS와 BFS는 모두 $$O(\lvert V\rvert+\lvert E\rvert)$$입니다.
+### 그래프 표현: 행렬과 리스트
 
-DFS는 한 경로를 깊게 탐색합니다. BFS는 시작점에서 간선 수가 같은 정점을 한 층씩 방문합니다. 비가중 그래프에서 BFS level은 최소 간선 수입니다. 간선 비용이 다르면 최소 비용을 뜻하지 않습니다.
+**인접 행렬**은 두 정점의 연결 여부를 $$O(1)$$에 확인하지만 공간이 $$O(\lvert V\rvert^2)$$입니다. 행은 출발 정점, 열은 도착 정점으로 읽습니다.
+
+<figure class="study-source-figure">
+  <a href="{{ "/assets/pdfs/study/algorithms/lecture-12-graph-basics.pdf#page=15" | relative_url }}" target="_blank" rel="noopener"><img src="{{ "/assets/images/study/algorithms/lecture-12/adjacency-matrix.jpg" | relative_url }}" alt="여섯 정점 그래프와 그 연결을 0과 1로 옮긴 인접 행렬 원본 슬라이드" loading="lazy"></a>
+  <figcaption>Lecture 12 PDF p. 15. 정점 <code>0</code>은 <code>1, 2, 3, 5</code>와 연결되므로 0행의 해당 열이 <code>1</code>입니다. 무방향 그래프라 행렬은 대칭입니다.</figcaption>
+</figure>
+
+**인접 리스트**는 실제 간선만 저장하여 공간이 $$O(\lvert V\rvert+\lvert E\rvert)$$입니다. 가중 그래프에서는 각 항목에 이웃과 가중치를 함께 둡니다.
+
+<figure class="study-source-figure">
+  <a href="{{ "/assets/pdfs/study/algorithms/lecture-12-graph-basics.pdf#page=20" | relative_url }}" target="_blank" rel="noopener"><img src="{{ "/assets/images/study/algorithms/lecture-12/weighted-adjacency-list.jpg" | relative_url }}" alt="가중치 무방향 그래프를 이웃 정점과 가중치 쌍의 인접 리스트로 옮긴 원본 슬라이드" loading="lazy"></a>
+  <figcaption>Lecture 12 PDF p. 20. 정점 <code>4</code>의 리스트 <code>(2, 5), (5, 1)</code>은 간선 <code>4—2</code>의 비용이 5, <code>4—5</code>의 비용이 1임을 뜻합니다. 무방향 간선은 양쪽 리스트에 나타납니다.</figcaption>
+</figure>
+
+### DFS: 한 갈래를 끝까지 탐색하기
+
+DFS는 아직 방문하지 않은 이웃을 따라 깊게 내려가고, 막히면 직전 정점으로 되돌아갑니다. 재귀 call stack이나 명시적 stack을 사용합니다.
+
+<figure class="study-source-figure">
+  <a href="{{ "/assets/pdfs/study/algorithms/lecture-12-graph-basics.pdf#page=25" | relative_url }}" target="_blank" rel="noopener"><img src="{{ "/assets/images/study/algorithms/lecture-12/dfs-traversal.jpg" | relative_url }}" alt="정점 0에서 시작해 한 갈래를 깊게 방문하고 되돌아오는 DFS 원본 슬라이드" loading="lazy"></a>
+  <figcaption>Lecture 12 PDF p. 25. 노란 진행 화살표를 따르면 <code>0, 1, 4, 2</code>까지 내려갑니다. <code>2</code>에서 막히면 빨간 화살표로 <code>4</code>에 돌아와 <code>3</code>을 방문하므로 최초 방문 순서는 <code>0, 1, 4, 2, 3</code>입니다.</figcaption>
+</figure>
+
+### BFS: 같은 거리를 층별로 탐색하기
+
+BFS는 queue에 먼저 들어온 정점을 먼저 처리합니다. 시작점에서 간선 수가 같은 정점을 한 층씩 방문합니다. 비가중 그래프에서 BFS level은 최소 간선 수이지만, 간선 비용이 다르면 최소 비용을 뜻하지 않습니다.
 
 <figure class="study-source-figure">
   <a href="{{ "/assets/pdfs/study/algorithms/lecture-12-graph-basics.pdf#page=29" | relative_url }}" target="_blank" rel="noopener"><img src="{{ "/assets/images/study/algorithms/lecture-12/bfs-levels.jpg" | relative_url }}" alt="시작 정점 0에서 정점 1, 2, 3을 level 1로 방문하고 정점 4를 level 2에서 방문하는 BFS 원본 슬라이드" loading="lazy"></a>
-  <figcaption>Lecture 12 PDF p. 29. 정점 `0`에서 시작해 점선의 Level 0, 1, 2를 위에서 아래로 읽습니다. 노란 번호는 queue에서 처음 발견되는 순서이며, level은 가중치 합이 아니라 최소 간선 수입니다.</figcaption>
+  <figcaption>Lecture 12 PDF p. 29. <code>0</code>을 처리하며 <code>1, 2, 3</code>을 queue에 넣고, <code>1</code>을 처리할 때 <code>4</code>를 처음 발견해 뒤에 넣습니다. FIFO이므로 남은 level 1의 <code>2, 3</code>을 먼저 처리한 뒤 <code>4</code>를 처리합니다.</figcaption>
 </figure>
+
+인접 리스트에서 DFS와 BFS는 각 정점과 간선을 상수 번 확인하므로 모두 $$O(\lvert V\rvert+\lvert E\rvert)$$입니다. 방문 순서는 달라도 한 시작점에서 도달 가능한 정점 집합은 같습니다.
 
 Lecture 12는 그래프를 **인접 행렬·인접 리스트로 표현하는 법**과 **DFS·BFS로 순회하는 법**을 함께 정리합니다. Lecture 13은 이 기초 위에서, 그래프의 연결 집합이 합쳐질 때 소속을 빠르게 관리하는 문제로 넘어갑니다.
 
 ## 2. Disjoint Sets: 연결 여부를 빠르게 갱신하기
 
-Union-Find는 서로 겹치지 않는 집합을 forest로 관리합니다. `find(x)`는 집합의 root를 찾고, `union(x, y)`는 두 root가 다를 때 합칩니다.
+Union-Find는 서로 겹치지 않는 집합을 forest로 관리합니다. `make-set(x)`는 원소 하나짜리 집합을 만들고, `find(x)`는 root인 대표를 찾으며, `union(x, y)`는 두 root가 다를 때 합칩니다.
 
-Union by rank는 낮은 트리를 높은 트리 아래에 붙입니다. Path compression은 `find`가 지나간 정점을 root에 가깝게 연결합니다. 배열의 중간 parent 값은 집합 대표가 아닐 수 있으므로, 같은 집합 여부는 `find(x) == find(y)`로 확인합니다.
+<figure class="study-source-figure">
+  <a href="{{ "/assets/pdfs/study/algorithms/lecture-13-disjoint-sets.pdf#page=8" | relative_url }}" target="_blank" rel="noopener"><img src="{{ "/assets/images/study/algorithms/source-figures/lecture-13-p08-operations.jpg" | relative_url }}" alt="서로소 집합 A, B, C와 make-set, find-set, union 연산을 설명하는 원본 슬라이드" loading="lazy"></a>
+  <figcaption>Lecture 13 PDF p. 8. <code>make-set(u)</code>로 원소를 독립 집합에 두고, <code>find-set(u)</code>로 대표를 얻습니다. <code>union(u, v)</code>는 두 대표가 다를 때 A와 B처럼 분리된 두 집합을 하나로 합칩니다.</figcaption>
+</figure>
+
+### Union by rank: 낮은 트리를 높은 트리 아래에 붙이기
+
+Union by rank는 낮은 트리를 높은 트리 아래에 붙입니다. 높이가 같을 때만 새 root의 rank를 1 올립니다.
+
+<figure class="study-source-figure">
+  <a href="{{ "/assets/pdfs/study/algorithms/lecture-13-disjoint-sets.pdf#page=16" | relative_url }}" target="_blank" rel="noopener"><img src="{{ "/assets/images/study/algorithms/source-figures/lecture-13-p16-rank-attachment.jpg" | relative_url }}" alt="높이가 다른 두 트리를 어느 방향으로 합치는지 비교하는 union by rank 원본 슬라이드" loading="lazy"></a>
+  <figcaption>Lecture 13 PDF p. 16. Root <code>1</code>의 높이는 1, root <code>2</code>의 높이는 2입니다. <code>1</code>을 <code>2</code> 아래에 붙이면 높이 2를 유지하지만, 반대로 붙이면 <code>8—5—2—1</code> 경로가 생겨 높이가 3이 됩니다.</figcaption>
+</figure>
+
+### Path compression: 찾은 경로를 root로 단축하기
+
+Path compression은 `find`가 지나간 정점을 root에 직접 연결합니다. 배열의 중간 parent 값은 대표가 아닐 수 있으므로 같은 집합 여부는 `find(x) == find(y)`로 확인합니다.
 
 <figure class="study-source-figure">
   <a href="{{ "/assets/pdfs/study/algorithms/lecture-13-disjoint-sets.pdf#page=19" | relative_url }}" target="_blank" rel="noopener"><img src="{{ "/assets/images/study/algorithms/source-figures/lecture-13-p19-path-compression.jpg" | relative_url }}" alt="find-set 10이 10, 8, 5, 2, 1 경로를 찾은 뒤 방문한 정점을 root 1에 직접 연결하는 path compression 원본 슬라이드" loading="lazy"></a>
-  <figcaption>Lecture 13 PDF p. 19. 왼쪽에서 `10 → 8 → 5 → 2 → 1`로 root를 찾고, 오른쪽에서 그 경로의 정점이 root `1`을 직접 가리키는 변화를 읽습니다. 원문 재귀 코드의 반환값 보완은 Lecture 13 해설을 따릅니다.</figcaption>
+  <figcaption>Lecture 13 PDF p. 19. 첫 <code>find(10)</code>은 <code>10, 8, 5, 2, 1</code>을 따라갑니다. 끝난 뒤 방문한 <code>10, 8, 5, 2</code>가 root <code>1</code>을 가리켜 다음 <code>find(10)</code>은 한 간선만 확인합니다. 방문하지 않은 <code>7</code>은 그대로 <code>2</code>를 가리킵니다.</figcaption>
 </figure>
 
 이 자료구조는 다음 강의의 Kruskal을 준비합니다. 간선의 두 끝점이 이미 같은 집합이면 그 간선을 더할 때 cycle이 생기고, 서로 다른 집합이면 선택한 뒤 두 집합을 합칠 수 있습니다.
@@ -70,15 +113,25 @@ Union by rank는 낮은 트리를 높은 트리 아래에 붙입니다. Path com
 
 Minimum Spanning Tree는 연결된 무방향 가중 그래프에서 모든 정점을 잇고, cycle이 없으며, 선택한 간선 가중치 합이 최소인 트리입니다. **두 정점 사이의 최단 경로 문제와 다릅니다.**
 
-- **Kruskal:** 간선을 가중치순으로 봅니다. 양 끝이 다른 집합일 때만 선택하고 `union`합니다.
-- **Prim:** 현재 트리와 바깥 정점을 잇는 간선 중 가장 싼 간선을 고릅니다.
+### Kruskal: 전체 간선을 싼 순서로 검사
 
-Kruskal은 간선 정렬과 Union-Find가 중심입니다. Prim은 priority queue와 방문 집합이 중심입니다. 두 방법 모두 cut을 가로지르는 안전한 최소 간선을 고릅니다.
+Kruskal은 간선을 가중치순으로 봅니다. 양 끝이 다른 집합일 때만 선택하고 `union`합니다. 간선 정렬과 Union-Find가 핵심이며, 같은 집합을 잇는 간선은 cycle을 만들므로 버립니다.
 
 <figure class="study-source-figure">
-  <a href="/assets/pdfs/study/algorithms/lecture-14-minimum-spanning-tree.pdf#page=15" target="_blank" rel="noopener"><img src="/assets/images/study/algorithms/source-figures/lecture-14-p15-kruskal.png" alt="가중치가 표시된 두 그래프에서 Kruskal의 간선 선택을 비교하는 슬라이드" loading="lazy"></a>
-  <figcaption>Lecture 14, p. 15. 가중치 5인 간선의 양 끝점을 먼저 찾습니다. Kruskal은 출발점까지의 거리가 아니라 간선 자체의 비용을 비교합니다. 싼 간선이라도 양 끝이 이미 연결돼 있으면 건너뜁니다.</figcaption>
+  <a href="{{ "/assets/pdfs/study/algorithms/lecture-14-minimum-spanning-tree.pdf#page=21" | relative_url }}" target="_blank" rel="noopener"><img src="{{ "/assets/images/study/algorithms/source-figures/final-review-lecture-14-p21-kruskal.png" | relative_url }}" alt="가중치가 작은 간선을 차례로 고르고 cycle을 만드는 간선을 제외하는 Kruskal 실행 과정" loading="lazy"></a>
+  <figcaption>Lecture 14 PDF p. 21. 가중치 5, 7인 간선부터 초록색으로 누적합니다. 가중치 10인 간선처럼 두 끝점이 이미 연결된 경우 빨간 cycle 단계에서 제외하고, 일곱 정점을 잇는 간선 여섯 개를 고르면 멈춥니다.</figcaption>
 </figure>
+
+### Prim: 현재 트리의 경계에서 확장
+
+Prim은 현재 트리와 바깥 정점을 잇는 간선 중 가장 싼 간선을 고릅니다. Priority queue는 현재 경계의 후보 비용을 관리하며, 새 정점이 들어올 때 인접한 후보를 갱신합니다.
+
+<figure class="study-source-figure">
+  <a href="{{ "/assets/pdfs/study/algorithms/lecture-14-minimum-spanning-tree.pdf#page=34" | relative_url }}" target="_blank" rel="noopener"><img src="{{ "/assets/images/study/algorithms/source-figures/final-review-lecture-14-p34-prim.png" | relative_url }}" alt="시작 정점 0에서 현재 트리의 경계를 넓히며 후보 비용을 갱신하는 Prim 실행 과정" loading="lazy"></a>
+  <figcaption>Lecture 14 PDF p. 34. 초록색 정점이 현재 MST입니다. 새 정점을 넣으면 바깥 정점의 후보 비용이 10에서 5처럼 줄고, 그중 가장 작은 후보를 다음 정점으로 고릅니다. 그래프 전체를 보는 Kruskal과 선택 범위가 다릅니다.</figcaption>
+</figure>
+
+두 방법 모두 cut을 가로지르는 안전한 최소 간선을 고릅니다. 선택 순서는 달라도 유효한 MST라면 총가중치는 같습니다.
 
 다음 최단 경로도 가중 그래프를 다루지만 목표가 다릅니다. MST는 모든 정점을 잇는 **전체 간선 비용**, 최단 경로는 한 출발지에서 각 목적지까지 가는 **경로 비용**을 줄입니다.
 
@@ -90,12 +143,24 @@ $$
 d[v] \leftarrow \min(d[v], d[u]+w(u,v))
 $$
 
-- **Dijkstra:** 모든 간선 가중치가 0 이상일 때 사용합니다. 아직 확정하지 않은 정점 중 거리가 가장 작은 정점을 확정합니다.
-- **Bellman–Ford:** 음수 간선을 허용합니다. 모든 간선을 $$\lvert V\rvert-1$$번 완화하고, 한 번 더 완화하여 도달 가능한 음수 cycle을 검사합니다.
+### Dijkstra: 최소 누적 거리를 확정
+
+Dijkstra는 모든 간선 가중치가 0 이상일 때 사용합니다. 아직 확정하지 않은 정점 중 출발점부터의 누적 거리가 가장 작은 정점을 확정하고, 그 정점에서 나가는 간선을 완화합니다.
 
 <figure class="study-source-figure">
-  <a href="/assets/pdfs/study/algorithms/lecture-15-single-source-shortest-path.pdf#page=24" target="_blank" rel="noopener"><img src="/assets/images/study/algorithms/source-figures/lecture-15-p24-negative-edges.png" alt="음수 간선이 있는 그래프와 음수 순환이 있는 그래프의 차이를 다룬 슬라이드" loading="lazy"></a>
-  <figcaption>Lecture 15, p. 24. 음수 간선과 음수 순환을 구분해 보세요. 음수 간선 하나만 있어도 Dijkstra가 먼저 확정한 거리가 나중에 줄 수 있습니다. 반면 출발점에서 도달 가능한 음수 순환을 거쳐 목적지까지 갈 수 있다면, 그 순환을 한 번 더 돌 때마다 비용이 줄어 최솟값 자체가 없습니다.</figcaption>
+  <a href="{{ "/assets/pdfs/study/algorithms/lecture-15-single-source-shortest-path.pdf#page=21" | relative_url }}" target="_blank" rel="noopener"><img src="{{ "/assets/images/study/algorithms/source-figures/final-review-lecture-15-p21-dijkstra.png" | relative_url }}" alt="출발점 s에서 최소 누적 거리를 가진 정점을 확정하며 최단 경로 트리를 완성하는 Dijkstra 실행 과정" loading="lazy"></a>
+  <figcaption>Lecture 15 PDF p. 21. 초록색 숫자는 출발점 <code>s</code>부터의 누적 거리입니다. 거리 12인 정점에서 가중치 4인 간선을 따르면 후보 거리는 16이 됩니다. 가장 작은 미확정 거리를 차례로 확정해 마지막 패널의 초록색 shortest-path tree를 만듭니다.</figcaption>
+</figure>
+
+음수 간선이 있으면 나중 경로가 이미 확정한 거리를 더 줄일 수 있어 이 논리가 깨집니다.
+
+### Bellman–Ford: 모든 간선을 반복 완화
+
+Bellman–Ford는 음수 간선을 허용합니다. 가까운 정점을 확정하지 않고 모든 간선을 $$\lvert V\rvert-1$$번 완화합니다. 이후 한 번 더 완화할 수 있으면 출발점에서 도달 가능한 음수 cycle이 있습니다.
+
+<figure class="study-source-figure">
+  <a href="{{ "/assets/pdfs/study/algorithms/lecture-15-single-source-shortest-path.pdf#page=36" | relative_url }}" target="_blank" rel="noopener"><img src="{{ "/assets/images/study/algorithms/source-figures/final-review-lecture-15-p36-bellman-ford.png" | relative_url }}" alt="간선을 반복 완화하여 음수 간선을 포함한 최단 거리를 갱신하는 Bellman-Ford 실행 과정" loading="lazy"></a>
+  <figcaption>Lecture 15 PDF p. 36. 아래 패널은 간선을 차례로 완화하며 거리 값을 줄입니다. 거리 10에서 가중치 -7인 간선을 완화하면 다음 후보는 3입니다. 한 정점을 확정하는 Dijkstra와 달리 전체 간선 순회를 반복합니다.</figcaption>
 </figure>
 
 MST는 선택한 **전체 간선 합**을 줄입니다. 최단 경로는 출발지에서 목적지까지의 **경로 합**을 줄입니다.
@@ -106,8 +171,9 @@ MST는 선택한 **전체 간선 합**을 줄입니다. 최단 경로는 출발�
 
 간선 $$u\to v$$가 “$$u$$를 먼저 해야 $$v$$를 할 수 있다”는 뜻이면, 모든 선후 관계를 지키는 순서를 찾습니다. 위상 정렬은 DAG에서만 가능합니다.
 
-- **Kahn:** indegree가 0인 정점을 꺼내고 나가는 간선을 제거합니다.
-- **DFS postorder:** 후속 정점을 모두 처리한 뒤 현재 정점을 stack에 넣고 순서를 뒤집습니다.
+### Kahn: 지금 시작할 수 있는 일을 고릅니다
+
+아직 남아 있는 선행 작업이 없는 정점(진입 차수 0)을 꺼내 결과에 넣습니다. 그 정점에서 나가는 간선을 지우면 다음 작업을 시작할 수 있습니다.
 
 <figure class="study-source-figure">
   <a href="{{ "/assets/pdfs/study/algorithms/lecture-16-topological-sorting.pdf#page=20" | relative_url }}" target="_blank" rel="noopener"><img src="{{ "/assets/images/study/algorithms/lecture-16/p20-kahn-example.jpg" | relative_url }}" alt="라면 조리 작업 DAG에서 진입 차수가 0인 작업을 제거하며 초록색 정렬 리스트를 늘리는 Kahn 알고리즘 원본 슬라이드" loading="lazy"></a>
@@ -116,43 +182,91 @@ MST는 선택한 **전체 간선 합**을 줄입니다. 최단 경로는 출발�
 
 Kahn이 $$\lvert V\rvert$$개보다 적게 출력하면 cycle이 있습니다. indegree 0인 정점이 여러 개라면 가능한 순서가 여러 개일 수 있습니다.
 
+### DFS 위상 정렬: 일을 끝낸 순서를 뒤집습니다
+
+처음 방문했을 때가 아니라, 그 정점에서 갈 수 있는 후속 정점들을 모두 처리한 뒤 스택에 넣습니다.
+
+<figure class="study-source-figure">
+  <a href="/assets/pdfs/study/algorithms/lecture-16-topological-sorting.pdf#page=29" target="_blank" rel="noopener"><img src="/assets/images/study/algorithms/lecture-16/p29-dfs-stack.jpg" alt="K에서 L로 향하는 간선과, DFS 종료 후 L과 K가 차례로 추가된 스택" loading="lazy"></a>
+  <figcaption>Lecture 16, p. 29. 위쪽 그래프에서 K가 L보다 먼저 와야 합니다. 그런데 아래쪽 스택에는 L이 먼저, K가 마지막에 들어갑니다. 오른쪽 끝부터 꺼내야 K, L 순서가 되어 화살표의 조건을 지킵니다.</figcaption>
+</figure>
+
 위상 정렬이 DAG의 선후 제약을 만족하는 순서를 만든다면, 다음 TSP는 가능한 방문 순서가 매우 많은 상황에서 최소 비용 순회를 찾아야 합니다.
 
 ## 6. TSP: 후보를 체계적으로 줄이기
 
 TSP는 모든 정점을 정확히 한 번씩 방문하고 출발점으로 돌아오는 최소 비용 순회를 찾습니다. 출발점을 고정해도 후보가 $$(n-1)!$$개입니다.
 
-- **Backtracking:** 도시를 하나씩 붙여 보다가 완성할 수 없는 경로는 되돌아갑니다. 남은 간선 비용이 모두 0 이상이면, 현재 비용만으로도 이미 최선의 순회보다 비싼 경로는 버릴 수 있습니다.
-- **Branch-and-bound:** 현재 비용에 앞으로 반드시 들 최소 비용의 lower bound를 더해 더 일찍 중단합니다.
+### 완전탐색: 경로를 끝까지 만든 뒤 비교합니다
+
+같은 도시를 다시 고르지 않도록 다음 방문지를 하나씩 붙이고, 마지막 도시에서 출발점으로 돌아오는 비용까지 셉니다.
+
+<figure class="study-source-figure">
+  <a href="/assets/pdfs/study/algorithms/lecture-17-traveling-salesman-problem.pdf#page=16" target="_blank" rel="noopener"><img src="/assets/images/study/algorithms/lecture-17/p16-state-space-tree.jpg" alt="1에서 출발하는 방문 순서가 나뭇가지처럼 갈라지고 각 완성 경로 아래에 총비용이 적힌 그림" loading="lazy"></a>
+  <figcaption>Lecture 17, p. 16. 왼쪽에서 1–2–3까지는 같은 경로입니다. 4를 먼저 들러 돌아오면 48, 5를 먼저 들러 돌아오면 44입니다. 완전탐색은 이렇게 끝까지 가 본 순회들의 비용을 비교합니다.</figcaption>
+</figure>
+
+### Backtracking: 이미 더 비싸진 경로에서는 되돌아갑니다
+
+남은 간선 비용이 모두 0 이상이라면, 지금까지 쓴 비용만으로 이미 가장 싼 완성 경로보다 비싼 가지는 버려도 됩니다.
+
+<figure class="study-source-figure">
+  <a href="/assets/pdfs/study/algorithms/lecture-17-traveling-salesman-problem.pdf#page=24" target="_blank" rel="noopener"><img src="/assets/images/study/algorithms/lecture-17/p24-backtracking.jpg" alt="비용 40인 완성 경로 옆에서 누적 비용이 49인 부분 경로 1–3–2–4에 빨간 가위표가 그어진 상태 트리" loading="lazy"></a>
+  <figcaption>Lecture 17, p. 24. 초록색 40은 이미 찾은 순회 전체의 비용입니다. 빨간 가위표의 경로는 아직 돌아오지도 않았는데 49를 썼습니다. 더 가더라도 40보다 싸질 수 없으므로 여기서 되돌아갑니다.</figcaption>
+</figure>
+
+### Branch-and-bound: 앞으로 쓸 비용까지 따져 더 일찍 멈춥니다
+
+지금까지 쓴 비용에, 남은 도시에서 아무리 싸게 움직여도 반드시 들 비용을 더합니다. 이 하한조차 이미 찾은 순회보다 비싸면 그 가지는 조사할 필요가 없습니다.
 
 Lower bound는 실제 가능한 최소 완성 비용을 넘지 않아야 합니다. 너무 크면 최적해가 있는 가지를 잘못 제거합니다. 가지치기는 실제 탐색량을 줄이지만 최악의 factorial 성장을 없애지는 않습니다.
 
 <figure class="study-source-figure">
   <a href="{{ "/assets/pdfs/study/algorithms/lecture-17-traveling-salesman-problem.pdf#page=30" | relative_url }}" target="_blank" rel="noopener"><img src="{{ "/assets/images/study/algorithms/lecture-17/p30-lower-bound.jpg" | relative_url }}" alt="다섯 정점의 최소 출발 간선 비용으로 root lower bound 33을 만들고 첫 방문 정점별 하한을 계산하는 TSP branch-and-bound 원본 슬라이드" loading="lazy"></a>
-  <figcaption>Lecture 17 PDF p. 30. 오른쪽 위에서 각 정점의 최소 출발 비용 `10, 10, 7, 3, 3`을 합쳐 root 하한 `33`을 만듭니다. 아래 가지는 첫 간선을 고정한 비용과 아직 고정되지 않은 최소 비용을 더해 비교합니다.</figcaption>
+  <figcaption>Lecture 17, p. 30. 오른쪽 위의 최소 출발 비용을 모두 더하면 33입니다. 첫 이동을 1–4로 고정하면 그 간선에 30, 나머지 출발에 적어도 23이 들어 하한은 53입니다. 앞 그림처럼 비용 40짜리 순회를 알고 있다면, 첫 이동만 보고도 이 가지를 버릴 수 있습니다.</figcaption>
 </figure>
-
-TSP를 끝으로 그래프 문제에서 문자열 검색으로 주제가 전환됩니다. TSP의 state-space tree와 가지치기는 완전탐색 후보를 줄이는 마지막 그래프 사례입니다.
 
 ## 7. String Matching: 확인한 비교를 재사용하기
 
 문서 길이를 $$n$$, 패턴 길이를 $$m$$이라고 하겠습니다.
 
-**KMP**는 왼쪽부터 비교합니다. 실패하면 LPS(Longest Proper Prefix which is also Suffix)를 이용해 패턴만 옮깁니다. 문서 포인터를 뒤로 돌리지 않아 전처리와 탐색을 합해 $$O(n+m)$$입니다.
+### Naïve matching: 시작 위치를 한 칸씩 옮기기
+
+Naïve matching은 문서의 각 시작 위치에 패턴을 맞춰 보고, 다르면 패턴을 한 칸 옮겨 처음부터 비교합니다. 가능한 정렬은 $$n-m+1$$개이고 한 정렬에서 최대 $$m$$글자를 확인하므로 최악의 시간 복잡도는 $$O(nm)$$입니다.
+
+<figure class="study-source-figure">
+  <a href="{{ "/assets/pdfs/study/algorithms/lecture-18-string-matching-01.pdf#page=13" | relative_url }}" target="_blank" rel="noopener"><img src="{{ "/assets/images/study/algorithms/source-figures/lecture-18-p13-naive.png" | relative_url }}" alt="문서 boboycatsoaropt 위에서 패턴 soar를 한 칸씩 오른쪽으로 옮기는 naïve matching 원본 슬라이드" loading="lazy"></a>
+  <figcaption>Lecture 18, p. 13. 노란 <code>soar</code>를 맨 왼쪽에 놓고 왼쪽부터 비교합니다. 첫 글자가 다르면 바로 한 칸 오른쪽으로 옮깁니다. 이 과정을 문서의 <code>soar</code>와 정렬될 때까지 반복하므로, 앞에서 확인한 비교를 다음 정렬에 재사용하지 않습니다.</figcaption>
+</figure>
+
+### KMP: 일치한 접두사·접미사 길이 재사용하기
+
+KMP는 왼쪽부터 비교합니다. 실패하면 LPS(Longest Proper Prefix which is also Suffix)를 이용해 패턴만 옮깁니다. 문서 포인터를 뒤로 돌리지 않아 전처리와 탐색을 합해 $$O(n+m)$$입니다.
 
 <figure class="study-source-figure">
   <a href="/assets/pdfs/study/algorithms/lecture-18-string-matching-01.pdf#page=21" target="_blank" rel="noopener"><img src="/assets/images/study/algorithms/source-figures/lecture-18-p21-failure-function.png" alt="같은 패턴에 대한 LPS 값과 불일치 위치에서 읽는 실패 함수 값을 비교한 표" loading="lazy"></a>
-  <figcaption>Lecture 18, p. 21. 패턴의 같은 글자를 기준으로 두 행을 비교합니다. LPS는 그 글자까지 맞았을 때 남길 수 있는 길이입니다. 이 강의의 실패 함수 표는 그 글자에서 틀렸을 때 쓰므로, 바로 앞 글자까지의 LPS를 읽습니다.</figcaption>
+  <figcaption>Lecture 18, p. 21. 먼저 위 LPS 행에서 현재 글자까지 맞았을 때 보존할 접두사 길이를 읽습니다. 아래 실패 함수는 현재 글자에서 틀렸을 때 쓰므로 그 값을 한 칸 오른쪽으로 옮깁니다. 불일치가 나면 이 길이만큼의 접두사는 이미 맞았다고 두고 비교를 이어갑니다.</figcaption>
 </figure>
 
-**Horspool**은 현재 구간의 오른쪽 끝 글자를 보고 jump table만큼 이동합니다. **Boyer–Moore**는 bad character rule과 good suffix rule을 함께 사용하고 더 큰 안전한 이동 폭을 택합니다.
+### Horspool: 창의 마지막 글자로 이동 폭 정하기
+
+Horspool은 패턴을 오른쪽부터 비교하고, 현재 창의 마지막 문자를 jump table에서 찾아 이동합니다. 문자가 패턴에 없으면 패턴 길이만큼 건너뜁니다. 전처리는 $$O(m+\lvert\Sigma\rvert)$$, 최악의 탐색은 $$O(nm)$$이지만 큰 jump가 자주 나오면 비교 수가 크게 줄어듭니다.
 
 <figure class="study-source-figure">
   <a href="/assets/pdfs/study/algorithms/lecture-19-string-matching-02.pdf#page=13" target="_blank" rel="noopener"><img src="/assets/images/study/algorithms/source-figures/lecture-19-p13-horspool-jump.png" alt="Horspool의 패턴별 문자 이동 표를 만드는 예시" loading="lazy"></a>
-  <figcaption>Lecture 19, p. 13. 패턴 ‘rational’에서 마지막 글자 바로 왼쪽의 ‘a’를 찾습니다. 창의 오른쪽 끝에서 ‘a’를 만났다면 한 칸만 옮겨도 두 글자가 다시 정렬됩니다. 앞쪽에도 ‘a’가 있지만, 그 위치까지 한꺼번에 건너뛰면 가능한 일치를 놓칠 수 있습니다.</figcaption>
+  <figcaption>Lecture 19, p. 13. <code>rational</code>의 마지막 글자 <code>l</code>은 jump 계산에서 제외합니다. <code>a</code>가 두 번 나오면 오른쪽 끝에 더 가까운 <code>a</code>를 택해 jump <code>1</code>을 기록합니다. 창의 마지막 글자가 <code>a</code>일 때 한 칸 옮기면 그 <code>a</code>와 패턴의 오른쪽 <code>a</code>가 정렬되고, 가능한 일치를 건너뛰지 않습니다.</figcaption>
 </figure>
 
-공통 원리는 실패에서 얻은 정보를 다음 위치에 재사용하는 것입니다. KMP는 prefix·suffix를 이용해 왼쪽 비교 흐름을 유지합니다. Boyer–Moore 계열은 패턴 오른쪽부터 비교해 큰 이동을 노립니다.
+### Boyer–Moore: 두 규칙 중 더 큰 안전한 이동 선택하기
+
+Boyer–Moore는 오른쪽부터 비교합니다. 불일치 문자를 이용하는 bad character rule과, 이미 맞은 접미사를 이용하는 good suffix rule을 각각 계산해 더 큰 안전한 이동 폭을 택합니다. 기본 구현의 최악 시간은 $$O(nm)$$이지만, 큰 이동이 반복되는 최선의 경우 비교 횟수는 약 $$O(n/m)$$까지 줄어듭니다.
+
+<figure class="study-source-figure">
+  <a href="{{ "/assets/pdfs/study/algorithms/lecture-19-string-matching-02.pdf#page=21" | relative_url }}" target="_blank" rel="noopener"><img src="{{ "/assets/images/study/algorithms/source-figures/lecture-19-p21-boyer-moore.png" | relative_url }}" alt="Boyer–Moore에서 bad character와 good suffix 규칙이 제안하는 두 이동 위치를 비교하는 원본 슬라이드" loading="lazy"></a>
+  <figcaption>Lecture 19, p. 21. 오른쪽부터 비교해 초록색 <code>in</code>은 맞았지만 빨간 <code>a</code>에서 실패합니다. Bad character rule은 두 <code>a</code>를 맞추어 4칸 이동합니다. Good suffix rule은 이미 맞은 <code>in</code>을 패턴의 다른 <code>in</code>과 맞추어 3칸 이동합니다. 더 큰 안전한 이동인 bad character의 4칸을 선택합니다.</figcaption>
+</figure>
+
+공통 원리는 실패에서 얻은 정보를 다음 위치에 재사용하는 것입니다. Naïve matching만 항상 한 칸 이동합니다. KMP는 prefix·suffix를 이용해 왼쪽 비교 흐름을 유지하고, Boyer–Moore 계열은 패턴 오른쪽부터 비교해 큰 이동을 노립니다.
 
 KMP와 Horspool·Boyer–Moore는 같은 문자열 검색 문제를 서로 다른 방식으로 푸는 별도 접근입니다. 어느 한 방법이 다른 방법을 직접 이어서 발전시킨 것이라기보다, 이미 확인한 비교를 다시 하지 않도록 각기 다른 정보를 활용합니다. 구체적인 알고리즘을 모두 살펴본 뒤에는 다음 강의에서 문제 자체의 해결·검증 난이도를 분류합니다.
 
@@ -173,6 +287,11 @@ KMP와 Horspool·Boyer–Moore는 같은 문자열 검색 문제를 서로 다�
 Polynomial-time reduction은 한 문제를 다른 문제의 입력으로 효율적으로 바꾸어 **어려움의 관계**를 비교하는 도구입니다. 새 문제 $$B$$의 어려움을 보이는 상세 절차에서는 알려진 NP-hard 문제 $$A$$를 $$A\le_p B$$ 방향으로 변환하고, NP-complete까지 주장하려면 $$B\in NP$$도 확인합니다.
 
 Hamiltonian Cycle을 TSP 결정 문제로 바꿀 때 원래 간선 비용을 1, 없는 간선 비용을 2로 두고 $$K=n$$으로 둡니다. 비용 $$n$$ 이하인 TSP 순회와 원래 그래프의 Hamiltonian cycle이 서로 동치입니다.
+
+<figure class="study-source-figure">
+  <a href="{{ "/assets/pdfs/study/algorithms/lecture-20-np-completeness.pdf#page=29" | relative_url }}" target="_blank" rel="noopener"><img src="{{ "/assets/images/study/algorithms/source-figures/lecture-20-p29-ham-cycle-tsp-reduction.png" | relative_url }}" alt="Hamiltonian Cycle 그래프를 완전 가중 그래프로 바꾸어 TSP에 환원하는 원본 슬라이드" loading="lazy"></a>
+  <figcaption>Lecture 20, p. 29. 슬라이드는 <code>G</code>의 기존 간선에 비용 1, 새로 채운 빨간 간선에 <code>∞</code>를 둡니다. 본문처럼 새 간선 비용을 2로 두어도 같습니다. <code>K=n</code>일 때 새 간선을 하나라도 쓰면 순회 비용이 적어도 n+1이므로 탈락합니다. 따라서 비용 n 이하의 순회와 <code>G</code>의 Hamiltonian cycle이 정확히 대응합니다.</figcaption>
+</figure>
 
 ## 마지막 핵심 정리: 문제 표현으로 도구 고르기
 
