@@ -2,8 +2,17 @@
 <section class="final-quiz" aria-label="Practice questions">
   <p data-score role="status" class="quiz-score">{{ page.quiz_questions.size | escape }} questions</p>
   <noscript>Enable JavaScript to check answers and compare written responses.</noscript>
-  {% for question in page.quiz_questions %}
-  {% assign number = forloop.index %}
+  {% assign groups = page.quiz_questions | group_by: 'topic' %}
+  {% assign number = 0 %}
+  {% for group in groups %}
+  {% if forloop.first %}
+  <details class="quiz-topic" open>
+  {% else %}
+  <details class="quiz-topic">
+  {% endif %}
+    <summary>{{ group.name | escape }} · {{ group.items.size | escape }} questions</summary>
+  {% for question in group.items %}
+  {% assign number = number | plus: 1 %}
   {% if question.choices %}{% assign kind = "choice" %}{% elsif question.answer != nil %}{% assign kind = "number" %}{% else %}{% assign kind = "written" %}{% endif %}
   {% if kind == "choice" %}{% assign expected_answer = question.answer_index %}{% else %}{% assign expected_answer = question.answer %}{% endif %}
   {% assign response_label = question.response_label | default: "Numeric answer" %}
@@ -41,6 +50,8 @@
       {% endif %}
     </div>
   </form>
+  {% endfor %}
+  </details>
   {% endfor %}
 </section>
 <script defer src="{{ '/assets/js/final-quiz.js' | relative_url }}"></script>

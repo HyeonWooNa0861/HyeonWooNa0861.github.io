@@ -4,6 +4,20 @@ require "jekyll"
 require "nokogiri"
 
 class FinalQuizzesTest < Minitest::Test
+  # Stable syllabus anchors. Checking only present groups would miss a topic
+  # whose questions were all accidentally removed.
+  REQUIRED_TOPIC_TERMS = {
+    "algorithms" => ["DFS 그래프", "BFS", "Union-Find", "Union by Rank", "Path Compression",
+                     "Kruskal", "Prim", "Dijkstra", "Bellman-Ford", "Kahn", "DFS 위상",
+                     "TSP 완전탐색", "Backtracking", "Branch-and-Bound", "Naive", "KMP", "Horspool", "Boyer-Moore", "복잡도"],
+    "autonomous-driving" => ["Kalman", "SORT", "MOTA", "ADE", "TNT", "VectorNet",
+                             "Neural Motion Planner", "GPT-Driver", "LMDrive", "Epona"],
+    "speech-and-audio-recognition" => ["Mel", "Waveform", "PIT", "DCCRN", "FullSubNet", "DPCL", "TasNet/Conv-TasNet",
+                                       "DPRNN", "SepFormer", "TF-GridNet", "DAS", "null", "공간 공분산", "Souden",
+                                       "Differentiable MVDR", "MIMO-Speech", "FaSNet", "SpatialNet", "GCC-PHAT 지연",
+                                       "SRP-PHAT", "MUSIC", "SELDnet", "FDTD", "RIR", "EDC", "C50", "wav_spatial"]
+  }.freeze
+
   def self.site
     @site ||= begin
       site = Jekyll::Site.new(Jekyll.configuration(
@@ -34,11 +48,28 @@ class FinalQuizzesTest < Minitest::Test
       assert catalog.at_css("[aria-labelledby='final-period'] [data-note-kind='review'] a[href='#{review}']")
       refute catalog.at_css("a[href='#{quiz}']")
       questions = page.data.fetch("quiz_questions")
+      prompts = questions.map { |q| q.fetch("prompt").strip }
+      assert_equal prompts.uniq, prompts, "#{course}: repeated prompt"
+      by_topic = questions.group_by { |q| q.fetch("topic").strip }
+      REQUIRED_TOPIC_TERMS.fetch(course).each do |term|
+        assert by_topic.keys.any? { |label| label.include?(term) }, "#{course}: missing topic #{term}"
+      end
+      by_topic.each do |topic, examples|
+        refute_empty topic
+        refute_match(/\A(?:Lecture\s+)?\d+(?:강)?\z/i, topic, "Use a specific concept or method, not just a lecture number")
+        assert_operator examples.size, :>=, 2, "#{course}: #{topic} needs two separate problems"
+      end
       forms = html.css("form.quiz-item")
       assert_equal questions.size, forms.size
+      groups = html.css("details.quiz-topic")
+      assert_equal by_topic.map { |name, qs| "#{name} · #{qs.size} questions" }, groups.map { |g| g.at_css("summary").text }
+      assert_equal by_topic.values.map(&:size), groups.map { |g| g.css("form.quiz-item").size }
+      assert_equal 1, html.css("details.quiz-topic[open]").size
+      ids = html.css(".final-quiz [id]").map { |e| e["id"] }
+      assert_equal ids.uniq, ids
       assert forms.any? { |f| f.at_css("input[type='radio']") }
       assert forms.any? { |f| f.at_css("textarea[required]") }
-      questions.zip(forms).each do |q, form|
+      by_topic.values.flatten.zip(forms).each do |q, form|
         assert form.at_css("legend").text.include?(q.fetch("prompt"))
         box = form.at_css(".quiz-feedback[hidden]")
         assert box && box.text.include?(q.fetch("explanation"))
@@ -70,7 +101,12 @@ class FinalQuizzesTest < Minitest::Test
           assert_equal answer.to_s, form["data-answer"]
           assert_equal tolerance.to_s, form["data-tolerance"]
           assert form.at_css("input[type='text'][inputmode='decimal'][data-response][required]")
-          assert_equal q.fetch("unit_label", q["unit"]), form.at_css(".quiz-unit")&.text
+          unit = q.fetch("unit_label", q["unit"])
+          if unit
+            assert_equal unit, form.at_css(".quiz-unit")&.text
+          else
+            assert_nil form.at_css(".quiz-unit")
+          end
           assert box.text.include?(q.fetch("answer_display", answer.to_s))
         else
           assert_equal "written", form["data-kind"]
@@ -86,10 +122,7 @@ class FinalQuizzesTest < Minitest::Test
         assert detail, "each question needs a resettable answer-detail region"
       end
       if course == "speech-and-audio-recognition"
-        assert_equal 15, questions.size
-        assert_equal 9, questions.count { |q| q["choices"] }
-        assert_equal 5, questions.count { |q| q.key?("answer") }
-        assert_equal 1, questions.count { |q| q["sample"] }
+        assert_operator questions.count { |q| q.key?("answer") }, :>=, 5, "Preserve calculation practice"
       end
     end
   end
