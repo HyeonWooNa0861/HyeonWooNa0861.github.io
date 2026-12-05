@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" role="img" aria-labelledby="title desc">
+  <title id="title">Independent minimum-cost locations across future timesteps</title>
+  <desc id="desc">Four columns represent future times t1 to t4. Each column contains a lowest-cost blue cell, but the four blue cells jump sharply up and down rather than forming a smooth drivable path.</desc>
+  <style>.grid{stroke:#c4ccd5;stroke-width:2}.cell{fill:#f1f4f7}.best{fill:#9fc9ef;stroke:#3478b8;stroke-width:3}.join{fill:none;stroke:#c96b25;stroke-width:5;stroke-dasharray:10 8}.label{font:600 22px system-ui,sans-serif;fill:#243342}.small{font:20px system-ui,sans-serif;fill:#526477}</style>
+  <rect x="110" y="45" width="700" height="300" fill="#f7f9fc" stroke="#9aa8b7" stroke-width="2"/>
+  <path class="grid" d="M285 45V345M460 45V345M635 45V345M110 120H810M110 195H810M110 270H810"/>
+  <rect class="best" x="120" y="280" width="155" height="55"/><rect class="best" x="295" y="55" width="155" height="55"/><rect class="best" x="470" y="205" width="155" height="55"/><rect class="best" x="645" y="55" width="155" height="55"/>
+  <path class="join" d="M198 308L373 83L548 233L723 83"/>
+  <text class="label" x="181" y="390">t1</text><text class="label" x="356" y="390">t2</text><text class="label" x="531" y="390">t3</text><text class="label" x="706" y="390">t4</text>
+  <text class="small" x="824" y="105">low</text><text class="small" x="824" y="325">high</text>
+</svg>

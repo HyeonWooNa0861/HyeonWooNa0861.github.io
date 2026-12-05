@@ -1,7 +1,7 @@
 ---
 layout: default
 date: 2026-11-25 01:02:29 +0900
-last_modified_at: 2026-12-04 18:35:12 +0900
+last_modified_at: 2026-12-06 01:57:08 +0900
 title: "Lecture 10: Sound Source Localization"
 course: "Speech and Audio Recognition"
 topic: "TDOA, GCC-PHAT, SRP, MVDR, MUSIC, and SELD"
@@ -43,6 +43,11 @@ $$P(\theta)$$는 “이 방향이 녹음과 얼마나 잘 맞는가”를 나타
 
 간격이 $$d$$인 두 마이크에 far-field 평면파가 들어온다고 가정하겠습니다. 강의의 각도 기준에서는 두 마이크 사이의 경로 차이가 $$d\sin\theta$$이므로 TDOA(Time Difference of Arrival)는
 
+<figure>
+  <a href="{{ "/assets/images/study/speech-and-audio-recognition/final-quiz/tdoa-maximum-geometry.svg" | relative_url }}" target="_blank" rel="noopener"><img src="{{ "/assets/images/study/speech-and-audio-recognition/final-quiz/tdoa-maximum-geometry.svg" | relative_url }}" alt="음원이 두 마이크와 같은 직선 위에 있고 파동이 M1을 지난 뒤 0.20 m 떨어진 M2에 도착하는 end-fire 배치" loading="lazy"></a>
+  <figcaption>그림 읽기: end-fire 배치에서는 두 마이크 사이 거리 전체가 경로 길이 차이가 됩니다. 이 차이를 음속으로 나누면 배열이 허용하는 최대 시간차를 얻습니다. Supplementary diagram.</figcaption>
+</figure>
+
 $$
 \tau_{12}=\frac{d\sin\theta}{c},
 \qquad
@@ -82,6 +87,11 @@ r_{12}(\tau)=\int X_1^*(\omega)X_2(\omega)e^{j\omega\tau}\,d\omega
 $$
 
 로 씁니다. 최대값이 나타나는 지연을 두 마이크의 TDOA 후보로 봅니다.
+
+<figure>
+  <a href="{{ "/assets/images/study/speech-and-audio-recognition/final-quiz/gcc-phat-lag-scores.svg" | relative_url }}"><img src="{{ "/assets/images/study/speech-and-audio-recognition/final-quiz/gcc-phat-lag-scores.svg" | relative_url }}" alt="지연 후보 −2, −1, 0, +1, +2 표본에서 GCC-PHAT 점수는 각각 0.10, 0.35, 0.42, 0.86, 0.31입니다." loading="lazy"></a>
+  <figcaption>Supplementary diagram. 가장 높은 점수는 0.86이지만, 시간차를 읽는 곳은 세로축이 아니라 그 봉우리 아래의 가로축입니다. 이 예에서 선택할 지연은 +1표본입니다.</figcaption>
+</figure>
 
 일반 cross-correlation은 에너지가 큰 주파수 성분의 영향을 많이 받습니다. **PHAT(Phase Transform)은 cross-spectrum의 크기를 1로 정규화하고 위상 관계에 집중합니다.**
 

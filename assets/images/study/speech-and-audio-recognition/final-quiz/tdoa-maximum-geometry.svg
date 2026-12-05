@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img" aria-labelledby="title desc">
+  <title id="title">Maximum TDOA input geometry</title>
+  <desc id="desc">A source is placed on the same line as two microphones M1 and M2. M1 and M2 are 0.20 metres apart. The wave travels from the source toward M1 and then M2 at 343 metres per second.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#245da8"/></marker>
+  </defs>
+  <rect width="760" height="300" fill="#f7faff"/>
+  <text x="30" y="36" font-family="system-ui, sans-serif" font-size="20" font-weight="700" fill="#17365f">Input geometry</text>
+  <circle cx="110" cy="145" r="20" fill="#ffd7a8" stroke="#9b5c13" stroke-width="3"/>
+  <path d="M86 116q24-22 48 0M75 101q35-34 70 0" fill="none" stroke="#d17816" stroke-width="3"/>
+  <text x="76" y="190" font-family="system-ui, sans-serif" font-size="18" fill="#26384c">source</text>
+  <path d="M155 145H615" stroke="#245da8" stroke-width="4" marker-end="url(#arrow)"/>
+  <text x="270" y="125" font-family="system-ui, sans-serif" font-size="17" fill="#245da8">wave direction · c = 343 m/s</text>
+  <circle cx="420" cy="145" r="20" fill="#cce7ff" stroke="#245da8" stroke-width="3"/>
+  <circle cx="610" cy="145" r="20" fill="#cce7ff" stroke="#245da8" stroke-width="3"/>
+  <text x="405" y="151" font-family="system-ui, sans-serif" font-size="17" font-weight="700" fill="#17365f">M1</text>
+  <text x="595" y="151" font-family="system-ui, sans-serif" font-size="17" font-weight="700" fill="#17365f">M2</text>
+  <path d="M420 218v-25M610 218v-25M424 211H606" stroke="#536b85" stroke-width="2"/>
+  <path d="M424 211l12-6v12zM606 211l-12-6v12z" fill="#536b85"/>
+  <text x="470" y="244" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#26384c">d = 0.20 m</text>
+  <text x="30" y="280" font-family="system-ui, sans-serif" font-size="15" fill="#536b85">At this end-fire direction, the path-length difference reaches the microphone spacing.</text>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-labelledby="title desc">
+  <title id="title">Kruskal input graph with tied weights</title>
+  <desc id="desc">Undirected graph with triangle A B C whose three edges all weigh 1. B D and C D both weigh 2. Equal edges are inspected in the order A B, A C, B C, B D, C D.</desc>
+  <style>.edge{stroke:#1e63b6;stroke-width:4}.node{fill:#eef5ff;stroke:#1e63b6;stroke-width:4}.label{font:700 28px system-ui,sans-serif;fill:#172033;text-anchor:middle;dominant-baseline:central}.weight{font:700 25px system-ui,sans-serif;fill:#172033;paint-order:stroke;stroke:#fff;stroke-width:8px}</style>
+  <line class="edge" x1="160" y1="92" x2="480" y2="92"/><text class="weight" x="315" y="76">1</text>
+  <line class="edge" x1="150" y1="117" x2="298" y2="262"/><text class="weight" x="204" y="213">1</text>
+  <line class="edge" x1="490" y1="117" x2="342" y2="262"/><text class="weight" x="428" y="213">1</text>
+  <line class="edge" x1="480" y1="109" x2="504" y2="250"/><text class="weight" x="510" y="185">2</text>
+  <line class="edge" x1="358" y1="286" x2="475" y2="286"/><text class="weight" x="415" y="270">2</text>
+  <circle class="node" cx="120" cy="90" r="38"/><text class="label" x="120" y="90">A</text>
+  <circle class="node" cx="520" cy="90" r="38"/><text class="label" x="520" y="90">B</text>
+  <circle class="node" cx="320" cy="285" r="38"/><text class="label" x="320" y="285">C</text>
+  <circle class="node" cx="520" cy="285" r="38"/><text class="label" x="520" y="285">D</text>
+  <text x="72" y="34" font-family="system-ui,sans-serif" font-size="21" fill="#526173">Tie order: AB, AC, BC, BD, CD</text>
+</svg>

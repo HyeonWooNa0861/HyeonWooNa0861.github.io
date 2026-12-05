@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="300" viewBox="0 0 700 300" role="img" aria-labelledby="t d">
+  <title id="t">BFS shortest path input graph</title><desc id="d">Undirected graph with edges A B, A C, B D, C E, and D F. Breadth-first search starts at A and asks for the distance to F.</desc>
+  <style>.e{stroke:#1e63b6;stroke-width:4}.n{fill:#eef5ff;stroke:#1e63b6;stroke-width:4}.s{fill:#dcecff}.x{font:700 29px system-ui,sans-serif;fill:#172033;text-anchor:middle;dominant-baseline:central}</style>
+  <line class="e" x1="110" y1="150" x2="260" y2="75"/><line class="e" x1="110" y1="150" x2="260" y2="225"/><line class="e" x1="300" y1="75" x2="440" y2="75"/><line class="e" x1="300" y1="225" x2="440" y2="225"/><line class="e" x1="480" y1="75" x2="620" y2="150"/>
+  <circle class="n s" cx="75" cy="150" r="34"/><text class="x" x="75" y="150">A</text><circle class="n" cx="280" cy="65" r="34"/><text class="x" x="280" y="65">B</text><circle class="n" cx="280" cy="235" r="34"/><text class="x" x="280" y="235">C</text><circle class="n" cx="460" cy="65" r="34"/><text class="x" x="460" y="65">D</text><circle class="n" cx="460" cy="235" r="34"/><text class="x" x="460" y="235">E</text><circle class="n" cx="645" cy="150" r="34"/><text class="x" x="645" y="150">F</text>
+</svg>

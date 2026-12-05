@@ -6,6 +6,10 @@ review_url: /study/autonomous-driving/final-review/
 quiz_questions:
   - topic: "추적 파이프라인 진단"
     prompt: "Detection과 tracking의 차이를 가장 정확히 설명한 것은 무엇입니까?"
+    input_figure:
+      src: "/assets/images/study/autonomous-driving/supplementary/tracking-two-frames.svg"
+      alt: "연속된 두 frame에 파란 차량과 주황 차량의 detection box가 있습니다. 두 번째 frame의 box에는 지속 ID가 표시되어 있지 않습니다."
+      caption: "각 frame에는 box와 class만 표시되어 있습니다. 두 frame을 비교해 아직 표시되지 않은 정보를 찾아보세요."
     choices:
       - "Detection은 현재 frame의 객체 위치를 찾고, tracking은 frame 사이에서 같은 객체의 ID를 연결합니다."
       - "Detection은 속도를 찾고, tracking은 class만 찾습니다."
@@ -20,6 +24,10 @@ quiz_questions:
     explanation: "Class가 같아도 서로 다른 객체일 수 있습니다. Tracking은 시간에 걸친 동일 객체의 연결을 추가합니다."
   - topic: "SORT와 DeepSORT"
     prompt: "두 track이 같은 detection을 최근접 후보로 골랐습니다. Hungarian algorithm이 필요한 핵심 이유는 무엇입니까?"
+    input_figure:
+      src: "/assets/images/study/autonomous-driving/supplementary/assignment-conflict.svg"
+      alt: "기존 track T1과 T2에서 새 detection D1과 D2로 연결된 비용 그래프입니다. 비용은 T1-D1이 1, T1-D2가 6, T2-D1이 2, T2-D2가 4입니다."
+      caption: "두 track–detection 쌍을 한꺼번에 배정할 때의 총비용을 비교해 보세요."
     choices:
       - "각 track의 class를 다시 분류하기 위해서"
       - "행과 열이 중복되지 않는 전체 배정의 최소 비용을 찾기 위해서"
@@ -32,6 +40,12 @@ quiz_questions:
       - "비용을 0으로 바꾸는 것이 아니라 주어진 비용 행렬에서 전체 배정 비용이 최소인 조합을 선택합니다."
       - "배정되지 않은 detection으로 새 track을 만드는 일은 별도의 track 관리 규칙입니다. Hungarian algorithm만으로 새 ID의 정체가 자동 보장되지는 않습니다."
     explanation: "개별 최근접 선택은 충돌할 수 있습니다. Hungarian algorithm은 전체 일대일 배정을 비교합니다. 새 ID 생성은 별도 track 관리 규칙입니다."
+    solution_table:
+      caption: "가능한 일대일 배정의 총비용"
+      headers: ["배정", "총비용"]
+      rows:
+        - ["T1–D1, T2–D2", "1 + 4 = 5"]
+        - ["T1–D2, T2–D1", "6 + 2 = 8"]
   - topic: "SORT와 DeepSORT"
     prompt: "Kalman filter와 DeepSORT의 관계를 가장 정확히 설명한 것은 무엇입니까?"
     choices:
@@ -62,6 +76,10 @@ quiz_questions:
     explanation: "MOTA = 1 - (8 + 4 + 3) / 100 = 0.85입니다."
   - topic: "Kalman Filter"
     prompt: "Kalman filter가 이전 위치와 속도로 예측한 현재 위치는 x=12 m이고, detector 측정은 x=10 m입니다. 측정 잡음이 매우 크다고 판단할 때 보정 결과는 어느 쪽에 더 가까워야 합니까?"
+    input_figure:
+      src: "/assets/images/study/autonomous-driving/supplementary/kalman-prediction-measurement.svg"
+      alt: "1차원 위치축에 detector 측정 10 m와 motion model 예측 12 m가 표시되어 있고, 측정값 주변에는 측정 잡음이 크다는 넓은 범위가 표시됩니다."
+      caption: "두 점의 중간값을 기계적으로 고르지 않습니다. 어느 정보를 더 신뢰해야 하는지 판단하세요."
     choices:
       - "예측값 12 m에 더 가까워야 합니다."
       - "측정값 10 m에 정확히 같아야 합니다."
@@ -103,7 +121,11 @@ quiz_questions:
       - "FN은 존재하는 GT 객체를 놓친 횟수입니다. Box 위치 정밀도와는 다른 오류이며 MOTA의 분자에 포함됩니다."
     explanation: "MOTA 하나만으로 오류의 종류와 box 위치 품질을 모두 설명할 수 없습니다. FN·FP·ID switch의 구성도 함께 보고해야 합니다."
   - topic: "ADE와 FDE"
-    prompt: "세 미래 시점의 위치 오차가 1 m, 2 m, 3 m일 때 ADE와 FDE는 각각 얼마입니까?"
+    prompt: "그림에서 같은 시점의 예측 위치와 실제 위치를 짝지어 보세요. 이 예측의 ADE와 FDE는 각각 얼마입니까?"
+    input_figure:
+      src: "/assets/images/study/autonomous-driving/supplementary/ade-fde-three-steps.svg"
+      alt: "t1, t2, t3의 정답 위치와 예측 위치 사이 오차가 각각 1 m, 2 m, 3 m로 표시됩니다."
+      caption: "각 선분에 표시된 값의 단위는 미터입니다."
     choices:
       - "ADE 2 m, FDE 3 m"
       - "ADE 3 m, FDE 2 m"
@@ -116,6 +138,12 @@ quiz_questions:
       - "6 m는 세 위치 오차의 합이며 평균이 아닙니다. ADE는 합을 시점 수 3으로 나눠 2 m가 됩니다."
       - "ADE는 2 m가 맞지만 FDE는 평균이 아니라 마지막 시점의 3 m입니다."
     explanation: "ADE는 세 오차의 평균인 2 m입니다. FDE는 마지막 시점 오차인 3 m입니다."
+    solution_table:
+      caption: "ADE와 FDE 계산"
+      headers: ["지표", "사용하는 오차", "계산", "결과"]
+      rows:
+        - ["ADE", "t1, t2, t3", "(1 + 2 + 3) / 3", "2 m"]
+        - ["FDE", "마지막 t3", "3", "3 m"]
   - topic: "ADE와 FDE"
     prompt: "모델 A의 ADE/FDE는 1.0 m/3.0 m이고 모델 B는 1.8 m/0.5 m입니다. 가장 정확한 해석은 무엇입니까?"
     choices:
@@ -132,6 +160,10 @@ quiz_questions:
     explanation: "ADE와 FDE는 어느 하나가 다른 하나를 대신하지 않습니다. 전체 움직임과 도착 위치를 각각 비교해야 합니다."
   - topic: "TNT"
     prompt: "좌회전과 직진 가능성이 반반인 상황에서 하나의 평균 trajectory가 위험한 이유는 무엇입니까?"
+    input_figure:
+      src: "/assets/images/study/autonomous-driving/supplementary/multimodal-average-trajectory.svg"
+      alt: "교차로에서 하나의 후보는 좌회전하고 다른 후보는 직진합니다. 두 좌표를 평균한 점선 경로는 두 주행 모드 사이의 교차로 중앙을 대각선으로 지납니다."
+      caption: "좌회전, 직진, 두 후보의 좌표별 평균을 같은 교차로 위에서 비교하세요."
     sample: "두 의도가 평균되어 차선 밖이나 교차로 중앙처럼 실제로는 가능하지 않은 경로가 될 수 있습니다. 서로 다른 미래를 별도 후보로 유지해야 합니다."
     explanation: "단일 평균이 multimodal future를 지운다는 점과, 다중 후보가 필요하다는 점을 포함하면 됩니다."
   - topic: "TNT"
@@ -178,6 +210,10 @@ quiz_questions:
     explanation: "VectorNet은 희소한 도로 구조를 직접 다루지만, 올바른 vectorization과 polyline 사이 상호작용 계산이 전제됩니다."
   - topic: "주행 계획 기초"
     prompt: "Route, path, trajectory, control command의 차이를 순서대로 설명하세요."
+    solution_figure:
+      src: "/assets/images/study/autonomous-driving/supplementary/planning-output-levels.svg"
+      alt: "Route는 도로 구간의 순서, path는 공간 곡선, trajectory는 시간점이 붙은 곡선, control은 steering·throttle·brake 신호로 그려집니다."
+      caption: "네 패널의 공간 정보, 시간 정보, 차량 신호를 순서대로 비교하세요."
     sample: "Route는 도로망에서 통과할 큰 구간의 순서입니다. Path는 시간 정보가 없는 공간 곡선입니다. Trajectory는 시간이 붙은 path입니다. Control command는 trajectory를 따라가기 위한 steering·throttle·brake입니다."
     explanation: "네 용어의 출력 수준과 시간 정보 유무를 구분하면 됩니다."
   - topic: "주행 계획 기초"
@@ -224,6 +260,10 @@ quiz_questions:
     explanation: "Actor는 행동을 만들고 critic은 reward에 따른 장기 return을 평가합니다. Reward가 안전 목표를 빠뜨리면 높은 return도 안전한 주행을 뜻하지 않습니다."
   - topic: "Neural Motion Planner"
     prompt: "Neural Motion Planner가 각 timestep의 최소 cost pixel을 그대로 연결하지 않는 이유를 설명하세요."
+    input_figure:
+      src: "/assets/images/study/autonomous-driving/supplementary/per-timestep-cost-minima.svg"
+      alt: "네 미래 시각의 cost grid에서 가장 낮은 cost cell을 각각 고르면 위치가 아래, 위, 가운데, 위로 크게 뛰며 점선 연결이 급격히 꺾입니다."
+      caption: "파란 cell은 각 미래 시각에서 따로 고른 최소 cost 위치입니다. 네 위치를 시간 순서대로 읽어 보세요."
     sample: "시점별 최저점은 서로 멀리 떨어져 차량이 따라갈 수 없는 경로가 될 수 있습니다. 조향과 가속도 제약을 만족하는 trajectory 후보를 먼저 만들고 누적 cost를 비교해야 합니다."
     explanation: "독립적인 최저점과 물리적으로 실행 가능한 trajectory의 차이를 포함하면 됩니다."
   - topic: "Neural Motion Planner"
@@ -320,6 +360,10 @@ quiz_questions:
     explanation: "Epona 같은 diffusion world model은 미래 영상을 만들 수 있지만, 장기 일관성과 물리적 안전성을 시각 품질과 분리해 평가해야 합니다."
   - topic: "추적 파이프라인 진단"
     prompt: "가림 뒤 앞 차량의 ID가 바뀌고 predictor의 속도 예측도 갑자기 달라졌습니다. 어느 단계부터 점검해야 합니까?"
+    input_figure:
+      src: "/assets/images/study/autonomous-driving/supplementary/track-occlusion-timeline.svg"
+      alt: "앞 차량이 ID 7, 속도 8 m/s로 보이다가 두 frame 동안 가려지고, 다시 나타났을 때 ID 12와 속도 3 m/s로 표시됩니다."
+      caption: "네 frame에서 ID와 속도 출력이 어떻게 달라졌는지 시간 순서대로 확인하세요."
     choices:
       - "예측 단계에서 가능한 미래 경로의 개수가 충분했는지"
       - "추적 단계에서 다른 차량의 이동 이력이 앞 차량의 이력에 섞였는지"

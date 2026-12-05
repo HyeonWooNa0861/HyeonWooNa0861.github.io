@@ -1,0 +1,10 @@
+<figure class="quiz-figure">
+  <a href="{{ include.figure.src | relative_url | escape }}" target="_blank" rel="noopener">
+    <img src="{{ include.figure.src | relative_url | escape }}" alt="{{ include.figure.alt | escape }}" loading="lazy" decoding="async">
+  </a>
+  {% if include.figure.caption %}<figcaption>{{ include.figure.caption | escape }}</figcaption>{% endif %}
+  <details class="quiz-figure-description">
+    <summary>Figure description</summary>
+    <p>{{ include.figure.alt | escape }}</p>
+  </details>
+</figure>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" role="img" aria-labelledby="title desc">
+  <title id="title">Track identity before, during, and after occlusion</title>
+  <desc id="desc">Four frames show car ID 7, then an occluder blocks the car for two frames, and the same car reappears with ID 12 and a different velocity estimate.</desc>
+  <style>.frame{fill:#f7f9fc;stroke:#9aa8b7;stroke-width:2}.car{fill:#d9ebff;stroke:#3478b8;stroke-width:3}.block{fill:#aab4bf}.label{font:600 21px system-ui,sans-serif;fill:#243342}.small{font:18px system-ui,sans-serif;fill:#526477}.bad{fill:#b94848}</style>
+  <rect class="frame" x="25" y="60" width="205" height="225"/><rect class="frame" x="265" y="60" width="205" height="225"/><rect class="frame" x="505" y="60" width="205" height="225"/><rect class="frame" x="745" y="60" width="190" height="225"/>
+  <rect class="car" x="70" y="160" width="112" height="55"/><text class="label" x="92" y="145">ID 7 · 8 m/s</text>
+  <rect class="car" x="300" y="160" width="112" height="55"/><rect class="block" x="340" y="90" width="92" height="160"/><text class="small" x="310" y="275">occluded</text>
+  <rect class="block" x="525" y="90" width="92" height="160"/><rect class="car" x="565" y="160" width="112" height="55"/><text class="small" x="550" y="275">occluded</text>
+  <rect class="car" x="785" y="160" width="112" height="55"/><text class="label bad" x="770" y="145">ID 12 · 3 m/s</text>
+  <text class="small" x="105" y="325">t</text><text class="small" x="340" y="325">t+1</text><text class="small" x="580" y="325">t+2</text><text class="small" x="815" y="325">t+3</text>
+</svg>

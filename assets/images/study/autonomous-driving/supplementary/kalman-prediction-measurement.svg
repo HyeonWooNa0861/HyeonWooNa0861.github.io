@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" role="img" aria-labelledby="title desc">
+  <title id="title">Kalman prediction and detector measurement on one position axis</title>
+  <desc id="desc">A horizontal x axis in meters shows a detector measurement at 10 and a motion-model prediction at 12. The measurement has a wide uncertainty band indicating high measurement noise.</desc>
+  <style>.axis{stroke:#415466;stroke-width:4}.tick{stroke:#415466;stroke-width:3}.measure{fill:#f6d6a8;stroke:#c96b25;stroke-width:4}.predict{fill:#d9ebff;stroke:#3478b8;stroke-width:4}.label{font:600 23px system-ui,sans-serif;fill:#243342}.small{font:20px system-ui,sans-serif;fill:#526477}</style>
+  <path class="axis" d="M80 180H880"/><path class="tick" d="M330 164V196M630 164V196"/>
+  <rect x="215" y="115" width="230" height="82" fill="#ffe7c7" opacity=".58"/>
+  <circle class="measure" cx="330" cy="180" r="16"/><circle class="predict" cx="630" cy="180" r="16"/>
+  <text class="label" x="257" y="86">Measurement: 10 m</text><text class="label" x="555" y="86">Prediction: 12 m</text>
+  <text class="small" x="223" y="232">high measurement noise</text><text class="small" x="318" y="270">10</text><text class="small" x="618" y="270">12</text><text class="small" x="850" y="220">x (m)</text>
+</svg>

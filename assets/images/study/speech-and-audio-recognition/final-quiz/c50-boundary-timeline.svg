@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 390" role="img" aria-labelledby="title desc">
+  <title id="title">C50 input timelines around the fifty millisecond boundary</title>
+  <desc id="desc">Condition A and condition B both have direct energy four at zero milliseconds and late energy two after the charted reflection. Condition A has reflection energy four at 49 milliseconds; condition B has reflection energy four at 51 milliseconds. A vertical line marks 50 milliseconds.</desc>
+  <rect width="760" height="390" fill="#f7faff"/>
+  <text x="30" y="36" font-family="system-ui, sans-serif" font-size="20" font-weight="700" fill="#17365f">Same energy, different arrival time</text>
+  <g stroke="#536b85" stroke-width="2"><path d="M130 155H710M130 290H710"/></g>
+  <path d="M535 65V325" stroke="#b55b78" stroke-width="3" stroke-dasharray="8 7"/>
+  <text x="535" y="55" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#9a365b">50 ms boundary</text>
+  <g font-family="system-ui, sans-serif" fill="#26384c">
+    <text x="30" y="160" font-size="18" font-weight="700">Condition A</text>
+    <text x="30" y="295" font-size="18" font-weight="700">Condition B</text>
+  </g>
+  <g stroke-width="7">
+    <path d="M150 155V90" stroke="#245da8"/><path d="M527 155V90" stroke="#c57017"/><path d="M650 155V122" stroke="#718096"/>
+    <path d="M150 290V225" stroke="#245da8"/><path d="M543 290V225" stroke="#c57017"/><path d="M650 290V257" stroke="#718096"/>
+  </g>
+  <g font-family="ui-monospace, monospace" font-size="14" fill="#26384c" text-anchor="middle">
+    <text x="150" y="80">direct E=4</text><text x="527" y="80">reflection E=4</text><text x="650" y="112">late E=2</text>
+    <text x="150" y="215">direct E=4</text><text x="543" y="215">reflection E=4</text><text x="650" y="247">late E=2</text>
+    <text x="150" y="180">0 ms</text><text x="527" y="180">49 ms</text><text x="150" y="315">0 ms</text><text x="543" y="315">51 ms</text>
+  </g>
+  <g font-family="system-ui, sans-serif" font-size="15" fill="#536b85">
+    <text x="30" y="355">C50 compares energy before and after 50 ms from the direct arrival.</text>
+    <text x="30" y="378">Use the same energy values in both conditions; only the reflection time changes.</text>
+  </g>
+</svg>

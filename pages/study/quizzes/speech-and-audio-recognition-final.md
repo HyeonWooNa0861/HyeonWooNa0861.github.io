@@ -111,13 +111,24 @@ quiz_questions:
       - "GCC-PHAT의 상관함수에서 바로 읽는 것은 두 채널 사이의 시간차입니다. 방향으로 바꾸려면 마이크 배치 정보가 더 필요합니다."
     explanation: "MUSIC의 봉우리는 noise subspace와 거의 직교하는 steering vector를 뜻합니다. 높이를 실제 출력 power로 해석하면 안 됩니다."
   - topic: "GCC-PHAT·SRP·TDOA"
-    prompt: "마이크 간격이 0.20 m이고 음속이 343 m/s일 때 가능한 최대 TDOA의 크기는 약 얼마인가?"
+    prompt: "그림의 end-fire 배치에서 가능한 최대 TDOA의 크기는 약 얼마입니까?"
+    input_figure:
+      src: "/assets/images/study/speech-and-audio-recognition/final-quiz/tdoa-maximum-geometry.svg"
+      alt: "음원이 두 마이크와 같은 직선 위에 있으며 파동이 M1을 지나 0.20 m 떨어진 M2로 진행하는 입력 배치. 음속은 343 m/s로 표시되어 있습니다."
+      caption: "입력 배치: 파동은 M1을 지난 뒤 0.20 m 떨어진 M2에 도착합니다."
     answer: 0.583
     tolerance: 0.003
     unit: "ms"
     answer_display: "약 0.583"
     response_label: "Maximum TDOA"
     explanation: "0.20 / 343 s ≈ 0.000583 s = 0.583 ms입니다. 실제 TDOA는 배열 기하와 입사 방향에 따라 이 범위 안에서 달라집니다."
+    solution_table:
+      caption: "최대 지연 계산"
+      headers: ["계산 단계", "값"]
+      rows:
+        - ["최대 경로 길이 차이", "0.20 m"]
+        - ["시간 차이 d/c", "0.20/343 s"]
+        - ["단위 변환 결과", "0.583 ms"]
   - topic: "FDTD와 기하음향"
     prompt: "FDTD와 기하음향의 선택을 가장 정확히 설명한 것은?"
     choices:
@@ -255,7 +266,11 @@ quiz_questions:
     response_label: "Target affinity"
     explanation: "같은 source에 속한 두 bin의 정답 affinity는 1이고, 서로 다른 source면 0입니다."
   - topic: "DAS와 조향 벡터"
-    prompt: "목표 방향의 두 채널 파형이 각각 1 sample과 0 sample 늦게 관측되었다면 DAS 전에 해야 할 일은 무엇입니까?"
+    prompt: "그림처럼 같은 목표 파형이 두 채널에서 다른 sample 위치에 관측됐습니다. DAS 전에 해야 할 일은 무엇입니까?"
+    input_figure:
+      src: "/assets/images/study/speech-and-audio-recognition/final-quiz/das-two-channel-delay.svg"
+      alt: "같은 목표 파형의 봉우리가 첫째 채널에서는 sample 1, 둘째 채널에서는 sample 0에 관측된 두 개의 sample plot. 보정 이동은 표시하지 않았습니다."
+      caption: "입력 파형: 같은 봉우리가 첫째 채널에서는 sample 1, 둘째 채널에서는 sample 0에 있습니다."
     choices:
       - "더 늦은 채널 기준으로 시간 또는 위상을 맞춘 뒤 합칩니다."
       - "두 채널의 magnitude만 더하고 위상은 버립니다."
@@ -419,7 +434,11 @@ quiz_questions:
     response_label: "Grid spacing"
     explanation: "파장은 343/2000=0.1715 m이고 이를 8로 나누면 약 0.0214 m, 즉 2.14 cm입니다."
   - topic: "RIR 합성과 경로"
-    prompt: "직접 경로 3.43 m와 반사 경로 6.86 m의 도착 시간 차이는 음속 343 m/s에서 약 얼마입니까?"
+    prompt: "그림의 직접 경로와 반사 경로는 도착 시각이 약 얼마나 다릅니까?"
+    input_figure:
+      src: "/assets/images/study/speech-and-audio-recognition/final-quiz/rir-two-paths.svg"
+      alt: "음원에서 마이크까지 3.43 m인 파란 직접 경로와 벽에서 한 번 반사되어 6.86 m가 되는 주황 경로. 두 경로 모두 음속 343 m/s로 이동합니다."
+      caption: "입력 경로: 파란 직접 경로는 3.43 m, 주황 반사 경로는 6.86 m입니다."
     answer: 10
     tolerance: 0.05
     unit: "ms"
@@ -841,7 +860,11 @@ quiz_questions:
       - "ASR objective는 인식에 유리한 출력을 최적화합니다. 신호 품질과 지각 품질은 별도 지표로 확인해야 합니다."
     explanation: "Gradient는 자음 단서를 보존하는 통계 추정에 영향을 줄 수 있습니다. 다만 이 변화가 항상 자연스러운 waveform이나 더 높은 지각 품질을 보장하지는 않습니다."
   - topic: "GCC-PHAT 지연 선택과 안정성"
-    prompt: "GCC-PHAT 상관값이 지연 −2, −1, 0, +1, +2 sample에서 각각 0.10, 0.35, 0.42, 0.86, 0.31이라면 선택할 지연은 몇 sample입니까?"
+    prompt: "그림의 GCC-PHAT 결과에서 선택할 지연은 몇 sample입니까?"
+    input_figure:
+      src: "/assets/images/study/speech-and-audio-recognition/final-quiz/gcc-phat-lag-scores.svg"
+      alt: "지연 −2, −1, 0, +1, +2 sample의 GCC-PHAT 값이 차례로 0.10, 0.35, 0.42, 0.86, 0.31인 stem plot."
+      caption: "입력 값: 다섯 후보 지연의 GCC-PHAT 상관값을 stem plot으로 나타냈습니다."
     answer: 1
     tolerance: 0.001
     unit: "sample"
@@ -910,13 +933,24 @@ quiz_questions:
     explanation: "세 점수는 각각 2, 5, 1입니다. 최대 Capon 점수 5가 나타나는 0°가 추정 방향입니다."
 
   - topic: "DRR과 C50"
-    prompt: "직접음 에너지 4, 반사음 에너지 4, 후기 에너지 2인 두 조건을 비교합니다. 반사음은 조건 A에서 직접음 뒤 49 ms, 조건 B에서 51 ms에 도착합니다. C50(A)−C50(B)는 약 몇 dB입니까?"
+    prompt: "그림의 두 조건에서 C50(A)−C50(B)는 약 몇 dB입니까?"
+    input_figure:
+      src: "/assets/images/study/speech-and-audio-recognition/final-quiz/c50-boundary-timeline.svg"
+      alt: "두 조건 모두 0 ms의 직접음 에너지는 4, 후기 에너지는 2입니다. 반사음 에너지 4만 조건 A에서는 49 ms, 조건 B에서는 51 ms에 있으며 50 ms 경계선이 두 시각 사이에 있습니다."
+      caption: "입력 조건: 반사음 에너지는 같고 도착 시각만 49 ms와 51 ms로 다릅니다."
     answer: 7.78
     tolerance: 0.03
     unit: "dB"
     answer_display: "약 7.78"
     response_label: "C50 difference"
     explanation: "A에서는 반사음이 50 ms 안이므로 C50=10log₁₀((4+4)/2)≈6.02 dB입니다. B에서는 50 ms 뒤이므로 C50=10log₁₀(4/(4+2))≈−1.76 dB입니다. 차이는 약 7.78 dB입니다."
+    solution_table:
+      caption: "50 ms 경계에 따른 에너지 분류"
+      headers: ["조건", "초기 에너지", "후기 에너지", "C50"]
+      rows:
+        - ["A · 반사음 49 ms", "4+4", "2", "6.02 dB"]
+        - ["B · 반사음 51 ms", "4", "4+2", "−1.76 dB"]
+        - ["차이 A−B", "—", "—", "7.78 dB"]
   - topic: "DRR과 C50"
     prompt: "직접음과 반사음의 에너지는 그대로이고, 한 반사음의 도착 시각만 49 ms에서 51 ms로 이동할 때 DRR은 같고 C50은 감소하는 이유를 한 문장으로 설명하십시오."
     sample: "반사음은 두 조건 모두 직접음 창 밖에 있어 DRR의 분모에 남지만, 50 ms 경계를 넘으면 C50에서는 초기 에너지의 분자에서 후기 에너지의 분모로 이동하기 때문입니다."

@@ -30,6 +30,21 @@ class ValidateBlogTest < Minitest::Test
     assert_includes output, "Validated 2 public Markdown documents."
   end
 
+  def test_quiz_figure_requires_an_existing_local_image
+    write("assets/images/study/graph.svg", '<svg xmlns="http://www.w3.org/2000/svg"/>')
+    doc = page_document("/quiz/").sub("title: Home", "title: Home\nquiz_questions:\n  - input_figure: {src: /assets/images/study/graph.svg}")
+    write("pages/quiz.md", doc)
+    output, status = validate
+    assert status.success?, output
+
+    %w[/assets/images/study/missing.svg https://example.org/graph.svg /assets/images/../graph.svg].each do |src|
+      write("pages/quiz.md", doc.sub("/assets/images/study/graph.svg", src))
+      output, status = validate
+      refute status.success?
+      assert_includes output, "must reference an existing local image"
+    end
+  end
+
   def test_future_timestamp_fails
     write(
       "_posts/2999-01-01-future-post.md",

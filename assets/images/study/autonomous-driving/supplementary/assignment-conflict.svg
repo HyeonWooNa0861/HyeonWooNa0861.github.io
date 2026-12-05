@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" role="img" aria-labelledby="title desc">
+  <title id="title">Two tracks competing for two detections</title>
+  <desc id="desc">Tracks T1 and T2 on the left connect to detections D1 and D2 on the right. Costs are T1 to D1 1, T1 to D2 6, T2 to D1 2, and T2 to D2 4.</desc>
+  <style>.node{fill:#eef5fc;stroke:#4e78a0;stroke-width:3}.edge{stroke:#74879a;stroke-width:3}.strong{stroke:#2c6fbb;stroke-width:5}.label{font:600 25px system-ui,sans-serif;fill:#243342}.cost{font:600 22px ui-monospace,monospace;fill:#415466}</style>
+  <text class="label" x="110" y="42">Existing tracks</text><text class="label" x="680" y="42">New detections</text>
+  <circle class="node" cx="170" cy="145" r="57"/><circle class="node" cx="170" cy="320" r="57"/>
+  <circle class="node" cx="790" cy="145" r="57"/><circle class="node" cx="790" cy="320" r="57"/>
+  <path class="strong" d="M227 145H733"/><path class="edge" d="M215 180L745 285"/><path class="strong" d="M215 285L745 180"/><path class="edge" d="M227 320H733"/>
+  <text class="label" x="152" y="154">T1</text><text class="label" x="152" y="329">T2</text><text class="label" x="770" y="154">D1</text><text class="label" x="770" y="329">D2</text>
+  <text class="cost" x="472" y="130">1</text><text class="cost" x="286" y="189">6</text><text class="cost" x="286" y="296">2</text><text class="cost" x="472" y="350">4</text>
+</svg>

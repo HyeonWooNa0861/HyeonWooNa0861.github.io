@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" role="img" aria-labelledby="title desc">
+  <title id="title">Direct and reflected sound paths</title>
+  <desc id="desc">A source and microphone are linked by a blue direct path labelled 3.43 metres. A longer orange path reflects once from a wall and is labelled 6.86 metres. Sound speed is 343 metres per second.</desc>
+  <defs>
+    <marker id="blueArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#245da8"/></marker>
+    <marker id="orangeArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#c57017"/></marker>
+  </defs>
+  <rect width="760" height="380" fill="#f7faff"/>
+  <text x="30" y="36" font-family="system-ui, sans-serif" font-size="20" font-weight="700" fill="#17365f">Two arrival paths</text>
+  <path d="M40 65H720M40 330H720" stroke="#8298af" stroke-width="7"/>
+  <text x="640" y="89" font-family="system-ui, sans-serif" font-size="15" fill="#536b85">wall</text>
+  <circle cx="120" cy="235" r="21" fill="#ffd7a8" stroke="#9b5c13" stroke-width="3"/>
+  <text x="84" y="279" font-family="system-ui, sans-serif" font-size="18" fill="#26384c">source</text>
+  <rect x="622" y="210" width="42" height="50" fill="#cce7ff" stroke="#245da8" stroke-width="3"/>
+  <text x="598" y="283" font-family="system-ui, sans-serif" font-size="18" fill="#26384c">microphone</text>
+  <path d="M145 235H616" stroke="#245da8" stroke-width="4" marker-end="url(#blueArrow)"/>
+  <text x="320" y="220" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#245da8">direct · 3.43 m</text>
+  <path d="M135 215L350 72L625 212" fill="none" stroke="#c57017" stroke-width="4" marker-end="url(#orangeArrow)"/>
+  <circle cx="350" cy="72" r="6" fill="#c57017"/>
+  <text x="355" y="112" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#9b5c13">reflected · 6.86 m</text>
+  <text x="30" y="363" font-family="system-ui, sans-serif" font-size="15" fill="#536b85">Both paths travel at c = 343 m/s. Compare their arrival times.</text>
+</svg>

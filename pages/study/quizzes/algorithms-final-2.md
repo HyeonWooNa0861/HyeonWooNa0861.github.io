@@ -142,7 +142,11 @@ quiz_questions:
     sample: "서로 다른 두 MST T와 T'가 있다고 가정합니다. 두 트리 중 한쪽에만 있는 간선 가운데 가장 가벼운 간선을 e라고 하고, e를 가진 쪽을 T라고 부릅니다. e를 T'에 더하면 cycle이 생기며, 그 cycle에는 T'에만 있는 간선 f가 적어도 하나 있습니다. 모든 가중치가 다르고 e가 대칭차에서 가장 가벼우므로 w(e)<w(f)입니다. T'에서 f를 빼고 e를 넣으면 더 가벼운 spanning tree가 되어 T'가 MST라는 가정과 모순입니다. 따라서 MST는 유일합니다."
     explanation: "평가 기준: 두 MST를 가정하고, 한 트리에 간선을 추가해 생기는 cycle에서 다른 트리만의 간선을 찾고, 더 가벼운 간선으로 교환하면 총가중치가 감소한다는 모순을 설명해야 합니다. 모든 간선 가중치가 서로 다르다는 조건을 비교에 사용해야 합니다."
   - topic: "Kruskal"
-    prompt: "정점 A, B, C, D의 무방향 간선은 AB=1, AC=1, BC=1, BD=2, CD=2입니다. 같은 가중치에서는 끝점 쌍을 AB<AC<BC<BD<CD 순으로 검사합니다. Kruskal이 선택하는 간선의 순서는 무엇입니까?"
+    prompt: "그림의 간선을 가중치가 작은 순서로 검사합니다. 같은 가중치에서는 그림에 적힌 tie order를 따릅니다. Kruskal이 선택하는 간선의 순서는 무엇입니까?"
+    input_figure:
+      src: "/assets/images/study/algorithms/supplementary/final-quiz-kruskal-tie.svg"
+      alt: "A, B, C가 가중치 1인 삼각형을 이루고, B-D와 C-D의 가중치가 2인 무방향 그래프. 동률 검사 순서는 AB, AC, BC, BD, CD입니다."
+      caption: "가중치가 같을 때는 AB, AC, BC, BD, CD 순으로 검사합니다."
     choices:
       - "AB, AC, BC"
       - "AB, BC, CD"
@@ -163,7 +167,11 @@ quiz_questions:
     response_label: "검사한 간선 수"
     explanation: "AB와 AC를 선택하고, BC는 cycle이라 제외합니다. BD를 선택하고 CD는 cycle이라 제외한 뒤 CE를 선택하면 간선 4개로 MST가 완성됩니다. 따라서 AB, AC, BC, BD, CD, CE까지 6개를 검사합니다."
   - topic: "Prim"
-    prompt: "무방향 그래프의 간선이 AB=4, AC=2, BC=1, BD=5, CD=3입니다. Prim을 A에서 시작하며 동률이면 새 정점의 알파벳순으로 고릅니다. 올바른 선택 순서는 무엇입니까?"
+    prompt: "그림의 무방향 그래프에서 Prim을 A부터 실행합니다. 동률이면 새 정점의 알파벳순으로 고릅니다. 올바른 선택 순서는 무엇입니까?"
+    input_figure:
+      src: "/assets/images/study/algorithms/supplementary/final-quiz-prim-trace.svg"
+      alt: "A-B는 4, A-C는 2, B-C는 1, B-D는 5, C-D는 3인 무방향 가중 그래프. 시작 정점은 A입니다."
+      caption: "파란색 시작 정점 A가 포함된 현재 트리의 경계를 따라가세요."
     choices:
       - "AC, CB, CD"
       - "AB, BC, CD"
@@ -195,14 +203,31 @@ quiz_questions:
       - "이 그래프는 방향 그래프입니다. B→A를 A→B처럼 사용할 수 없으며, 출발점 S에서 B까지의 비용 5도 포함해야 합니다."
     explanation: "Dijkstra는 모든 간선 가중치가 비음수일 때만 최소 현재 거리를 안전하게 확정합니다. 이 예에서는 B를 거치는 경로의 비용이 −5이므로, 앞서 확정한 2가 틀렸음을 알 수 있습니다."
   - topic: "Dijkstra"
-    prompt: "방향 그래프의 간선은 S→A=4, S→B=1, B→A=2, B→C=6, A→C=1, A→D=7, C→D=3입니다. Dijkstra를 S에서 실행하며 같은 거리에서는 정점 알파벳순으로 꺼냅니다. 무한대에서 유한값으로 바뀌는 경우도 포함해, 더 작은 값으로 성공한 relaxation 횟수를 쓰세요. 같은 값은 갱신하지 않습니다."
+    prompt: "S에서 다익스트라를 실행합니다. 거리표의 값이 더 작아지는 갱신(relaxation)은 총 몇 번인가요? ∞에서 숫자로 바뀌는 경우도 셉니다."
+    input_figure:
+      src: "/assets/images/study/algorithms/supplementary/final-quiz-dijkstra-relaxation.svg"
+      alt: "S에서 A로 4, S에서 B로 1, B에서 A로 2, B에서 C로 6, A에서 C로 1, A에서 D로 7, C에서 D로 3인 방향 가중 그래프입니다."
+      caption: "화살표는 이동 방향, 숫자는 간선 하나를 지나는 비용입니다."
     answer: 7
     tolerance: 0.001
     unit: "회"
     response_label: "성공한 relaxation 횟수"
-    explanation: "S에서 A=4, B=1로 2회 갱신합니다. B에서 A=3, C=7로 2회, A에서 C=4, D=10으로 2회, C에서 D=7로 1회 갱신합니다. 합계는 7회입니다."
+    explanation: "정점을 꺼낸 횟수가 아니라 거리표를 고쳐 쓴 횟수를 셉니다. 예를 들어 A는 처음에 4로 기록되고 B를 거쳐 3으로 줄어듭니다. 두 번 모두 갱신입니다. 표의 마지막 열을 더하면 7회입니다."
+    solution_table:
+      caption: "정점을 꺼낸 뒤 성공한 갱신만 모은 표입니다."
+      headers: ["꺼낸 정점", "작아진 거리", "이번 횟수"]
+      rows:
+        - ["S", "A: ∞→4, B: ∞→1", "2"]
+        - ["B", "A: 4→3, C: ∞→7", "2"]
+        - ["A", "C: 7→4, D: ∞→10", "2"]
+        - ["C", "D: 10→7", "1"]
+        - ["D", "변화 없음", "0"]
   - topic: "Bellman-Ford"
-    prompt: "방향 그래프의 정점은 S, A, B, C, D이고 간선은 S→A=4, A→B=3, S→B=10, B→C=−5, C→A=1, D→D=−1입니다. S에서 Bellman–Ford를 실행할 때 옳은 설명은 무엇입니까?"
+    prompt: "그림의 방향 그래프에서 Bellman–Ford를 S부터 실행합니다. 옳은 설명은 무엇입니까?"
+    input_figure:
+      src: "/assets/images/study/algorithms/supplementary/final-quiz-bellman-negative-cycle.svg"
+      alt: "방향 간선과 비용은 S→A 4, S→B 10, A→B 3, B→C −5, C→A 1, D→D −1입니다. 다른 간선은 없습니다."
+      caption: "S에서 출발합니다. D에 그려진 화살표는 D 자신으로 돌아오는 간선입니다."
     choices:
       - "D→D의 음수 self-loop 때문에 S에서 시작한 최단 경로는 항상 실패합니다."
       - "A→B→C→A의 cycle 가중치는 0이므로 음수 cycle이 아닙니다."
@@ -220,7 +245,11 @@ quiz_questions:
     sample: "한 전체 pass에서 어떤 간선 (u,v)도 dist[u]+w(u,v)<dist[v]를 만족하지 않으면 현재 거리 배열은 모든 도달 가능한 간선의 relaxation 조건을 이미 만족합니다. 다음 pass도 같은 거리에서 시작하므로 새 갱신을 만들 수 없습니다. 음수 간선이 있어도 이 고정점 조건은 같고, 출발점에서 도달 불가능한 정점은 dist가 무한대라 경로를 새로 전파하지 못합니다. 따라서 결과를 바꾸지 않고 조기 종료할 수 있습니다."
     explanation: "평가 기준: 전체 pass에서 갱신이 없다는 조건, 모든 relaxation 부등식이 이미 만족된 고정점, 같은 상태의 다음 pass에서도 변화가 없다는 논리를 포함해야 합니다. 음수 간선 자체는 조기 종료를 막지 않으며, 도달 불가능한 정점은 무한대로 남는다는 점도 구분해야 합니다."
   - topic: "Kahn 위상 정렬"
-    prompt: "방향 간선은 A→D, B→D, B→E, C→E, D→F, E→F입니다. Kahn 알고리즘에서 ready 정점이 여러 개면 알파벳순으로 가장 작은 정점을 꺼냅니다. 출력 순서는 무엇입니까?"
+    prompt: "그림의 DAG에서 Kahn 알고리즘을 실행합니다. ready 정점이 여러 개면 알파벳순으로 가장 작은 정점을 꺼냅니다. 출력 순서는 무엇입니까?"
+    input_figure:
+      src: "/assets/images/study/algorithms/supplementary/final-quiz-kahn-trace.svg"
+      alt: "A에서 D, B에서 D와 E, C에서 E, D와 E에서 각각 F로 향하는 방향 비순환 그래프입니다."
+      caption: "먼저 들어오는 간선이 없는 정점을 모두 찾으세요."
     choices:
       - "A, B, D, C, E, F"
       - "C, B, A, E, D, F"

@@ -4,6 +4,13 @@ require "jekyll"
 require "nokogiri"
 
 class FinalQuizzesTest < Minitest::Test
+  QUIZ_ROUTES = [
+    "/study/algorithms/final-quiz/",
+    "/study/algorithms/final-quiz-2/",
+    "/study/autonomous-driving/final-quiz/",
+    "/study/speech-and-audio-recognition/final-quiz/"
+  ].freeze
+
   # Stable syllabus anchors. Checking only present groups would miss a topic
   # whose questions were all accidentally removed.
   REQUIRED_TOPIC_TERMS = {
@@ -48,7 +55,7 @@ class FinalQuizzesTest < Minitest::Test
       catalog = Nokogiri::HTML(site.pages.find { |p| p.url == base }.output)
       assert catalog.at_css("[aria-labelledby='final-period'] [data-note-kind='review'] a[href='#{review}']")
       refute catalog.at_css("a[href='#{quiz}']")
-      questions = page.data.fetch("quiz_questions")
+      questions = rendered_questions(page)
       prompts = questions.map { |q| q.fetch("prompt").strip }
       assert_equal prompts.uniq, prompts, "#{course}: repeated prompt"
       by_topic = questions.group_by { |q| q.fetch("topic").strip }
@@ -135,5 +142,114 @@ class FinalQuizzesTest < Minitest::Test
     assert_equal first.map { |q| q.fetch("topic") }.uniq.sort, second.map { |q| q.fetch("topic") }.uniq.sort
     assert_empty first.map { |q| q.fetch("prompt").strip } & second.map { |q| q.fetch("prompt").strip }
     assert second.any? { |q| q.key?("answer") }, "Set 2 must include numeric responses as well"
+  end
+
+  def test_each_final_quiz_uses_at_least_one_visible_input_figure
+    QUIZ_ROUTES.each do |route|
+      page = self.class.site.pages.find { |candidate| candidate.url == route }
+      questions = rendered_questions(page)
+      html = Nokogiri::HTML(page.output)
+      forms = html.css("form.quiz-item")
+      illustrated = questions.each_index.select { |index| questions[index]["input_figure"] }
+
+      refute_empty illustrated, "#{route}: expected at least one question with an input figure"
+      illustrated.each do |index|
+        question = questions[index]
+        figure = question.fetch("input_figure")
+        rendered = forms[index].at_css("fieldset figure.quiz-figure")
+        assert_valid_rendered_figure(figure, rendered, "#{route}: #{question.fetch("topic")} input")
+        refute forms[index].at_css(".quiz-feedback figure img[src='#{figure.fetch("src")}']"),
+               "#{route}: input figure must be visible before feedback"
+      end
+    end
+  end
+
+  def test_solution_visuals_render_only_inside_hidden_feedback
+    QUIZ_ROUTES.each do |route|
+      page = self.class.site.pages.find { |candidate| candidate.url == route }
+      questions = rendered_questions(page)
+      forms = Nokogiri::HTML(page.output).css("form.quiz-item")
+
+      questions.zip(forms).each do |question, form|
+        feedback = form.at_css(".quiz-feedback[hidden]")
+        if question["solution_figure"]
+          rendered = feedback.at_css("figure.quiz-figure")
+          assert_valid_rendered_figure(question.fetch("solution_figure"), rendered,
+                                       "#{route}: #{question.fetch("topic")} solution")
+          refute form.at_css("fieldset figure img[src='#{question.dig("solution_figure", "src")}']"),
+                 "#{route}: solution figure leaked before grading"
+        end
+        next unless question["solution_table"]
+
+        data = question.fetch("solution_table")
+        headers = data.fetch("headers")
+        rows = data.fetch("rows")
+        refute_empty headers
+        refute_empty rows
+        assert rows.all? { |row| row.size == headers.size }, "#{route}: solution table has ragged rows"
+        table = feedback.at_css("table.quiz-solution-table")
+        refute_nil table, "#{route}: solution table did not render"
+        assert_equal data.fetch("caption"), table.at_css("caption")&.text
+        assert_equal headers, table.css("thead th").map(&:text)
+        assert_equal rows.map { |row| row.map(&:to_s) },
+                     table.css("tbody tr").map { |row| row.css("td").map(&:text) }
+        refute form.at_css("fieldset table.quiz-solution-table"),
+               "#{route}: solution table leaked before grading"
+      end
+    end
+  end
+
+  def test_dijkstra_relaxation_question_has_graph_and_verified_trace
+    page = self.class.site.pages.find { |candidate| candidate.url == "/study/algorithms/final-quiz-2/" }
+    questions = rendered_questions(page)
+    index = questions.index do |question|
+      question["topic"] == "Dijkstra" && question["answer"] == 7 &&
+        question["prompt"].include?("relaxation")
+    end
+    refute_nil index, "Dijkstra relaxation-count question is missing"
+
+    question = questions[index]
+    refute_nil question["input_figure"], "Dijkstra trace needs a visible graph"
+    table = question.fetch("solution_table")
+    assert_equal %w[2 2 2 1 0], table.fetch("rows").map { |row| row.last.to_s }
+    assert_equal question.fetch("answer"), table.fetch("rows").sum { |row| row.last.to_i }
+
+    form = Nokogiri::HTML(page.output).css("form.quiz-item")[index]
+    assert form.at_css("fieldset figure.quiz-figure img"), "graph must be visible before answering"
+    assert_equal %w[2 2 2 1 0],
+                 form.css(".quiz-feedback[hidden] table.quiz-solution-table tbody tr")
+                     .map { |row| row.css("td").last.text }
+  end
+
+  def test_quiz_figures_have_responsive_unframed_image_styles
+    css = File.read(File.expand_path("../assets/css/final-quiz.css", __dir__))
+    rule = css[/\.final-quiz \.quiz-figure img\s*\{([^}]*)\}/m, 1]
+    refute_nil rule, "missing quiz figure image rule"
+    assert_match(/max-width:\s*100%/, rule)
+    assert_match(/height:\s*auto/, rule)
+    assert_match(/border-radius:\s*0/, rule)
+    assert_match(/box-shadow:\s*none/, rule)
+  end
+
+  private
+
+  def rendered_questions(page)
+    page.data.fetch("quiz_questions").group_by { |question| question.fetch("topic") }.values.flatten
+  end
+
+  def assert_valid_rendered_figure(data, rendered, label)
+    src = data.fetch("src")
+    alt = data.fetch("alt").strip
+    caption = data.fetch("caption").strip
+    assert_match(%r{\A/assets/}, src, "#{label}: image must use a local asset")
+    assert File.file?(File.expand_path("..#{src}", __dir__)), "#{label}: missing #{src}"
+    assert_operator alt.length, :>=, 20, "#{label}: alt text is too short"
+    refute_empty caption, "#{label}: caption is required"
+    refute_nil rendered, "#{label}: figure did not render"
+    image = rendered.at_css("img")
+    refute_nil image, "#{label}: image did not render"
+    assert_equal src, image["src"]
+    assert_equal alt, image["alt"]
+    assert_equal caption, rendered.at_css("figcaption")&.text
   end
 end

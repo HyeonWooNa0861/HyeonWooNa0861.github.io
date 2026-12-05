@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="360" viewBox="0 0 760 360" role="img" aria-labelledby="title desc">
+  <title id="title">Dijkstra relaxation input graph</title>
+  <desc id="desc">Directed weighted graph with edges S to A weight 4, S to B weight 1, B to A weight 2, B to C weight 6, A to C weight 1, A to D weight 7, and C to D weight 3.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1e63b6"/></marker>
+    <style>.edge{fill:none;stroke:#1e63b6;stroke-width:4;marker-end:url(#arrow)}.node{fill:#eef5ff;stroke:#1e63b6;stroke-width:4}.label{font:700 30px system-ui,sans-serif;fill:#172033;text-anchor:middle;dominant-baseline:central}.weight{font:700 26px system-ui,sans-serif;fill:#172033;paint-order:stroke;stroke:#fff;stroke-width:8px;stroke-linejoin:round}</style>
+  </defs>
+  <path class="edge" d="M125 159 L271 91"/><text class="weight" x="196" y="106">4</text>
+  <path class="edge" d="M125 199 L271 267"/><text class="weight" x="193" y="259">1</text>
+  <path class="edge" d="M317 251 L317 109"/><text class="weight" x="332" y="185">2</text>
+  <path class="edge" d="M349 268 L493 205"/><text class="weight" x="416" y="258">6</text>
+  <path class="edge" d="M349 91 L493 155"/><text class="weight" x="417" y="106">1</text>
+  <path class="edge" d="M350 72 C485 18 615 43 650 133"/><text class="weight" x="512" y="44">7</text>
+  <path class="edge" d="M553 180 L642 180"/><text class="weight" x="598" y="164">3</text>
+  <circle class="node" cx="90" cy="180" r="38"/><text class="label" x="90" y="180">S</text>
+  <circle class="node" cx="315" cy="75" r="38"/><text class="label" x="315" y="75">A</text>
+  <circle class="node" cx="315" cy="285" r="38"/><text class="label" x="315" y="285">B</text>
+  <circle class="node" cx="525" cy="180" r="38"/><text class="label" x="525" y="180">C</text>
+  <circle class="node" cx="680" cy="180" r="38"/><text class="label" x="680" y="180">D</text>
+</svg>

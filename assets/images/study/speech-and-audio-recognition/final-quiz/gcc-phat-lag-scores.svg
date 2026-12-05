@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 390" role="img" aria-labelledby="title desc">
+  <title id="title">GCC-PHAT scores at five candidate delays</title>
+  <desc id="desc">A stem plot has delays minus two, minus one, zero, plus one and plus two samples with GCC-PHAT values 0.10, 0.35, 0.42, 0.86 and 0.31 respectively.</desc>
+  <rect width="760" height="390" fill="#f7faff"/>
+  <text x="30" y="36" font-family="system-ui, sans-serif" font-size="20" font-weight="700" fill="#17365f">GCC-PHAT candidate delays</text>
+  <path d="M95 315H710M95 315V65" stroke="#536b85" stroke-width="2"/>
+  <g stroke="#d4dfeb" stroke-width="1"><path d="M95 265H710M95 215H710M95 165H710M95 115H710"/></g>
+  <g font-family="ui-monospace, monospace" font-size="14" fill="#536b85" text-anchor="end">
+    <text x="84" y="320">0.0</text><text x="84" y="270">0.2</text><text x="84" y="220">0.4</text><text x="84" y="170">0.6</text><text x="84" y="120">0.8</text>
+  </g>
+  <g stroke="#245da8" stroke-width="6" fill="#245da8" text-anchor="middle" font-family="ui-monospace, monospace">
+    <path d="M160 315V290"/><circle cx="160" cy="290" r="7"/>
+    <path d="M285 315V228"/><circle cx="285" cy="228" r="7"/>
+    <path d="M410 315V210"/><circle cx="410" cy="210" r="7"/>
+    <path d="M535 315V100"/><circle cx="535" cy="100" r="7"/>
+    <path d="M660 315V238"/><circle cx="660" cy="238" r="7"/>
+  </g>
+  <g font-family="ui-monospace, monospace" font-size="15" fill="#17365f" text-anchor="middle">
+    <text x="160" y="280">0.10</text><text x="285" y="218">0.35</text><text x="410" y="200">0.42</text><text x="535" y="90">0.86</text><text x="660" y="228">0.31</text>
+    <text x="160" y="343">−2</text><text x="285" y="343">−1</text><text x="410" y="343">0</text><text x="535" y="343">+1</text><text x="660" y="343">+2</text>
+  </g>
+  <text x="335" y="378" font-family="system-ui, sans-serif" font-size="16" fill="#536b85">delay (samples)</text>
+</svg>

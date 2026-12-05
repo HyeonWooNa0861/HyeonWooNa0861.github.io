@@ -2,7 +2,7 @@
 layout: default
 title: "Lecture 11: Geometric Acoustics and Room Impulse Responses"
 date: 2026-12-03 15:00:46 +0900
-last_modified_at: 2026-12-04 18:35:12 +0900
+last_modified_at: 2026-12-06 01:57:08 +0900
 course: "Speech and Audio Recognition"
 topic: "Geometric acoustics, room impulse response metrics, and far-field speech synthesis"
 order: 18
@@ -25,6 +25,11 @@ a_k=\frac{1}{d_k}\prod_{j\in k}R_j.
 $$
 
 직접 경로가 3.43 m, 한 번 반사되는 경로가 6.86 m라면 각각 10 ms와 20 ms에 도착합니다. 반사계수를 0.8로 두면 반사 경로의 진폭 크기는 직접 경로의 0.4배입니다. 두 배의 거리에서 진폭이 절반으로 줄고 벽 반사가 다시 0.8배를 곱하기 때문입니다. 이 계산은 한 대역에서 반사계수를 상수로 둔 예시입니다.
+
+<figure>
+  <a href="{{ "/assets/images/study/speech-and-audio-recognition/final-quiz/rir-two-paths.svg" | relative_url }}" target="_blank" rel="noopener"><img src="{{ "/assets/images/study/speech-and-audio-recognition/final-quiz/rir-two-paths.svg" | relative_url }}" alt="음원에서 마이크까지 3.43 m인 직접 경로와 벽에서 한 번 반사되어 6.86 m가 되는 경로" loading="lazy"></a>
+  <figcaption>그림 읽기: 두 경로는 같은 음속으로 이동하므로, 경로 길이 차이를 음속으로 나누면 두 도착 사이의 시간차가 됩니다. Supplementary diagram.</figcaption>
+</figure>
 
 ### 정반사, 산란, 회절
 
@@ -72,6 +77,11 @@ $$
 | EDT | 감쇠가 시작되는 부분의 기울기 | 0 dB에서 −10 dB 사이에 맞춘 기울기를 60 dB 감소 시간으로 환산합니다. |
 | DRR | 직접음 에너지와 나머지 반사·잔향 에너지의 비 | 강의자료에서는 직접음 도착 중심 ±2.5 ms를 직접음 구간으로 두고, 두 에너지의 비에 $$10\log_{10}$$을 적용합니다. |
 | C50 | 직접음부터 50 ms까지의 에너지와 이후 에너지의 비 | 직접음에 시각 기준을 맞춘 뒤 초기 에너지와 후기 에너지의 비를 dB로 표시합니다. |
+
+<figure>
+  <a href="{{ "/assets/images/study/speech-and-audio-recognition/final-quiz/c50-boundary-timeline.svg" | relative_url }}" target="_blank" rel="noopener"><img src="{{ "/assets/images/study/speech-and-audio-recognition/final-quiz/c50-boundary-timeline.svg" | relative_url }}" alt="같은 에너지의 반사음이 조건 A에서는 직접음 뒤 49 ms, 조건 B에서는 51 ms에 도착해 50 ms 경계의 서로 다른 쪽에 놓인 두 timeline" loading="lazy"></a>
+  <figcaption>그림 읽기: 반사음의 에너지는 같아도 50 ms 경계를 넘으면 C50 계산에서 초기 에너지의 분자 대신 후기 에너지의 분모로 이동합니다. Supplementary diagram.</figcaption>
+</figure>
 
 같은 EDC에서 −5 dB부터 −35 dB까지 맞춘 직선의 감소 구간이 0.30초라면 T30 방식으로 구한 RT60 추정은 0.60초입니다. 0 dB부터 −10 dB까지의 감소 구간이 0.08초라면 EDT는 0.48초입니다. 첫 구간의 감쇠가 더 가파르면 두 시간은 다르게 나옵니다. DRR과 C50은 시간 대신 에너지 비를 나타냅니다. 직접음 에너지 2, 50 ms까지의 초기 반사 에너지 4, 나머지 후기 에너지 2를 가정하면 DRR은 약 −4.77 dB, C50은 약 +4.77 dB입니다. DRR에서 반사로 센 에너지 중 일부를 C50의 분자가 포함하기 때문입니다.
 

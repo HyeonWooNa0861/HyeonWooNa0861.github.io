@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360" role="img" aria-labelledby="title desc">
+  <title id="title">Kahn topological sorting input graph</title>
+  <desc id="desc">Directed acyclic graph with edges A to D, B to D, B to E, C to E, D to F, and E to F.</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1e63b6"/></marker><style>.edge{fill:none;stroke:#1e63b6;stroke-width:4;marker-end:url(#a)}.node{fill:#eef5ff;stroke:#1e63b6;stroke-width:4}.label{font:700 29px system-ui,sans-serif;fill:#172033;text-anchor:middle;dominant-baseline:central}</style></defs>
+  <path class="edge" d="M126 77 L291 143"/><path class="edge" d="M126 180 L286 160"/><path class="edge" d="M126 180 L286 200"/><path class="edge" d="M126 283 L291 217"/><path class="edge" d="M353 156 L573 178"/><path class="edge" d="M353 204 L573 182"/>
+  <circle class="node" cx="90" cy="62" r="34"/><text class="label" x="90" y="62">A</text>
+  <circle class="node" cx="90" cy="180" r="34"/><text class="label" x="90" y="180">B</text>
+  <circle class="node" cx="90" cy="298" r="34"/><text class="label" x="90" y="298">C</text>
+  <circle class="node" cx="320" cy="150" r="34"/><text class="label" x="320" y="150">D</text>
+  <circle class="node" cx="320" cy="210" r="34"/><text class="label" x="320" y="210">E</text>
+  <circle class="node" cx="610" cy="180" r="34"/><text class="label" x="610" y="180">F</text>
+</svg>

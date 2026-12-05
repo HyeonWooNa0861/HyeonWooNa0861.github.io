@@ -124,6 +124,7 @@ DYNAMIC_LINK_TARGET_ALLOWLIST = {
     "{{ child.url | relative_url | escape }}"
   ]),
   "_includes/branch-search.html" => Set.new(["{{ item.url | relative_url | escape }}"]),
+  "_includes/quiz-figure.html" => Set.new(["{{ include.figure.src | relative_url | escape }}"]),
   "_includes/section-pager.html" => Set.new([
     "{{ pager_prev.url | relative_url | escape }}",
     "{{ pager_parent_url | relative_url | escape }}",
@@ -1731,6 +1732,21 @@ def validate_page_document(path, errors)
 
   data, raw, body = parsed
   relative = relative_path(path)
+  if data.key?("quiz_questions") && data["quiz_questions"].is_a?(Array)
+    data["quiz_questions"].each_with_index do |question, i|
+      next unless question.is_a?(Hash)
+
+      %w[input_figure solution_figure].each do |key|
+        next unless question.key?(key)
+
+        figure = question[key]
+        src = figure.is_a?(Hash) && figure["src"]
+        unless src.is_a?(String) && src.match?(%r{\A/assets/images/(?:[a-zA-Z0-9_-]+/)*[a-zA-Z0-9_-]+\.(?:svg|png|jpe?g|webp)\z}) && exact_public_asset?(src, errors)
+          errors << "#{relative}: question #{i + 1} #{key} must reference an existing local image"
+        end
+      end
+    end
+  end
   missing = PAGE_REQUIRED_FIELDS.reject { |field| data.key?(field) && !blank_value?(data[field]) }
   errors << "#{relative}: missing front matter fields: #{missing.join(', ')}" unless missing.empty?
   errors << "#{relative}: layout must be \"default\"" unless data["layout"] == "default"

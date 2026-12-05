@@ -21,6 +21,7 @@
   <form class="quiz-item" autocomplete="off" data-question data-kind="{{ kind | escape }}" data-answer="{{ expected_answer | escape }}" data-tolerance="{{ question.tolerance | escape }}" data-answer-display="{{ answer_display | escape }}" data-answer-unit="{{ question.unit | escape }}">
     <fieldset>
       <legend><small>{{ number | escape }} / {{ page.quiz_questions.size | escape }}{% if question.topic %} · {{ question.topic | escape }}{% endif %} · {% if kind == "choice" %}Multiple choice{% elsif kind == "number" %}Numeric response{% else %}Written response{% endif %}</small>{{ question.prompt | escape }}</legend>
+      {% if question.input_figure %}{% include quiz-figure.html figure=question.input_figure %}{% endif %}
       {% if question.choices %}
       {% for choice in question.choices %}
       <label class="quiz-option"><input type="radio" name="q{{ number | escape }}" value="{{ forloop.index0 | escape }}" data-wrong-reason="{{ question.wrong_reasons[forloop.index0] | escape }}" required> <span>{{ choice | escape }}</span></label>
@@ -41,6 +42,16 @@
       {% elsif kind == "number" %}<p class="quiz-answer"><b>Answer:</b> {{ answer_display | escape }}{% if question.unit %} {{ question.unit | escape }}{% endif %}</p>
       {% else %}<p class="quiz-answer"><b>Sample answer:</b> {{ question.sample | escape }}</p>{% endif %}
       <p><b>{% if kind == "written" %}Criteria:{% else %}Why:{% endif %}</b> {{ question.explanation | escape }}</p>
+      {% if question.solution_figure %}{% include quiz-figure.html figure=question.solution_figure %}{% endif %}
+      {% if question.solution_table %}
+      <div class="quiz-table-scroll">
+        <table class="quiz-solution-table">
+          <caption>{{ question.solution_table.caption | escape }}</caption>
+          <thead><tr>{% for header in question.solution_table.headers %}<th scope="col">{{ header | escape }}</th>{% endfor %}</tr></thead>
+          <tbody>{% for row in question.solution_table.rows %}<tr>{% for cell in row %}<td>{{ cell | escape }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+        </table>
+      </div>
+      {% endif %}
       {% if kind == "written" %}
       <fieldset class="quiz-self-grade">
         <legend>Self-grade this response</legend>

@@ -156,7 +156,11 @@ quiz_questions:
       - "인접 행렬의 두 칸만으로 다른 경유 경로의 존재까지 판단할 수는 없습니다."
     explanation: "방향 그래프의 인접 행렬은 행을 출발점, 열을 도착점으로 읽습니다."
   - topic: "BFS"
-    prompt: "무방향 비가중 그래프의 간선이 A-B, A-C, B-D, C-E, D-F일 때, A에서 F까지 BFS가 구하는 최소 간선 수를 쓰세요."
+    prompt: "그림의 무방향 비가중 그래프에서 A부터 BFS를 실행합니다. A에서 F까지의 최소 간선 수를 쓰세요."
+    input_figure:
+      src: "/assets/images/study/algorithms/supplementary/final-quiz-bfs-shortest.svg"
+      alt: "A는 B와 C에, B는 D에, C는 E에, D는 F에 연결된 무방향 그래프입니다. 시작점은 A이고 목표는 F입니다."
+      caption: "BFS의 한 level이 간선 한 개를 뜻합니다."
     answer: 3
     tolerance: 0.001
     unit: "개"
@@ -250,7 +254,11 @@ quiz_questions:
       - "Indegree 제거는 Kahn 위상 정렬의 절차이며 일반 DFS 순회와 다릅니다."
     explanation: "DFS는 재귀 call stack이나 명시적 stack으로 현재 갈래를 끝까지 탐색한 뒤 이전 분기로 돌아옵니다."
   - topic: "DFS 그래프 순회"
-    prompt: "무방향 그래프의 간선이 A-B, A-C, B-D이고 각 정점의 이웃을 알파벳순으로 방문합니다. A에서 재귀 DFS를 시작할 때 세 번째로 처음 방문하는 정점은 무엇입니까?"
+    prompt: "그림의 무방향 그래프에서 A부터 재귀 DFS를 실행합니다. 각 정점의 이웃은 알파벳순으로 방문합니다. 세 번째로 처음 방문하는 정점은 무엇입니까?"
+    input_figure:
+      src: "/assets/images/study/algorithms/supplementary/final-quiz-dfs-order.svg"
+      alt: "A는 B와 C에 연결되고 B는 D에 연결된 무방향 그래프. 시작 정점은 A이며 이웃은 알파벳순으로 방문합니다."
+      caption: "한 갈래를 끝까지 따라간 뒤 이전 분기로 돌아옵니다."
     choices:
       - "A"
       - "B"
@@ -298,7 +306,11 @@ quiz_questions:
       - "정점 번호는 최단 경로 비용과 관계없는 tie-breaking 기준일 뿐입니다."
     explanation: "Dijkstra는 아직 확정하지 않은 정점 중 출발점부터의 누적 거리가 가장 작은 정점을 선택합니다."
   - topic: "Dijkstra"
-    prompt: "출발점 S에서 간선 S→A=2, S→B=6, A→B=1, A→C=5, B→C=2가 있습니다. Dijkstra가 구하는 S에서 C까지의 최단 거리를 쓰세요."
+    prompt: "그림의 방향 그래프에서 Dijkstra를 S부터 실행합니다. S에서 C까지의 최단 거리를 쓰세요."
+    input_figure:
+      src: "/assets/images/study/algorithms/supplementary/final-quiz-dijkstra-shortest.svg"
+      alt: "S에서 A로 2, S에서 B로 6, A에서 B로 1, A에서 C로 5, B에서 C로 2인 방향 가중 그래프입니다."
+      caption: "직접 연결만 보지 말고, 중간 정점을 거치는 누적 비용을 비교하세요."
     answer: 5
     tolerance: 0.001
     response_label: "최단 거리"

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" role="img" aria-labelledby="title desc">
+  <title id="title">Detections in two consecutive video frames</title>
+  <desc id="desc">Frame t contains a blue car on the left and an orange car on the right. Frame t plus one contains two detections shifted to the right. The second frame has boxes and classes but no persistent IDs.</desc>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#526477"/></marker></defs>
+  <style>.panel{fill:#f7f9fc;stroke:#9aa8b7;stroke-width:2}.road{stroke:#c4ccd5;stroke-width:3;stroke-dasharray:18 14}.blue{fill:#d9ebff;stroke:#3478b8;stroke-width:4}.orange{fill:#ffe7c7;stroke:#c96b25;stroke-width:4}.label{font:600 25px system-ui,sans-serif;fill:#243342}.small{font:20px system-ui,sans-serif;fill:#526477}</style>
+  <rect class="panel" x="35" y="60" width="390" height="285"/><rect class="panel" x="535" y="60" width="390" height="285"/>
+  <text class="label" x="55" y="42">Frame t</text><text class="label" x="555" y="42">Frame t + 1</text>
+  <path class="road" d="M55 210H405M555 210H905"/>
+  <rect class="blue" x="90" y="125" width="105" height="62"/><rect class="orange" x="275" y="232" width="105" height="62"/>
+  <rect class="blue" x="625" y="132" width="105" height="62"/><rect class="orange" x="780" y="226" width="105" height="62"/>
+  <text class="small" x="106" y="114">car</text><text class="small" x="292" y="320">car</text>
+  <text class="small" x="641" y="121">car</text><text class="small" x="797" y="314">car</text>
+</svg>

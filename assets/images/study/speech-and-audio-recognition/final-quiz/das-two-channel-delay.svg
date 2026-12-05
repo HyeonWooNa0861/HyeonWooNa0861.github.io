@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" role="img" aria-labelledby="title desc">
+  <title id="title">Two observed channels before delay-and-sum alignment</title>
+  <desc id="desc">Two sample grids show the same pulse. Channel one has its peak at sample one, while channel two has its peak at sample zero. The diagram shows observations only and does not show the corrective shift.</desc>
+  <rect width="760" height="360" fill="#f7faff"/>
+  <text x="30" y="36" font-family="system-ui, sans-serif" font-size="20" font-weight="700" fill="#17365f">Observed samples before steering</text>
+  <g font-family="system-ui, sans-serif" fill="#26384c">
+    <text x="30" y="102" font-size="18" font-weight="700">Channel 1 · delay 1 sample</text>
+    <text x="30" y="236" font-size="18" font-weight="700">Channel 2 · delay 0 samples</text>
+  </g>
+  <g stroke="#9bb0c5" stroke-width="1">
+    <path d="M210 110H705M210 244H705"/>
+    <path d="M260 80V280M360 80V280M460 80V280M560 80V280M660 80V280"/>
+  </g>
+  <g font-family="ui-monospace, monospace" font-size="15" fill="#536b85" text-anchor="middle">
+    <text x="260" y="315">−1</text><text x="360" y="315">0</text><text x="460" y="315">1</text><text x="560" y="315">2</text><text x="660" y="315">3</text>
+    <text x="460" y="342" font-family="system-ui, sans-serif">sample index n</text>
+  </g>
+  <g stroke="#245da8" stroke-width="4" fill="#245da8">
+    <path d="M260 110v-10M360 110v-18M460 110V55M560 110v-18M660 110v-10"/>
+    <circle cx="260" cy="100" r="4"/><circle cx="360" cy="92" r="4"/><circle cx="460" cy="55" r="6"/><circle cx="560" cy="92" r="4"/><circle cx="660" cy="100" r="4"/>
+  </g>
+  <g stroke="#b55b78" stroke-width="4" fill="#b55b78">
+    <path d="M260 244v-10M360 244V189M460 244v-18M560 244v-10M660 244v-6"/>
+    <circle cx="260" cy="234" r="4"/><circle cx="360" cy="189" r="6"/><circle cx="460" cy="226" r="4"/><circle cx="560" cy="234" r="4"/><circle cx="660" cy="238" r="4"/>
+  </g>
+  <text x="30" y="350" font-family="system-ui, sans-serif" font-size="15" fill="#536b85">Question: what should happen before the channels are added?</text>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-labelledby="title desc">
+  <title id="title">Prim input graph</title>
+  <desc id="desc">Undirected weighted graph with edges A B weight 4, A C weight 2, B C weight 1, B D weight 5, and C D weight 3. Prim starts at A.</desc>
+  <style>.edge{stroke:#1e63b6;stroke-width:4}.node{fill:#eef5ff;stroke:#1e63b6;stroke-width:4}.start{fill:#dcecff}.label{font:700 28px system-ui,sans-serif;fill:#172033;text-anchor:middle;dominant-baseline:central}.weight{font:700 25px system-ui,sans-serif;fill:#172033;paint-order:stroke;stroke:#fff;stroke-width:8px}</style>
+  <line class="edge" x1="155" y1="93" x2="485" y2="93"/><text class="weight" x="315" y="77">4</text>
+  <line class="edge" x1="150" y1="112" x2="300" y2="253"/><text class="weight" x="208" y="205">2</text>
+  <line class="edge" x1="490" y1="112" x2="340" y2="253"/><text class="weight" x="425" y="205">1</text>
+  <line class="edge" x1="510" y1="125" x2="510" y2="245"/><text class="weight" x="525" y="190">5</text>
+  <line class="edge" x1="357" y1="285" x2="473" y2="285"/><text class="weight" x="415" y="269">3</text>
+  <circle class="node start" cx="120" cy="90" r="38"/><text class="label" x="120" y="90">A</text>
+  <circle class="node" cx="520" cy="90" r="38"/><text class="label" x="520" y="90">B</text>
+  <circle class="node" cx="320" cy="285" r="38"/><text class="label" x="320" y="285">C</text>
+  <circle class="node" cx="510" cy="285" r="38"/><text class="label" x="510" y="285">D</text>
+  <text x="72" y="34" font-family="system-ui,sans-serif" font-size="22" fill="#1e63b6">Start: A</text>
+</svg>

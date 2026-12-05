@@ -1,7 +1,7 @@
 ---
 layout: default
 date: 2026-11-30 10:53:15 +0900
-last_modified_at: 2026-12-04 18:40:27 +0900
+last_modified_at: 2026-12-06 01:57:15 +0900
 title: "Lecture 15: Single-Source Shortest Path"
 course: "Algorithms"
 topic: "Relaxation with Dijkstra and Bellman-Ford"
@@ -67,7 +67,12 @@ $$
 
 ### 작은 계산 예
 
-간선을 `A→B=5`, `A→C=2`, `C→B=1`, `B→D=3`, `C→D=7`로 두겠습니다.
+<figure>
+  <a href="{{ "/assets/images/study/algorithms/supplementary/lecture-15-relaxation-example.svg" | relative_url }}"><img src="{{ "/assets/images/study/algorithms/supplementary/lecture-15-relaxation-example.svg" | relative_url }}" alt="A에서 B로 5, C로 2, C에서 B로 1, B에서 D로 3, C에서 D로 7인 방향 그래프" loading="lazy"></a>
+  <figcaption>Supplementary diagram. A가 출발점입니다. 화살표 옆 숫자는 간선 하나의 비용이고, 아래 표의 숫자는 A에서부터의 누적 비용입니다.</figcaption>
+</figure>
+
+A에서 B로 바로 가면 비용이 5입니다. 그런데 먼저 꺼낸 C를 거치면 B까지 얼마가 들까요? 아래 표에서 **B가 아직 확정되지 않았는데도 거리값이 바뀌는 순간**을 찾아보세요.
 
 | 확정 정점 | 완화 뒤 `dist[B]` | `dist[C]` | `dist[D]` |
 |---|---:|---:|---:|

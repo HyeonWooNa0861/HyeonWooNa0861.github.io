@@ -1,7 +1,7 @@
 ---
 layout: default
 date: 2026-10-28 23:10:00 +0900
-last_modified_at: 2026-12-01 23:32:32 +0900
+last_modified_at: 2026-12-06 01:57:15 +0900
 title: "Lecture 13: Object Tracking II"
 course: "Autonomous Driving"
 topic: "Kalman Filtering, SORT, DeepSORT, and MOTA"
@@ -197,6 +197,11 @@ $$
 </figure>
 
 11쪽에서는 현재 보행자 box와 이어진 궤적을 구분해 봅니다. 중앙의 기둥처럼 관측을 가리는 구조물이 있어도 track은 이전 관측과 움직임 정보를 유지할 수 있습니다. 다만 원본은 정지 화면이고 색의 의미를 정한 범례가 없습니다. **색깔별 선을 prediction·measurement·정답으로 단정하거나, 이 한 장에서 가림 전후 ID 유지 성공률을 계산할 수는 없습니다.**
+
+<figure>
+  <a href="{{ "/assets/images/study/autonomous-driving/supplementary/track-occlusion-timeline.svg" | relative_url }}"><img src="{{ "/assets/images/study/autonomous-driving/supplementary/track-occlusion-timeline.svg" | relative_url }}" alt="같은 차가 처음에는 ID 7에 속도 8 m/s로 표시되고, 두 프레임 동안 가려진 뒤 ID 12에 속도 3 m/s로 표시되는 네 프레임 예시" loading="lazy"></a>
+  <figcaption>Supplementary diagram. 슬라이드의 실제 궤적이 아닌 설명용 예입니다. 마지막 프레임에서 차를 다시 검출했어도 ID는 이어지지 않았습니다. 이때 8과 3은 서로 다른 track의 추정 속도이므로, 두 숫자만 보고 차가 감속했다고 판단할 수 없습니다.</figcaption>
+</figure>
 
 ## 3. SORT: 예측·겹침·배정을 실시간 추적기로 묶기
 
