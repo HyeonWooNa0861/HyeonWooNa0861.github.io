@@ -173,5 +173,3 @@ Union by rank와 path compression을 함께 쓰면 일련의 서로소 집합 �
 ## Source Materials
 
 - [Lecture 14 slides (PDF)](/assets/pdfs/study/algorithms/lecture-14-minimum-spanning-tree.pdf)
-
-- [Lecture 14: Minimum Spanning Tree · eCampus recording](https://ecampus.kookmin.ac.kr/mod/xncommons/viewer.php?id=1994505){: target="_blank" rel="noopener"}

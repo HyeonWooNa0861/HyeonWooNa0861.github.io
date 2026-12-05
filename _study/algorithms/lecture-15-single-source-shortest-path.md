@@ -221,5 +221,3 @@ Dijkstra보다 느리지만 음수 간선을 처리하고, 도달 가능한 음�
 ## Source Materials
 
 - [Lecture 15 slides (PDF)](/assets/pdfs/study/algorithms/lecture-15-single-source-shortest-path.pdf)
-
-- [Lecture 15: Single-Source Shortest Path · eCampus recording](https://ecampus.kookmin.ac.kr/mod/xncommons/viewer.php?id=1996148){: target="_blank" rel="noopener"}

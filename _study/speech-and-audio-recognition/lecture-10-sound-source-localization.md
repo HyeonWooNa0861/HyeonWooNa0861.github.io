@@ -422,7 +422,6 @@ SELD(Sound Event Localization and Detection)는 음성뿐 아니라 일반 sound
 ## Source Materials
 
 - <a href="{{ "/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-10-sound-source-localization.pdf" | relative_url }}">Sound Source Localization lecture PDF</a>
-- <a href="https://ecampus.kookmin.ac.kr/mod/ubfile/view.php?id=2008131" target="_blank" rel="noopener">Kookmin University eCampus: Sound Source Localization lecture material</a> — 수강 권한이 필요한 강의자료입니다.
 - 11월 24일은 방향 추정의 기초부터 MUSIC까지, 11월 26일은 MUSIC 복습부터 반사·광대역 음성, 학습 기반 방향 추정, 음원 분리와 SELDnet까지 다뤘습니다. ACCDOA·Multi-ACCDOA와 DCASE는 녹음에서 확인한 설명이 아니라 강의자료 29–30쪽을 바탕으로 정리했습니다.
 
 ## References

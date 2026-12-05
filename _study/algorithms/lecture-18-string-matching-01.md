@@ -307,5 +307,3 @@ String matching locates a pattern inside a longer text. The naive algorithm rest
 - [Lecture 18 slides (PDF)](/assets/pdfs/study/algorithms/lecture-18-string-matching-01.pdf)
 
 - Youngwook Kim, *Algorithms — String Matching (1)*, provided lecture slides, pp. 1–47.
-- [Neo eCampus — Lecture 18: String Matching (1)](https://ecampus.kookmin.ac.kr/mod/ubfile/view.php?id=2007542){: target="_blank" rel="noopener"}
-- [Neo eCampus — Lecture 18 recording](https://ecampus.kookmin.ac.kr/mod/xncommons/view.php?id=2010686){: target="_blank" rel="noopener"}

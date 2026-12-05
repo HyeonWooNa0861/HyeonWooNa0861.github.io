@@ -85,5 +85,3 @@ LMDrive가 다루는 *closed-loop* 주행에서는 이번에 선택한 움직임
 ## Source Materials
 
 - [Planning & Control IV lecture PDF]({{ "/assets/pdfs/study/autonomous-driving/lecture-20-planning-control-04.pdf" | relative_url }})
-- [Planning & Control IV · official lecture material (eCampus)](https://ecampus.kookmin.ac.kr/mod/ubfile/view.php?id=2009383){: target="_blank" rel="noopener"}
-- [Planning & Control IV · lecture recording (eCampus)](https://ecampus.kookmin.ac.kr/mod/xncommons/viewer.php?id=2010683){: target="_blank" rel="noopener"}

@@ -20,7 +20,7 @@ keywords:
 
 # Lecture 19: Planning and Control III
 
-Source PDF: [Planning & Control III lecture PDF]({{ "/assets/pdfs/study/autonomous-driving/lecture-19-planning-control-03.pdf" | relative_url }}) · [official eCampus page](https://ecampus.kookmin.ac.kr/mod/ubfile/view.php?id=2007540){: target="_blank" rel="noopener"}
+Source PDF: [Planning & Control III lecture PDF]({{ "/assets/pdfs/study/autonomous-driving/lecture-19-planning-control-03.pdf" | relative_url }})
 
 Lecture 18에서 다룬 end-to-end model은 sensor 입력을 steering이나 acceleration 같은 actuator command로 바로 바꿉니다. 구조는 간단하지만 사고가 났을 때 “무엇을 보고 이 명령을 냈는가”를 확인하기 어렵습니다. 이번 강의는 이 black-box 문제를 줄이기 위해 **학습 가능한 model 안에 사람이 읽을 수 있는 중간 결과를 남기는 방법**을 설명합니다.
 
@@ -310,4 +310,3 @@ Perception loss는 주변 actor의 classification과 localization·future motion
 ## Source Materials
 
 - [Planning & Control III lecture PDF]({{ "/assets/pdfs/study/autonomous-driving/lecture-19-planning-control-03.pdf" | relative_url }})
-- [Official eCampus lecture material](https://ecampus.kookmin.ac.kr/mod/ubfile/view.php?id=2007540){: target="_blank" rel="noopener"}

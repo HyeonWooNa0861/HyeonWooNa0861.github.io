@@ -136,4 +136,4 @@ $$
 
 ## Source Materials
 
-- 안인규, *Sound Propagation & Synthesis*, Speech and Audio Recognition 11강, 25–73쪽. 12월 3일 수업의 음성 기록과 함께 대조했습니다. 경로 지연, 감쇠 지표, 목표 SNR의 수치는 계산을 따라가기 위한 별도 예시입니다. <a href="{{ "/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-11-sound-propagation-and-synthesis.pdf#page=25" | relative_url }}">공식 강의자료 PDF 25–73쪽</a> · <a href="https://ecampus.kookmin.ac.kr/mod/ubfile/view.php?id=2012373" target="_blank" rel="noopener">국민대학교 eCampus source</a>
+- 안인규, *Sound Propagation & Synthesis*, Speech and Audio Recognition 11강, 25–73쪽. 12월 3일 수업의 음성 기록과 함께 대조했습니다. 경로 지연, 감쇠 지표, 목표 SNR의 수치는 계산을 따라가기 위한 별도 예시입니다. <a href="{{ "/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-11-sound-propagation-and-synthesis.pdf#page=25" | relative_url }}">공식 강의자료 PDF 25–73쪽</a>

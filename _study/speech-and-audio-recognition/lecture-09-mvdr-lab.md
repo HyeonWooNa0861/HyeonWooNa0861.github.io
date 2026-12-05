@@ -272,7 +272,7 @@ A와 B는 한쪽을 고정하고 다른 쪽을 독립적으로 바꿉니다. 따
 ## Source Materials
 
 - <a href="https://ecampus.kookmin.ac.kr/mod/ubfile/view.php?id=2005510" target="_blank" rel="noopener">Lecture 9 MVDR lab notebook — KMU eCampus</a>
-- <a href="{{ "/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-09-mvdr-lab-guide.pdf" | relative_url }}">Lecture 9 MVDR lab guide PDF</a> · <a href="https://ecampus.kookmin.ac.kr/mod/ubfile/view.php?id=2005511" target="_blank" rel="noopener">KMU eCampus source</a>
+- <a href="{{ "/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-09-mvdr-lab-guide.pdf" | relative_url }}">Lecture 9 MVDR lab guide PDF</a>
 - <a href="https://huggingface.co/speechbrain/sepformer-whamr16k" target="_blank" rel="noopener">SpeechBrain SepFormer model card (WHAMR!, 16 kHz)</a>
 - <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.stft.html" target="_blank" rel="noopener">SciPy STFT reference</a>
 

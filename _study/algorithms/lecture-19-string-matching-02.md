@@ -112,5 +112,4 @@ def horspool(text, pattern):
 
 - [Lecture 19 slides (PDF)](/assets/pdfs/study/algorithms/lecture-19-string-matching-02.pdf)
 
-- Youngwook Kim, *Algorithms — String Matching (2)*, pp. 9–23. [Neo eCampus · Lecture 19 slides](https://ecampus.kookmin.ac.kr/mod/ubfile/view.php?id=2009381){: target="_blank" rel="noopener"}. eCampus에서 열려면 수강 계정이 필요합니다.
-- [Neo eCampus · Lecture 19 recording](https://ecampus.kookmin.ac.kr/mod/xncommons/view.php?id=2010688){: target="_blank" rel="noopener"}
+- Youngwook Kim, *Algorithms — String Matching (2)*, pp. 9–23.
