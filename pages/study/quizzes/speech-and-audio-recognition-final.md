@@ -53,21 +53,21 @@ quiz_questions:
       - "이득을 1로 고정하는 대상은 목표 방향뿐입니다. 다른 방향의 간섭까지 같은 크기로 보존하면 잡음을 줄일 수 없습니다."
       - "공분산은 관측한 신호에서 추정합니다. 제약식이 제한하는 것은 공분산의 원소가 아니라 필터가 목표 방향에 보이는 응답입니다."
       - "1은 출력 에너지가 아니라 목표 방향의 이득입니다. 목표 화자가 더 크게 말하면 출력도 커질 수 있습니다."
-    explanation: "이 distortionless constraint 아래에서 출력 잡음 전력을 최소화합니다. Steering vector가 실제 목표와 다르면 보존 대상도 어긋날 수 있습니다."
+    explanation: "왜곡 없이 통과시킨다는 조건은 지정한 목표 방향에만 적용됩니다. 다른 방향의 반응은 간섭을 줄이려고 바뀝니다. 조향 방향이 틀리면 실제 화자의 목소리도 약해질 수 있습니다."
   - topic: "DAS와 조향 벡터"
     prompt: "DAS와 MVDR를 가장 정확히 비교한 것은?"
     choices:
       - "DAS는 공분산 역행렬이 필수이고, MVDR는 지연만 맞춘다."
       - "둘은 steering vector를 사용하지 않는다."
       - "MVDR는 조향 오차와 공분산 추정에 영향을 받지 않는다."
-      - "DAS는 조향한 채널을 더하고, MVDR는 목표 방향을 보존하면서 관측 공분산에 맞춰 간섭을 줄인다."
+      - "DAS는 목표 방향에 맞춰 신호를 더하고, MVDR는 그 방향의 응답을 유지하면서 간섭·잡음 공분산에 맞춰 가중치를 정한다."
     answer_index: 3
     wrong_reasons:
       - "두 방법의 역할이 반대입니다. DAS는 목표 방향에 맞게 채널을 정렬해 더하고, MVDR는 공분산을 이용해 채널별 가중치를 정합니다."
       - "DAS의 지연 보정에도 어디에서 오는 신호를 맞출지 알아야 합니다. MVDR도 그 방향의 응답을 유지하도록 가중치를 구합니다."
       - "틀린 방향을 지정하면 MVDR는 실제 화자가 아니라 지정한 방향을 보존합니다. 공분산을 부정확하게 추정해도 가중치가 달라집니다."
       - null
-    explanation: "MVDR의 적응 가중치는 장점이지만, 표본 부족·역행렬 불안정·steering mismatch에는 민감합니다."
+    explanation: "8강에서 MVDR는 목표를 뺀 간섭·잡음의 출력 전력을 줄입니다. 같은 목표 보존 조건에서 목표까지 포함한 혼합 신호의 출력 전력을 줄이는 방식은 MPDR입니다."
   - topic: "공간 공분산과 마스크 기반 빔포밍"
     prompt: "관측 벡터 x로 만든 x xᴴ에서 비대각 원소가 주로 담는 정보는?"
     choices:
@@ -99,7 +99,7 @@ quiz_questions:
   - topic: "GCC-PHAT·SRP·TDOA"
     prompt: "GCC-PHAT, SRP, MUSIC의 출력 관계로 알맞은 것은?"
     choices:
-      - "GCC-PHAT은 마이크 쌍의 지연 후보를, SRP는 방향별 빔포밍 전력을, MUSIC은 noise subspace 기반 pseudo-spectrum을 만든다."
+      - "GCC-PHAT은 지연별 상관값의 피크로 마이크 쌍의 시간차를 고른다. SRP는 방향별 빔포밍 전력을, MUSIC은 잡음 부분공간 기반의 의사 스펙트럼을 구한다."
       - "셋 모두 실제 음압 power를 같은 식으로 계산한다."
       - "MUSIC은 공분산이나 source 수 가정이 필요 없다."
       - "GCC-PHAT은 최종 방위각만 출력하고 TDOA는 사용하지 않는다."
@@ -337,7 +337,7 @@ quiz_questions:
     wrong_reasons:
       - null
       - "Pseudo-spectrum 높이는 실제 음압 단위가 아닙니다. Peak 위치를 방향으로 읽습니다."
-      - "신호와 잡음 부분공간을 나누려면 고유값 구조가 구별되어야 합니다."
+      - "신호와 잡음 부분공간이 구별돼야 합니다. 같은 소리의 직접음과 반사음처럼 강하게 연관된 경로는 두 방향에서 와도 독립된 신호 성분 두 개를 만들지 못할 수 있습니다."
       - "표준 MUSIC에서 noise subspace를 남기려면 일반적으로 마이크 수가 음원 수보다 많아야 합니다."
     explanation: "분모는 steering vector를 noise subspace에 투영한 길이의 제곱이며, 그 역수가 pseudo-spectrum입니다."
   - topic: "MUSIC 부분공간 음원 추정"
@@ -409,7 +409,7 @@ quiz_questions:
       - "Multi-ACCDOA의 장점은 음속 변경이 아니라 같은 class의 중복 event 표현입니다."
       - "하나로 평균하면 두 동시 방향을 잃습니다. 이를 피하려고 여러 track을 둡니다."
       - "여전히 다채널 음향 특징을 입력으로 사용합니다."
-    explanation: "기본 ACCDOA의 class별 벡터 하나는 같은 class의 동시 다중 source를 한 번에 나타내기 어렵습니다."
+    explanation: "10강 자료 29쪽의 예처럼, 기본 ACCDOA는 같은 종류의 소리에 방향 벡터를 하나만 둡니다. 같은 종류의 두 소리가 동시에 서로 다른 곳에서 나면 여러 트랙이 필요합니다."
   - topic: "FDTD와 기하음향"
     prompt: "음속 343 m/s, 최고 주파수 2 kHz, 파장당 격자 8개를 사용할 때 FDTD 공간 간격은 약 얼마입니까?"
     answer: 0.0214
@@ -511,7 +511,7 @@ quiz_questions:
       - null
       - "FaSNet의 filter는 내용과 프레임에 따라 달라집니다. 고정 지연과 동일 가중치만 쓰는 DAS와 다릅니다."
       - "FaSNet은 음성 인식 문자열이 아니라 마이크 파형에 적용할 filter coefficient를 예측합니다."
-    explanation: "첫 단계는 기준 채널에서 target clue를 만들고, 둘째 단계는 그 clue와 다른 채널의 관계로 나머지 filter를 정합니다."
+    explanation: "FaSNet 그림에서 평균을 내는 대상은 원래 파형이 아니라 채널 사이의 유사도 특징입니다. 이를 이용해 기준 마이크부터 필터를 구하고, 마지막에 각 마이크의 필터링된 파형을 더합니다."
   - topic: "9강 · FaSNet"
     prompt: "한 프레임에서 길이 1인 FaSNet filter가 두 마이크에 각각 0.75와 0.25를 주고, 현재 sample이 2와 6이라면 filter-and-sum 출력은?"
     answer: 3
@@ -560,8 +560,8 @@ quiz_questions:
     answer_display: "−90"
     response_label: "Cross-product phase"
     explanation: "−2π × 1000 × 0.00025 = −π/2 rad = −90°입니다. 실제 관측에서는 phase wrapping, 잔향, 잡음 때문에 이상적인 직선 관계가 흐려질 수 있습니다."
-  - topic: "7강 · TF-GridNet"
-    prompt: "TF-GridNet의 입력·출력과 세 처리 방향을 가장 정확히 설명한 것은?"
+  - topic: "7·9강 · TF-GridNet"
+    prompt: "7강에서 소개한 TF-GridNet의 입력·출력과 세 처리 방향을 가장 정확히 설명한 것은?"
     choices:
       - "파형을 입력받아 고정된 시간영역 filter 하나만 출력한다."
       - "Complex STFT를 입력받아 target complex spectrum을 직접 추정하고, full-band·sub-band temporal·cross-frame 문맥을 결합한다."
@@ -574,12 +574,12 @@ quiz_questions:
       - "TF-GridNet은 real·imaginary target을 직접 추정하므로 mixture phase에 고정된 magnitude-only mask가 아닙니다."
       - "Sub-band temporal module과 cross-frame attention이 시간 문맥을 처리합니다. Intra-frame full-band module은 주파수 관계를 처리합니다."
     explanation: "TF-GridNet은 STFT 자체를 버리는 모델이 아닙니다. Magnitude-only masking의 제약을 피하면서 시간·주파수 문맥을 함께 학습합니다."
-  - topic: "7강 · TF-GridNet"
-    prompt: "6채널 SMS-WSJ 표에서 TF-GridNet DNN1의 SI-SDR은 19.9 dB, DNN1+MCMFWF+DNN2는 22.8 dB였다. 2-stage 구성의 증가는 몇 dB이며, 이 전부를 MCMFWF 단독 효과라고 할 수 없는 이유는 무엇인가?"
+  - topic: "7·9강 · TF-GridNet"
+    prompt: "9-2강 19쪽의 6채널 SMS-WSJ 표에서 TF-GridNet DNN1의 SI-SDR은 19.9 dB, DNN1+MCMFWF+DNN2는 22.8 dB입니다. 얼마나 개선됐으며, 그 차이를 MCMFWF 단독 효과라고 할 수 없는 이유는 무엇인가요?"
     sample: "증가는 2.9 dB이며, 2-stage 구성에는 MCMFWF뿐 아니라 두 번째 DNN의 보정도 함께 들어가므로 전체 차이를 filter 하나의 기여로 분리할 수 없습니다."
-    explanation: "22.8 − 19.9 = 2.9 dB입니다. 계산값과 함께 결합 구조의 attribution 한계를 썼는지 확인합니다."
-  - topic: "6강 · FullSubNet"
-    prompt: "FullSubNet이 full-band 경로와 sub-band 경로를 함께 사용하는 이유로 가장 알맞은 것은?"
+    explanation: "22.8 − 19.9 = 2.9 dB입니다. 두 번째 구성은 공간 필터와 두 번째 신경망을 함께 추가했습니다. 필터만 추가한 결과와 비교하지 않으면, 2.9 dB 중 얼마가 필터 덕분인지는 알 수 없습니다."
+  - topic: "6강 · FullSubNet+"
+    prompt: "FullSubNet+이 full-band 경로와 sub-band 경로를 함께 사용하는 이유로 가장 알맞은 것은?"
     choices:
       - "전체 주파수의 전역 문맥과 중심 주파수 주변의 국소·시간 문맥을 함께 사용하기 위해서다."
       - "두 경로에서 서로 다른 원본 녹음을 입력받기 위해서다."
@@ -589,11 +589,11 @@ quiz_questions:
     wrong_reasons:
       - null
       - "두 경로는 같은 noisy spectrogram에서 서로 다른 범위의 문맥을 봅니다. 서로 다른 녹음을 뜻하지 않습니다."
-      - "FullSubNet은 예측한 complex mask를 noisy complex STFT에 적용한 뒤 iSTFT합니다. Full-band 특징 자체가 복원 spectrum은 아닙니다."
-      - "출력 순열은 PIT 같은 학습 규칙의 문제입니다. FullSubNet은 단일 target enhancement에서 full/sub-band 문맥 결합을 다룹니다."
+      - "FullSubNet+은 예측한 complex mask를 noisy complex STFT에 적용한 뒤 iSTFT합니다. Full-band 특징 자체가 복원 spectrum은 아닙니다."
+      - "출력 순열은 PIT 같은 학습 규칙의 문제입니다. FullSubNet+은 단일 target enhancement에서 full/sub-band 문맥 결합을 다룹니다."
     explanation: "Full-band 경로는 harmonic처럼 넓은 대역 관계를 전달하고, sub-band 경로는 한 bin 주변의 세부 변화와 시간 문맥을 처리합니다."
-  - topic: "6강 · FullSubNet"
-    prompt: "두 noisy frame의 중심 bin 주변 magnitude가 같지만 전체 주파수의 harmonic 배치가 다르다. FullSubNet이 두 frame에 다른 mask를 낼 수 있는 이유를 한 문장으로 설명해 보세요."
+  - topic: "6강 · FullSubNet+"
+    prompt: "두 noisy frame의 중심 bin 주변 magnitude가 같지만 전체 주파수의 harmonic 배치가 다르다. FullSubNet+이 두 frame에 다른 mask를 낼 수 있는 이유를 한 문장으로 설명해 보세요."
     sample: "Sub-band의 국소 입력이 같아도 full-band 경로가 서로 다른 전체 주파수 문맥을 전달하므로, 결합된 특징과 예측 complex mask가 달라질 수 있습니다."
     explanation: "국소 이웃만이 아니라 full-band 특징도 sub-band 모델에 결합된다는 점을 썼는지 확인합니다."
   - topic: "6강 · DCCRN"
@@ -861,7 +861,7 @@ quiz_questions:
       - "0에 가까운 크기로 나누면 수치 오차가 크게 증폭됩니다. 무한대 값은 지연 근거가 아니라 불안정성을 키웁니다."
       - "위상을 모두 0으로 바꾸면 채널 사이의 지연 정보가 사라집니다."
       - "후보를 모두 같은 값으로 만들면 argmax로 지연을 선택할 수 없습니다."
-    explanation: "PHAT은 크기를 제거하고 위상 관계를 사용하지만, 크기가 거의 0인 bin의 위상은 신뢰하기 어렵습니다. ε 또는 bin 선택으로 0 나눗셈과 과도한 증폭을 막습니다."
+    explanation: "강의의 PHAT 식을 코드로 옮기는 응용입니다. 크기가 거의 0인 칸의 위상은 신뢰하기 어렵습니다. 작은 양수 ε로 분모를 보호하거나 그 칸을 제외할 수 있습니다."
 
   - topic: "SRP-PHAT 마이크 쌍 집계"
     prompt: "후보 방향 20°에서 세 마이크 쌍의 PHAT 상관값이 0.70, 0.50, 0.40입니다. 단순 합을 쓰는 SRP-PHAT 점수는 얼마입니까?"

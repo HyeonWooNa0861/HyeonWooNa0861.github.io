@@ -42,14 +42,14 @@ keywords: ["Source Separation", "PIT", "MVDR", "Spatial Covariance", "Sound Sour
   <figcaption>그림 읽기: 위쪽 목표 신호는 지연 보정 뒤 파형 봉우리가 맞지만, 아래쪽 간섭 신호는 같은 보정을 거쳐도 어긋납니다. Source: <a href="{{ "/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-08-1.pdf#page=21" | relative_url }}">Lecture 8-1 PDF, p. 21</a>.</figcaption>
 </figure>
 
-**MVDR**은 한 단계 더 나아갑니다. 목표 방향의 신호를 그대로 통과시키는 조건 안에서, 출력 잡음 전력이 가장 작은 가중치를 선택합니다. 여기서 조향 벡터는 *목표음이 마이크마다 어떻게 관측되는지*, 잡음 공간 공분산은 *잡음이 각 채널에서 얼마나 강하고 채널끼리 어떻게 함께 변하는지* 알려 줍니다. 목표 방향을 잘못 주면 보호하려던 목소리까지 약해질 수 있습니다. [8-1강: 배열](/study/speech-and-audio-recognition/lecture-08-multichannel-source-separation-01/) · [8-2강: MVDR](/study/speech-and-audio-recognition/lecture-08-multichannel-source-separation-02/)
+**MVDR**에서 그대로 통과시키겠다고 약속하는 것은 목표 방향의 소리뿐입니다. 다른 방향의 간섭과 잡음은 출력에서 가장 작아지도록 마이크별 가중치를 정합니다. 조향 벡터는 어느 소리를 지킬지, 간섭·잡음 공분산은 무엇을 줄일지 알려 줍니다. 같은 제약이라도 목표음까지 섞인 **전체 출력 전력**을 최소화하면 8강에서 구분한 **MPDR**입니다. 어느 방식이든 목표 방향을 잘못 주면 보호하려던 목소리까지 약해질 수 있습니다. [8-1강: 배열](/study/speech-and-audio-recognition/lecture-08-multichannel-source-separation-01/) · [8-2강: MVDR](/study/speech-and-audio-recognition/lecture-08-multichannel-source-separation-02/)
 
 <figure>
   <a href="{{ "/assets/images/study/speech-and-audio-recognition/lecture-08-2/slide-08.png" | relative_url }}" target="_blank" rel="noopener"><img src="{{ "/assets/images/study/speech-and-audio-recognition/lecture-08-2/slide-08.png" | relative_url }}" alt="목표 화자 방향의 응답은 보존하고 간섭 화자 방향의 출력 전력은 줄이는 MVDR 제약 최적화 강의 슬라이드" loading="lazy"></a>
   <figcaption>그림 읽기: 화자 1 방향의 이득은 1로 유지하고, 화자 2가 크게 들어오는 방향에는 작은 응답을 만드는 두 조건을 함께 읽습니다. Source: <a href="{{ "/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-08-2.pdf#page=8" | relative_url }}">Lecture 8-2 PDF, p. 8</a>.</figcaption>
 </figure>
 
-**9강의 마스크는 6강과 쓰임이 다릅니다.** 6강의 예에서는 혼합 스펙트럼에 마스크를 곱한 값이 복원에 쓰입니다. 마스크 기반 MVDR에서는 잡음이 우세한 프레임에 큰 가중치를 주어 **잡음 공분산을 추정**합니다. 그런 다음 이 행렬로 공간 필터를 설계합니다. [9-1강: 공분산](/study/speech-and-audio-recognition/lecture-09-multichannel-source-separation-01/) · [9-2강: 신경망 기반 빔포밍](/study/speech-and-audio-recognition/lecture-09-multichannel-source-separation-02/)
+**9강에서는 무엇을 섞는지 구분하면 방법을 구별할 수 있습니다.** 6강에서는 마스크를 혼합 스펙트럼에 곱해 소리를 복원했습니다. 마스크 기반 MVDR에서는 잡음이 우세한 프레임에 큰 비중을 줘서 **잡음 공분산**을 추정합니다. FaSNet은 채널 사이의 유사도 특징을 모아 **마이크별 필터**를 예측합니다. 처음부터 파형을 평균하는 것이 아니라, 각 파형을 필터링한 뒤에 합합니다. [9-1강: 공분산](/study/speech-and-audio-recognition/lecture-09-multichannel-source-separation-01/) · [9-2강: 신경망 기반 빔포밍](/study/speech-and-audio-recognition/lecture-09-multichannel-source-separation-02/)
 
 <figure>
   <a href="{{ "/assets/images/study/speech-and-audio-recognition/lecture-09-1/slide-23.png" | relative_url }}" target="_blank" rel="noopener"><img src="{{ "/assets/images/study/speech-and-audio-recognition/lecture-09-1/slide-23.png" | relative_url }}" alt="음성 마스크와 잡음 마스크를 프레임 가중치로 사용해 각각의 공간 공분산을 추정하는 강의 슬라이드" loading="lazy"></a>
@@ -78,7 +78,7 @@ keywords: ["Source Separation", "PIT", "MVDR", "Spatial Covariance", "Sound Sour
   <figcaption>그림 읽기: 왼쪽 히트맵의 대각은 마이크별 전력, 오른쪽 위상 히트맵의 비대각은 마이크 쌍의 지연 단서입니다. Source: <a href="{{ "/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-09-1.pdf#page=11" | relative_url }}">Lecture 9-1 PDF, p. 11</a>.</figcaption>
 </figure>
 
-실제로는 같은 주파수에서 여러 프레임의 외적에 잡음 마스크를 곱해 합하고, 마스크 합이 양수이면 그 합으로 나눕니다. [9-1강 원자료 11쪽](/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-09-1.pdf#page=11)의 히트맵은 행과 열이 각각 마이크 번호입니다. 대각에서 각 채널의 전력을 먼저 읽고, 대각 밖에서 채널 쌍 사이의 관계를 읽으면 됩니다.
+실제로는 잡음이 뚜렷한 프레임에 더 큰 비중을 줍니다. [9-1강 23쪽의 식](/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-09-1.pdf#page=23)은 같은 주파수에서 프레임별 외적에 잡음 마스크를 곱해 더한 뒤, 마스크 합이 양수이면 그 합으로 나눕니다. [11쪽 히트맵](/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-09-1.pdf#page=11)에서는 대각에서 각 마이크의 전력을, 대각 밖에서 마이크 쌍 사이의 관계를 읽습니다.
 
 MVDR의 목표 보존 조건 **wᴴa = 1**에서 a는 목표음의 채널별 응답, w는 필터 가중치입니다. 입력이 목표음만 담은 a·s라면 출력은 wᴴa·s = s입니다. 이 조건 때문에 모든 가중치를 0으로 만들어 잡음을 없애는 해는 허용되지 않습니다.
 
@@ -98,7 +98,9 @@ MVDR의 목표 보존 조건 **wᴴa = 1**에서 a는 목표음의 채널별 응
 | GCC-PHAT | 두 채널의 주파수별 위상 차이를 이용해, 어느 시간 지연에서 상관이 큰지 찾습니다. |
 | SRP-PHAT | 위치·방향 후보마다 예상되는 지연을 계산하고, 여러 마이크 쌍이 그 후보를 얼마나 지지하는지 합합니다. |
 | MVDR 공간 스펙트럼 | 방향을 하나씩 바꿔 가며, 그 방향을 보존할 때의 최소 출력 전력을 비교합니다. 소리를 복원하는 대신 피크의 **방향**을 읽습니다. |
-| MUSIC | 공분산에서 구한 잡음 부분공간과 후보 방향의 조향 벡터가 얼마나 직교하는지 봅니다. 배열 모델과 신호·잡음 부분공간의 분리가 전제입니다. |
+| MUSIC | 후보 방향의 조향 벡터가 잡음 부분공간에 얼마나 적게 겹치는지 봅니다. 피크는 방향의 단서이지, 그 소리의 전력이 아닙니다. |
+
+왜 직접음과 반사음이 두 방향에서 오는데 MUSIC은 하나를 놓칠까요? 기본 모델은 음원 수가 마이크 수보다 적고, 음원끼리는 비상관이며 마이크 잡음은 공간적으로 백색이라고 가정합니다. 같은 말의 강한 반사음은 독립된 두 번째 음원이 아닙니다. 두 방향에 해당하는 신호가 같은 패턴으로 변하면 공분산에서 두 개의 독립 성분으로 갈라지지 않을 수 있습니다.
 
 <figure>
   <a href="{{ "/assets/images/study/speech-and-audio-recognition/final-review/lecture-10-p17-das-mvdr-music.png" | relative_url }}" target="_blank" rel="noopener"><img src="{{ "/assets/images/study/speech-and-audio-recognition/final-review/lecture-10-p17-das-mvdr-music.png" | relative_url }}" alt="같은 두 음원 방향을 DAS, MVDR, MUSIC 공간 스펙트럼으로 비교한 강의 슬라이드" loading="lazy"></a>
@@ -145,6 +147,8 @@ MVDR의 목표 보존 조건 **wᴴa = 1**에서 a는 목표음의 채널별 응
 
 1. 11강 원자료 61쪽에서 감쇠 곡선의 가로축은 시간, 세로축은 남은 에너지의 상대 수준(dB)으로 읽습니다. EDC의 −5 dB부터 −35 dB까지 직선으로 맞춘 구간이 0.30초라면, 30 dB 감소에 0.30초이므로 T30 방식의 60 dB 추정은 **0.60초**입니다. 처음 10 dB가 0.08초에 줄었다면 EDT는 **0.48초**입니다. 같은 방이어도 초기와 후기의 기울기가 다를 수 있습니다.
 2. 직접음 에너지 2, 첫 50 ms 안의 반사 에너지 4, 이후 에너지 2라면 DRR은 10 log₁₀(2/6) ≈ **−4.77 dB**, C50은 10 log₁₀(6/2) ≈ **+4.77 dB**입니다. 첫 50 ms의 반사는 DRR에서는 분모, C50에서는 분자에 들어갑니다. 직접음과 반사의 구간이 구분되는 예입니다.
+
+이 50 ms 경계는 [실습 데이터 이름](/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-11-sound-propagation-and-synthesis.pdf#page=68)을 읽을 때도 유용합니다. `wav_direct`는 이름과 달리 직접음만 담지 않습니다. 직접음 도착 뒤 40 ms의 반사는 남지만 80 ms의 반사는 빠집니다. 전체 방 응답을 적용한 `wav_spatial`에는 둘 다 남습니다.
 
 </details>
 
