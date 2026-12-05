@@ -231,6 +231,37 @@ class FinalQuizzesTest < Minitest::Test
     assert_match(/box-shadow:\s*none/, rule)
   end
 
+  def test_set_two_dfs_and_directed_tour_inputs
+    page = self.class.site.pages.find { |p| p.url == "/study/algorithms/final-quiz-2/" }
+    questions = rendered_questions(page)
+    forms = Nokogiri::HTML(page.output).css("form.quiz-item")
+    dfs = questions.each_index.select { |i| questions[i]["topic"] == "DFS 위상 정렬" }
+    assert_equal 2, dfs.size
+    dfs.each { |i| assert forms[i].at_css("fieldset figure.quiz-figure img"), questions[i]["prompt"] }
+
+    i = questions.index { |q| q["topic"] == "TSP 완전탐색" && q.key?("answer") }
+    refute_nil i
+    src = forms[i].at_css("fieldset figure.quiz-figure img")&.attr("src")
+    refute_nil src, "Show the directed city costs before the answer field"
+    svg = Nokogiri::XML(File.read(File.expand_path("..#{src}", __dir__))) { |config| config.strict.nonet }
+    svg.remove_namespaces!
+    costs = svg.xpath("//g[path and text]").to_h { |edge| [edge["id"], Integer(edge.at_xpath("text").text)] }
+    assert_equal({ "A-B" => 1, "B-A" => 2, "A-C" => 3, "C-A" => 9, "B-C" => 2, "C-B" => 1 }, costs)
+    tours = %w[B C].permutation.map { |order| (["A"] + order + ["A"]).each_cons(2).sum { |pair| costs.fetch(pair.join("-")) } }
+    assert_equal tours.min, questions[i].fetch("answer")
+  end
+
+  def test_explicit_graph_edge_lists_are_not_left_as_prose_only
+    # Catch concrete inputs such as "A→C, B→C" or "AB=2, BC=3".
+    # A definition or a general complexity question doesn't need an illustration.
+    self.class.site.pages.select { |p| QUIZ_ROUTES.first(2).include?(p.url) }.each do |page|
+      rendered_questions(page).each do |q|
+        next unless q.fetch("prompt").scan(/\b[A-Z][A-Z]=|[A-Z]\s*[→–-]\s*[A-Z]/).size >= 2
+        assert q.dig("input_figure", "src"), "Missing input graph: #{page.url} #{q.fetch('prompt')}"
+      end
+    end
+  end
+
   private
 
   def rendered_questions(page)

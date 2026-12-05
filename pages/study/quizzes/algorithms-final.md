@@ -143,6 +143,10 @@ quiz_questions:
     explanation: "상세 환원 증명보다 P의 해결, NP의 검증, NP-hard의 난이도, NP-complete의 두 조건을 구분했는지 확인합니다."
   - topic: "그래프 표현"
     prompt: "방향 그래프의 인접 행렬에서 A[2][5]=1이고 A[5][2]=0입니다. 이 두 값이 뜻하는 것은 무엇입니까?"
+    input_figure:
+      src: "/assets/images/study/algorithms/supplementary/q1-adjacency-matrix.svg"
+      alt: "행은 출발 정점, 열은 도착 정점인 인접 행렬의 일부입니다. 2행 5열은 1이고 5행 2열은 0입니다."
+      caption: "행에서 열로 읽습니다. 두 칸은 서로 반대 방향을 나타냅니다."
     choices:
       - "2에서 5로 가는 간선만 있습니다."
       - "5에서 2로 가는 간선만 있습니다."
@@ -175,18 +179,30 @@ quiz_questions:
     explanation: "세 번의 union이 서로 다른 root를 합쳐 {1,2,3,4}와 {5} 두 집합이 남습니다."
   - topic: "Minimum Spanning Tree"
     prompt: "정점 A, B, C의 무방향 간선 가중치가 AB=2, BC=3, AC=4입니다. MST의 총가중치를 쓰세요."
+    input_figure:
+      src: "/assets/images/study/algorithms/supplementary/q1-mst-triangle.svg"
+      alt: "정점 A, B, C가 삼각형으로 연결된 무방향 그래프입니다. AB의 가중치는 2, BC는 3, AC는 4입니다."
+      caption: "모든 정점을 연결하되 cycle 없이 고를 간선을 비교하세요."
     answer: 5
     tolerance: 0.001
     response_label: "MST 총가중치"
     explanation: "가장 싼 두 간선 AB와 BC가 모든 정점을 cycle 없이 연결하므로 총가중치는 5입니다. A에서 C까지의 직통 최단 경로 문제와 구분해야 합니다."
   - topic: "Bellman-Ford"
     prompt: "출발점 S에서 간선 S→A=4, S→B=5, A→B=−3이 있습니다. Bellman-Ford가 구하는 S에서 B까지의 최단 거리를 쓰세요."
+    input_figure:
+      src: "/assets/images/study/algorithms/supplementary/q1-bellman-ford-three.svg"
+      alt: "S에서 A로 가중치 4, S에서 B로 가중치 5, A에서 B로 가중치 마이너스 3인 방향 그래프입니다."
+      caption: "직접 가는 비용과 A를 거치는 누적 비용을 비교하세요."
     answer: 1
     tolerance: 0.001
     response_label: "최단 거리"
     explanation: "직접 경로 비용은 5이고 S-A-B 경로 비용은 4+(−3)=1이므로 최단 거리는 1입니다."
   - topic: "Kahn 위상 정렬"
     prompt: "간선 A→C, B→C, C→D가 있는 DAG에서 Kahn 알고리즘의 시작 ready 집합과 유효한 출력 순서는 무엇입니까?"
+    input_figure:
+      src: "/assets/images/study/algorithms/supplementary/q1-kahn-dag.svg"
+      alt: "A와 B에서 C로 화살표가 들어오고 C에서 D로 화살표가 나가는 방향 비순환 그래프입니다."
+      caption: "처음에는 들어오는 화살표가 없는 정점을 찾으세요."
     choices:
       - "ready={A,B}, 출력 A,B,C,D"
       - "ready={C}, 출력 C,A,B,D"
@@ -235,6 +251,10 @@ quiz_questions:
     explanation: "서로 다른 비음수 가중치의 누적합을 최소화하므로 Dijkstra가 적합합니다."
   - topic: "Kruskal"
     prompt: "정점 A, B, C, D와 간선 AB=1, BC=2, AC=3, CD=4, BD=5가 있습니다. Kruskal이 만드는 MST의 총가중치를 쓰세요."
+    input_figure:
+      src: "/assets/images/study/algorithms/supplementary/q1-kruskal-weighted.svg"
+      alt: "정점 A, B, C, D의 무방향 가중 그래프입니다. AB는 1, BC는 2, AC는 3, CD는 4, BD는 5입니다."
+      caption: "가중치가 작은 간선부터 검사하되 cycle을 만드는 간선은 건너뜁니다."
     answer: 7
     tolerance: 0.001
     response_label: "MST 총가중치"
@@ -287,6 +307,10 @@ quiz_questions:
     explanation: "Prim은 현재까지 만든 트리를 한 정점씩 넓히며 cut을 가로지르는 최소 가중치 간선을 선택합니다."
   - topic: "Prim"
     prompt: "Prim을 A에서 시작합니다. 간선 AB=2, AC=5, BC=1, BD=4, CD=3일 때 완성된 MST의 총가중치를 쓰세요."
+    input_figure:
+      src: "/assets/images/study/algorithms/supplementary/q1-prim-weighted.svg"
+      alt: "정점 A, B, C, D의 무방향 가중 그래프입니다. AB는 2, AC는 5, BC는 1, BD는 4, CD는 3입니다. 시작 정점은 A입니다."
+      caption: "A가 포함된 현재 트리와 바깥 정점을 잇는 가장 싼 간선을 차례로 찾으세요."
     answer: 6
     tolerance: 0.001
     response_label: "MST 총가중치"
@@ -331,6 +355,10 @@ quiz_questions:
     explanation: "DFS는 모든 후속 정점을 처리한 postorder에 현재 정점을 넣고, stack을 뒤집어 위상 순서를 얻습니다."
   - topic: "DFS 위상 정렬"
     prompt: "간선 A→B, A→C, B→D, C→D가 있는 DAG의 DFS 종료 순서가 D, B, C, A라면 이를 뒤집어 얻는 위상 순서는 무엇입니까?"
+    input_figure:
+      src: "/assets/images/study/algorithms/supplementary/q1-dfs-topological.svg"
+      alt: "A에서 B와 C로 화살표가 나가고 B와 C에서 D로 화살표가 들어가는 방향 비순환 그래프입니다."
+      caption: "그림은 선후 관계만 보여줍니다. 문제에 주어진 DFS 종료 순서를 뒤집으세요."
     choices:
       - "A, C, B, D"
       - "D, B, C, A"
@@ -476,6 +504,10 @@ quiz_questions:
     explanation: "Find가 따라간 경로의 정점들을 root에 직접 또는 더 가깝게 연결하여 이후 조회를 빠르게 합니다."
   - topic: "Path Compression"
     prompt: "Parent 경로가 10→8→5→2→1이고 1이 root입니다. 전체 경로 압축을 수행하는 find(10) 뒤에 1을 직접 parent로 갖게 되는 기존 경로의 비-root 정점은 몇 개입니까?"
+    input_figure:
+      src: "/assets/images/study/algorithms/supplementary/q1-path-compression-chain.svg"
+      alt: "10의 parent는 8, 8의 parent는 5, 5의 parent는 2, 2의 parent는 root 1인 parent 사슬입니다."
+      caption: "화살표는 현재 parent를 가리킵니다. 압축 뒤 연결은 아직 표시하지 않았습니다."
     answer: 4
     tolerance: 0.001
     unit: "개"

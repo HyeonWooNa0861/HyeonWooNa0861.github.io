@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="340" viewBox="0 0 720 340" role="img" aria-labelledby="t d">
+  <title id="t">Directed graph with a cycle</title><desc id="d">A points to B and C, B points to D, and D points back to B.</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1e63b6"/></marker><style>.e{fill:none;stroke:#1e63b6;stroke-width:4;marker-end:url(#a)}.n{fill:#eef5ff;stroke:#1e63b6;stroke-width:4}.x{font:700 28px system-ui;fill:#172033;text-anchor:middle;dominant-baseline:central}</style></defs>
+  <path class="e" d="M330 85L235 155"/><path class="e" d="M390 85L485 155"/><path class="e" d="M225 210Q250 260 310 275"/><path class="e" d="M310 305Q195 325 190 225"/><g><circle class="n" cx="360" cy="60" r="36"/><text class="x" x="360" y="60">A</text><circle class="n" cx="200" cy="185" r="36"/><text class="x" x="200" y="185">B</text><circle class="n" cx="520" cy="185" r="36"/><text class="x" x="520" y="185">C</text><circle class="n" cx="350" cy="285" r="36"/><text class="x" x="350" y="285">D</text></g>
+</svg>

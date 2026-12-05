@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="340" viewBox="0 0 720 340" role="img" aria-labelledby="t d">
+  <title id="t">Disconnected weighted graph</title><desc id="d">A, B, and C form a triangle with weights AB 1, AC 2, and BC 3. D is isolated.</desc>
+  <style>.e{stroke:#1e63b6;stroke-width:5}.n{fill:#eef5ff;stroke:#1e63b6;stroke-width:4}.x{font:700 28px system-ui;fill:#172033;text-anchor:middle;dominant-baseline:central}.w{font:700 23px system-ui;fill:#172033;paint-order:stroke;stroke:white;stroke-width:6px}</style>
+  <path class="e" d="M180 250L350 75M350 75L500 250M180 250L500 250"/><text class="w" x="250" y="145">1</text><text class="w" x="440" y="145">2</text><text class="w" x="340" y="240">3</text><g><circle class="n" cx="350" cy="70" r="36"/><text class="x" x="350" y="70">A</text><circle class="n" cx="165" cy="260" r="36"/><text class="x" x="165" y="260">B</text><circle class="n" cx="515" cy="260" r="36"/><text class="x" x="515" y="260">C</text><circle class="n" cx="650" cy="80" r="36"/><text class="x" x="650" y="80">D</text></g>
+</svg>

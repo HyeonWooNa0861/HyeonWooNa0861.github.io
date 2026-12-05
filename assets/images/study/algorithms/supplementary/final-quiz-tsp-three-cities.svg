@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="252" viewBox="0 0 460 252" role="img" aria-labelledby="title desc">
+  <title id="title">세 도시의 방향별 이동 비용</title>
+  <desc id="desc">출발점은 A입니다. A에서 B는 1, B에서 A는 2, A에서 C는 3, C에서 A는 9, B에서 C는 2, C에서 B는 1입니다.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10z" fill="#20538a"/></marker>
+    <style>
+      .edge{fill:none;stroke:#20538a;stroke-width:3;marker-end:url(#arrow)}
+      text{font:700 23px system-ui,sans-serif;text-anchor:middle;dominant-baseline:central;fill:#172d45}
+      .edge-label{paint-order:stroke;stroke:white;stroke-width:9px;stroke-linejoin:round}
+      circle{fill:#eef5ff;stroke:#20538a;stroke-width:3}
+    </style>
+  </defs>
+  <rect width="460" height="252" fill="white"/>
+  <g id="A-B"><path class="edge" d="M205 44 Q119 80 73 169"/><text class="edge-label" x="126" y="93">1</text></g>
+  <g id="B-A"><path class="edge" d="M89 184 Q175 143 219 66"/><text class="edge-label" x="166" y="138">2</text></g>
+  <g id="A-C"><path class="edge" d="M255 44 Q341 80 387 169"/><text class="edge-label" x="334" y="93">3</text></g>
+  <g id="C-A"><path class="edge" d="M371 184 Q285 143 241 66"/><text class="edge-label" x="294" y="138">9</text></g>
+  <g id="B-C"><path class="edge" d="M91 190 Q230 164 369 190"/><text class="edge-label" x="230" y="177">2</text></g>
+  <g id="C-B"><path class="edge" d="M370 208 Q230 248 90 208"/><text class="edge-label" x="230" y="228">1</text></g>
+  <circle cx="230" cy="40" r="23"/><text x="230" y="40">A</text>
+  <circle cx="65" cy="195" r="23"/><text x="65" y="195">B</text>
+  <circle cx="395" cy="195" r="23"/><text x="395" y="195">C</text>
+</svg>

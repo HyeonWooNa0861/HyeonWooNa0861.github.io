@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="320" viewBox="0 0 720 320" role="img" aria-labelledby="t d">
+  <title id="t">Parent forest for find</title><desc id="d">3 points to 2, 2 points to root 1, and 4 is a separate root.</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1e63b6"/></marker><style>.e{stroke:#1e63b6;stroke-width:4;marker-end:url(#a)}.n{fill:#eef5ff;stroke:#1e63b6;stroke-width:4}.r{fill:#fff0c9}.x{font:700 28px system-ui;fill:#172033;text-anchor:middle;dominant-baseline:central}</style></defs>
+  <path class="e" d="M335 230L335 195"/><path class="e" d="M335 115L335 88"/><circle class="n r" cx="335" cy="45" r="36"/><text class="x" x="335" y="45">1</text><circle class="n" cx="335" cy="155" r="36"/><text class="x" x="335" y="155">2</text><circle class="n" cx="335" cy="270" r="36"/><text class="x" x="335" y="270">3</text><circle class="n r" cx="560" cy="155" r="36"/><text class="x" x="560" y="155">4</text>
+</svg>

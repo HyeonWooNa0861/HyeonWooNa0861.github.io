@@ -19,6 +19,10 @@ quiz_questions:
     explanation: "인접 행렬은 A[u][v] 한 칸으로 직접 간선을 O(1)에 확인합니다. 정점 수가 작고 조회가 매우 잦다는 조건이 O(|V|^2) 공간 비용을 감수할 이유입니다."
   - topic: "그래프 표현"
     prompt: "방향 간선이 A→B, A→C, C→A, C→D, D→B, D→E인 그래프를 인접 리스트로 저장합니다. 간선 하나를 출발 정점의 리스트에 한 번만 기록할 때, 전체 이웃 항목 수를 쓰세요."
+    input_figure:
+      src: "/assets/images/study/algorithms/supplementary/q2-adjacency-list-directed.svg"
+      alt: "방향 간선 A→B, A→C, C→A, C→D, D→B, D→E를 가진 다섯 정점 그래프입니다."
+      caption: "화살표 하나가 출발 정점의 인접 리스트 항목 하나에 대응합니다."
     answer: 6
     tolerance: 0.001
     unit: "개"
@@ -26,6 +30,10 @@ quiz_questions:
     explanation: "방향 간선은 출발 정점의 리스트에만 기록합니다. 주어진 간선이 6개이므로 이웃 항목도 6개입니다. 무방향 간선처럼 양쪽 리스트에 두 번 기록하지 않습니다."
   - topic: "DFS 그래프 순회"
     prompt: "무방향 그래프의 간선은 A–B, B–C, C–A입니다. 재귀 DFS 코드가 방문 표시를 함수의 마지막 줄에 남겨 둔 채 A에서 시작합니다. 이미 방문 표시가 있는 이웃만 건너뛴다면, 무엇을 고쳐야 재귀 호출이 끝날까요?"
+    input_figure:
+      src: "/assets/images/study/algorithms/supplementary/q2-dfs-cycle.svg"
+      alt: "A, B, C가 무방향 간선 A–B, B–C, C–A로 연결된 삼각형 그래프입니다."
+      caption: "A에서 B로 이동한 직후, B가 A를 다시 확인하는 순간을 생각하세요."
     choices:
       - "같은 간선을 양쪽 인접 리스트에 두 번씩 넣습니다."
       - "정점 이름을 역순으로 정렬해 이웃을 방문합니다."
@@ -40,10 +48,18 @@ quiz_questions:
     explanation: "예를 들어 A에서 B로 간 직후 B가 A를 다시 보면, 기존 코드에서는 A가 아직 미방문입니다. A에 들어오는 순간 표시하면 B는 A를 건너뛰고 다음 이웃을 살필 수 있습니다."
   - topic: "DFS 그래프 순회"
     prompt: "무방향 그래프의 간선이 S-A, A-B, B-T, S-C, C-T이고 이웃을 알파벳순으로 방문합니다. S에서 재귀 DFS가 T를 처음 찾는 경로를 추적하고, 이 결과만으로 최단 경로라고 결론내릴 수 없는 이유를 설명하세요."
+    input_figure:
+      src: "/assets/images/study/algorithms/supplementary/q2-dfs-shortest-counterexample.svg"
+      alt: "무방향 간선 S–A, A–B, B–T가 위쪽 갈래를 이루고, S–C, C–T가 아래쪽 갈래를 이루는 그래프입니다."
+      caption: "두 갈래를 따라 S에서 T까지 사용하는 간선 수를 각각 기록하세요."
     sample: "DFS는 S-A-B-T 순서로 T를 처음 찾아 간선 3개의 경로를 얻습니다. 하지만 아직 방문하지 않은 C를 거치면 S-C-T로 간선 2개에 도달합니다. DFS는 한 갈래를 깊게 탐색하므로 처음 발견한 경로가 최소 간선 수 경로라는 보장이 없습니다."
     explanation: "채점 기준: 알파벳순 DFS 경로 S-A-B-T, 더 짧은 반례 S-C-T, DFS의 첫 발견이 최단 경로를 보장하지 않는다는 결론을 모두 포함해야 합니다."
   - topic: "BFS"
     prompt: "방향 간선이 S→A, S→B, A→C, A→D, B→C, B→E입니다. 이웃을 알파벳순으로 queue에 넣고 S에서 BFS를 할 때, 네 번째로 dequeue되는 정점은 무엇입니까?"
+    input_figure:
+      src: "/assets/images/study/algorithms/supplementary/q2-bfs-order.svg"
+      alt: "S에서 A와 B로, A에서 C와 D로, B에서 C와 E로 향하는 방향 그래프입니다."
+      caption: "각 정점의 이웃은 알파벳순으로 queue에 넣으며, 이미 발견한 정점은 다시 넣지 않습니다."
     choices:
       - "B"
       - "C"
@@ -58,6 +74,10 @@ quiz_questions:
     explanation: "Dequeue 순서는 S, A, B, C, D, E입니다. B에서 C를 다시 만나도 이미 발견한 정점이므로 queue에 중복으로 넣지 않습니다."
   - topic: "BFS"
     prompt: "방향 간선이 S→A, S→B, S→C, A→D, A→E, B→F, C→G입니다. 이웃을 알파벳순으로 넣고, 정점을 dequeue한 직후 미방문 이웃을 enqueue합니다. S에서 BFS하는 동안 queue에 들어 있는 정점 수의 최댓값을 쓰세요."
+    input_figure:
+      src: "/assets/images/study/algorithms/supplementary/q2-bfs-queue.svg"
+      alt: "S에서 A, B, C로 향하고, A에서 D와 E, B에서 F, C에서 G로 향하는 두 단계 방향 트리입니다."
+      caption: "정점 하나를 꺼낸 뒤 그 정점의 자식을 넣을 때마다 queue 크기를 기록하세요."
     answer: 4
     tolerance: 0.001
     unit: "개"
@@ -65,6 +85,10 @@ quiz_questions:
     explanation: "S 처리 뒤 queue는 [A,B,C]입니다. A 처리 뒤 [B,C,D,E]가 되어 크기 4이고, B와 C를 처리한 뒤에도 최대 크기는 4입니다. 이후에는 줄어듭니다."
   - topic: "BFS와 Dijkstra 선택"
     prompt: "비음수 가중치 간선이 S→T=9, S→A=2, A→T=2입니다. S에서 T까지 최소 비용을 구할 때 가장 알맞은 방법은 무엇입니까?"
+    input_figure:
+      src: "/assets/images/study/algorithms/supplementary/q2-bfs-dijkstra-choice.svg"
+      alt: "S에서 T로 직접 가는 비용 9의 간선과, S에서 A로 비용 2, A에서 T로 비용 2인 우회 경로가 있는 방향 그래프입니다."
+      caption: "간선 수와 누적 비용을 따로 비교하세요."
     choices:
       - "Dijkstra로 누적 가중치를 비교합니다."
       - "BFS로 간선 하나인 S→T를 확정합니다."
@@ -90,6 +114,10 @@ quiz_questions:
     explanation: "union(1,3)과 union(5,4)는 두 원소의 root가 이미 같아 집합 수를 줄이지 않습니다. 나머지 6회는 서로 다른 root를 합칩니다."
   - topic: "Union-Find"
     prompt: "Parent 배열 일부가 parent[1]=1, parent[2]=1, parent[3]=2, parent[4]=4입니다. parent[2]와 parent[3]의 직접 비교가 같은 집합 판정에 실패하는 과정을 find 결과와 함께 설명하세요."
+    input_figure:
+      src: "/assets/images/study/algorithms/supplementary/q2-parent-find.svg"
+      alt: "Parent forest에서 3은 2를, 2는 root 1을 가리키며, 4는 자신을 가리키는 별도 root입니다."
+      caption: "직접 parent 값과 화살표를 끝까지 따라간 root를 구분하세요."
     sample: "parent[2]=1이고 parent[3]=2라서 직접 parent 값은 다릅니다. 하지만 find(2)는 root 1을 반환하고, find(3)도 3→2→1을 따라 root 1을 반환합니다. 따라서 두 원소는 같은 집합이며 소속 판정에는 parent 값이 아니라 find 결과를 비교해야 합니다."
     explanation: "채점 기준: 서로 다른 직접 parent 값, 두 find가 모두 root 1을 반환하는 추적, find(2)==find(3)으로 판정해야 한다는 결론을 포함해야 합니다."
   - topic: "Union by Rank"
@@ -114,6 +142,10 @@ quiz_questions:
     explanation: "Singleton 쌍을 합치면 root 1, 3, 5, 7의 rank가 1이 됩니다. 같은 rank끼리 다시 합쳐 root 1과 5의 rank가 2가 되고, 마지막 두 rank 2 트리를 합치면 root 1의 rank가 3이 됩니다."
   - topic: "Path Compression"
     prompt: "Parent가 1→1, 4→1, 7→4, 9→7, 6→4인 forest에서 전체 path compression을 적용한 find(9)를 한 번 수행합니다. Parent 값이 실제로 바뀌는 정점 수를 쓰세요."
+    input_figure:
+      src: "/assets/images/study/algorithms/supplementary/q2-path-compression-one.svg"
+      alt: "Parent forest에서 9가 7, 7이 4, 4가 root 1을 가리키며, 별도 가지의 6도 4를 가리킵니다."
+      caption: "find(9)가 실제로 지나가는 경로와 지나가지 않는 가지를 구분하세요."
     answer: 2
     tolerance: 0.001
     unit: "개"
@@ -121,10 +153,18 @@ quiz_questions:
     explanation: "Find 경로는 9→7→4→1입니다. 9와 7의 parent가 1로 바뀌고, 4는 이미 1을 가리킵니다. 경로에 없던 6의 parent는 4로 유지되므로 변경 정점은 2개입니다."
   - topic: "Path Compression"
     prompt: "Parent 경로가 8→5→2→1이고 1이 root이며, 별도 정점 7은 5를 가리킵니다. find(8)에 전체 path compression을 적용한 뒤 어떤 parent가 바뀌는지, find(7)에 아직 남는 경로, 집합 소속이 변하지 않는 이유를 설명하세요."
+    input_figure:
+      src: "/assets/images/study/algorithms/supplementary/q2-path-compression-branch.svg"
+      alt: "Parent forest에서 8은 5, 5는 2, 2는 root 1을 가리키고, 별도 가지 7은 5를 가리킵니다."
+      caption: "find(8)이 방문하는 경로만 표시해 보고, 정점 7의 parent는 따로 추적하세요."
     sample: "find(8)은 8→5→2→1을 지나므로 parent[8]과 parent[5]가 1로 바뀝니다. parent[2]는 이미 1이라 그대로이고, 방문하지 않은 parent[7]은 5로 남습니다. 따라서 다음 find(7)은 7→5→1을 따릅니다. Path compression은 기존 root로 가는 경로만 줄이며 다른 root와 union하지 않으므로 집합 소속은 바뀌지 않습니다."
     explanation: "채점 기준: 바뀌는 parent[8]·parent[5], 유지되는 parent[2]·parent[7], find(7)의 7→5→1 추적, path compression이 union을 하지 않는다는 설명을 모두 포함해야 합니다."
   - topic: "Minimum Spanning Tree"
     prompt: "정점 A, B, C, D가 있는 무방향 그래프의 간선이 AB=1, AC=2, BC=3뿐이고 D는 고립되어 있습니다. 이 그래프에 대한 설명으로 옳은 것은 무엇입니까?"
+    input_figure:
+      src: "/assets/images/study/algorithms/supplementary/q2-mst-disconnected.svg"
+      alt: "A, B, C는 가중치 AB=1, AC=2, BC=3인 삼각형을 이루고, D는 연결된 간선이 없는 고립 정점입니다."
+      caption: "모든 정점을 하나의 tree로 연결할 수 있는지 먼저 확인하세요."
     choices:
       - "AB와 AC를 고르면 네 정점의 MST가 됩니다."
       - "BC 하나만 고르면 MST가 됩니다."
@@ -161,6 +201,10 @@ quiz_questions:
     explanation: "AB와 AC를 선택하면 A, B, C가 한 집합이 됩니다. BC는 cycle을 만들어 제외하고, 다음 BD가 D를 연결해 MST를 완성합니다."
   - topic: "Kruskal"
     prompt: "정점 A, B, C, D, E의 무방향 간선은 AB=1, AC=2, BC=3, BD=3, CD=4, CE=5, DE=6입니다. 같은 가중치에서는 끝점 쌍의 알파벳순으로 검사합니다. Kruskal이 MST를 완성할 때까지 검사한 간선 수를 쓰세요."
+    input_figure:
+      src: "/assets/images/study/algorithms/supplementary/q2-kruskal-inspection.svg"
+      alt: "A, B, C, D, E의 무방향 가중 그래프로 AB=1, AC=2, BC=3, BD=3, CD=4, CE=5, DE=6입니다."
+      caption: "가중치 순서로 모든 간선을 검사하고, cycle을 만드는 간선도 검사 횟수에는 포함하세요."
     answer: 6
     tolerance: 0.001
     unit: "개"
@@ -190,6 +234,10 @@ quiz_questions:
     explanation: "평가 기준: duplicate 항목이 생기는 이유, 방문 완료 여부 또는 현재 key와의 비교로 stale 항목을 거르는 조건, stale 항목을 사용하면 MST 선택이 잘못될 수 있다는 결과를 포함해야 합니다."
   - topic: "Dijkstra"
     prompt: "방향 간선 S→A=2, S→B=5, B→A=−10이 있습니다. 표준 Dijkstra가 A를 거리 2로 먼저 확정한 상황에 대한 올바른 판단은 무엇입니까?"
+    input_figure:
+      src: "/assets/images/study/algorithms/supplementary/q2-dijkstra-negative-edge.svg"
+      alt: "방향 그래프에서 S→A 비용은 2, S→B 비용은 5, B→A 비용은 −10입니다."
+      caption: "A로 직접 가는 비용과 B를 거쳐 나중에 도착하는 비용을 비교하세요."
     choices:
       - "A의 최단 거리는 2이며 음수 간선은 결과에 영향을 주지 않습니다."
       - "실제 최단 거리는 S→B→A의 −5이며, 음수 간선 때문에 Dijkstra의 확정 논리를 사용할 수 없습니다."
@@ -264,6 +312,10 @@ quiz_questions:
     explanation: "초기 ready는 A, B, C입니다. A, B를 처리한 뒤 ready는 C, D이므로 C를 고릅니다. 이후 D, E, F 순으로 모든 선행 조건을 지킵니다."
   - topic: "Kahn 위상 정렬"
     prompt: "정점 A, B, C, D, E의 방향 간선이 A→C, B→C, C→D, C→E뿐일 때 가능한 위상 정렬의 총개수를 쓰세요. 명시되지 않은 간선은 없습니다."
+    input_figure:
+      src: "/assets/images/study/algorithms/supplementary/q2-kahn-count.svg"
+      alt: "A와 B에서 C로, C에서 D와 E로 향하는 방향 비순환 그래프입니다."
+      caption: "서로 순서 제약이 없는 정점 쌍을 단계별로 찾으세요."
     answer: 4
     tolerance: 0.001
     unit: "개"
@@ -271,6 +323,10 @@ quiz_questions:
     explanation: "A와 B는 어느 순서로든 C보다 먼저 와야 하므로 2가지입니다. C 뒤에서는 D와 E가 어느 순서로든 올 수 있어 2가지입니다. 따라서 2×2=4가지입니다."
   - topic: "DFS 위상 정렬"
     prompt: "방향 간선은 A→B, A→C, B→D, D→B입니다. DFS는 시작 정점과 각 정점의 이웃을 모두 알파벳순으로 방문하며 white-gray-black 색을 사용합니다. 위상 정렬이 불가능함을 처음 증명하는 간선은 무엇입니까?"
+    input_figure:
+      src: "/assets/images/study/algorithms/supplementary/q2-dfs-back-edge.svg"
+      alt: "A에서 B와 C로, B에서 D로, D에서 B로 향하는 방향 그래프입니다."
+      caption: "A에서 알파벳순 DFS를 시작하고 현재 재귀 경로의 gray 정점을 추적하세요."
     choices:
       - "D→B"
       - "A→B"
@@ -284,7 +340,11 @@ quiz_questions:
       - "B→D를 볼 때 D는 white이므로 정상적인 tree edge입니다."
     explanation: "A, B, D 순으로 내려가면 D의 이웃 B는 아직 현재 재귀 경로의 gray 정점입니다. D→B는 back edge이며 directed cycle B→D→B를 증명합니다."
   - topic: "DFS 위상 정렬"
-    prompt: "DAG의 방향 간선은 A→C, A→D, B→D, C→E, D→E입니다. DFS는 시작 정점과 이웃을 알파벳순으로 방문하고, 정점을 종료할 때 stack에 push합니다. 모든 DFS가 끝난 뒤 stack을 pop해서 얻는 위상 순서는 무엇입니까?"
+    prompt: "그림의 DAG에서 DFS는 시작 정점과 이웃을 알파벳순으로 방문하고, 정점을 종료할 때 stack에 push합니다. 모든 DFS가 끝난 뒤 stack을 pop해서 얻는 위상 순서는 무엇입니까?"
+    input_figure:
+      src: "/assets/images/study/algorithms/supplementary/q2-dfs-topological.svg"
+      alt: "A에서 C와 D로, B에서 D로, C와 D에서 E로 향하는 방향 비순환 그래프입니다."
+      caption: "시작 정점과 이웃은 알파벳순으로 방문합니다. 종료 순서를 기록한 뒤 역순으로 읽으세요."
     choices:
       - "A, B, C, D, E"
       - "B, A, D, C, E"
@@ -312,7 +372,11 @@ quiz_questions:
       - "A 다음 정점을 정해도 나머지 정점의 방문 순서는 여러 가지입니다. 대칭 조건은 각 순회와 정확한 역순만 한 쌍으로 묶습니다."
     explanation: "출발점을 고정하면 회전한 표현은 하나가 되고, 대칭 비용에서는 각 순회와 그 역순이 같은 후보가 됩니다. n>2에서는 역순 쌍마다 하나를 택해 (n−1)!/2개를 검사할 수 있습니다."
   - topic: "TSP 완전탐색"
-    prompt: "방향이 있는 세 도시의 이동 비용은 A→B=1, B→C=2, C→A=9, A→C=3, C→B=1, B→A=2입니다. A를 출발점으로 두 방문 순서를 모두 검사하세요. A로 돌아오는 간선까지 포함한 최소 순회 비용은 얼마입니까?"
+    prompt: "그림에서 A를 출발해 B와 C를 한 번씩 방문한 뒤 A로 돌아옵니다. B를 먼저 가는 경우와 C를 먼저 가는 경우를 비교하면, 최소 순회 비용은 얼마입니까?"
+    input_figure:
+      src: "/assets/images/study/algorithms/supplementary/final-quiz-tsp-three-cities.svg"
+      alt: "A에서 B로는 1, B에서 A로는 2입니다. A에서 C로는 3, C에서 A로는 9입니다. B에서 C로는 2, C에서 B로는 1입니다."
+      caption: "화살표 위의 숫자는 그 방향의 이동 비용입니다. 반대편으로 돌아올 때는 반대 방향 화살표를 읽습니다."
     answer: 6
     tolerance: 0.001
     response_label: "최소 순회 비용"

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="300" viewBox="0 0 700 300" role="img" aria-labelledby="t d">
+  <title id="t">Directed adjacency matrix input</title><desc id="d">The matrix entry at row 2 column 5 is one, while row 5 column 2 is zero.</desc>
+  <style>.b{fill:#eef5ff;stroke:#1e63b6;stroke-width:3}.h{fill:#dcecff}.x{font:700 28px system-ui,sans-serif;fill:#172033;text-anchor:middle;dominant-baseline:central}.l{font:600 24px system-ui,sans-serif;fill:#172033;text-anchor:middle;dominant-baseline:central}</style>
+  <text class="l" x="370" y="32">destination column</text><text class="l" x="83" y="160" transform="rotate(-90 83 160)">source row</text>
+  <rect class="h" x="190" y="60" width="150" height="55"/><rect class="h" x="340" y="60" width="150" height="55"/><text class="x" x="265" y="88">2</text><text class="x" x="415" y="88">5</text>
+  <rect class="h" x="120" y="115" width="70" height="70"/><rect class="h" x="120" y="185" width="70" height="70"/><text class="x" x="155" y="150">2</text><text class="x" x="155" y="220">5</text>
+  <rect class="b" x="190" y="115" width="150" height="70"/><rect class="b" x="340" y="115" width="150" height="70"/><rect class="b" x="190" y="185" width="150" height="70"/><rect class="b" x="340" y="185" width="150" height="70"/>
+  <text class="x" x="265" y="150">—</text><text class="x" x="415" y="150">1</text><text class="x" x="265" y="220">0</text><text class="x" x="415" y="220">—</text>
+</svg>

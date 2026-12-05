@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360" role="img" aria-labelledby="t d">
+  <title id="t">Undirected three-vertex cycle</title><desc id="d">A, B, and C form a triangle with undirected edges A-B, B-C, and C-A.</desc>
+  <style>.e{stroke:#1e63b6;stroke-width:5}.n{fill:#eef5ff;stroke:#1e63b6;stroke-width:4}.x{font:700 30px system-ui;fill:#172033;text-anchor:middle;dominant-baseline:central}</style>
+  <path class="e" d="M360 70L180 280M360 70L540 280M180 280L540 280"/><circle class="n" cx="360" cy="70" r="38"/><text class="x" x="360" y="70">A</text><circle class="n" cx="180" cy="280" r="38"/><text class="x" x="180" y="280">B</text><circle class="n" cx="540" cy="280" r="38"/><text class="x" x="540" y="280">C</text>
+</svg>

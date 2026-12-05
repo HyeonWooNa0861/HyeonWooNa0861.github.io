@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360" role="img" aria-labelledby="t d">
+  <title id="t">Two routes from S to T</title><desc id="d">The upper route is S-A-B-T and the lower route is S-C-T. All edges are undirected.</desc>
+  <style>.e{stroke:#1e63b6;stroke-width:5}.n{fill:#eef5ff;stroke:#1e63b6;stroke-width:4}.x{font:700 28px system-ui;fill:#172033;text-anchor:middle;dominant-baseline:central}</style>
+  <path class="e" d="M110 180L275 80L445 80L610 180M110 180L360 280L610 180"/><g><circle class="n" cx="90" cy="180" r="36"/><text class="x" x="90" y="180">S</text><circle class="n" cx="285" cy="75" r="36"/><text class="x" x="285" y="75">A</text><circle class="n" cx="435" cy="75" r="36"/><text class="x" x="435" y="75">B</text><circle class="n" cx="360" cy="285" r="36"/><text class="x" x="360" y="285">C</text><circle class="n" cx="630" cy="180" r="36"/><text class="x" x="630" y="180">T</text></g>
+</svg>
