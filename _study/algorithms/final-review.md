@@ -214,12 +214,12 @@ Hamiltonian Cycle을 TSP 결정 문제로 바꿀 때 원래 간선 비용을 1, 
 
 ## Source Materials
 
-- Lecture 12: [Graph Basics study note]({{ "/study/algorithms/lecture-12-graph-basics/" | relative_url }}) · [published lecture PDF]({{ "/assets/pdfs/study/algorithms/lecture-12-graph-basics.pdf" | relative_url }})
-- Lecture 13: [Disjoint Sets study note]({{ "/study/algorithms/lecture-13-disjoint-sets/" | relative_url }}) · [published lecture PDF]({{ "/assets/pdfs/study/algorithms/lecture-13-disjoint-sets.pdf" | relative_url }})
+- Lecture 12: [Lecture PDF](/assets/pdfs/study/algorithms/lecture-12-graph-basics.pdf) · [Graph Basics study note]({{ "/study/algorithms/lecture-12-graph-basics/" | relative_url }})
+- Lecture 13: [Lecture PDF](/assets/pdfs/study/algorithms/lecture-13-disjoint-sets.pdf) · [Disjoint Sets study note]({{ "/study/algorithms/lecture-13-disjoint-sets/" | relative_url }})
 - Lecture 14: [Lecture PDF](/assets/pdfs/study/algorithms/lecture-14-minimum-spanning-tree.pdf) · [Minimum Spanning Tree study note]({{ "/study/algorithms/lecture-14-minimum-spanning-tree/" | relative_url }})
 - Lecture 15: [Lecture PDF](/assets/pdfs/study/algorithms/lecture-15-single-source-shortest-path.pdf) · [Single-Source Shortest Path study note]({{ "/study/algorithms/lecture-15-single-source-shortest-path/" | relative_url }})
-- Lecture 16: [Topological Sorting study note]({{ "/study/algorithms/lecture-16-topological-sorting/" | relative_url }}) · [published lecture PDF]({{ "/assets/pdfs/study/algorithms/lecture-16-topological-sorting.pdf" | relative_url }})
-- Lecture 17: [Traveling Salesman Problem study note]({{ "/study/algorithms/lecture-17-traveling-salesman-problem/" | relative_url }}) · [published lecture PDF]({{ "/assets/pdfs/study/algorithms/lecture-17-traveling-salesman-problem.pdf" | relative_url }})
+- Lecture 16: [Lecture PDF](/assets/pdfs/study/algorithms/lecture-16-topological-sorting.pdf) · [Topological Sorting study note]({{ "/study/algorithms/lecture-16-topological-sorting/" | relative_url }})
+- Lecture 17: [Lecture PDF](/assets/pdfs/study/algorithms/lecture-17-traveling-salesman-problem.pdf) · [Traveling Salesman Problem study note]({{ "/study/algorithms/lecture-17-traveling-salesman-problem/" | relative_url }})
 - Lecture 18: [Lecture PDF](/assets/pdfs/study/algorithms/lecture-18-string-matching-01.pdf) · [String Matching I study note]({{ "/study/algorithms/lecture-18-string-matching-01/" | relative_url }})
 - Lecture 19: [Lecture PDF](/assets/pdfs/study/algorithms/lecture-19-string-matching-02.pdf) · [String Matching II study note]({{ "/study/algorithms/lecture-19-string-matching-02/" | relative_url }})
-- Lecture 20: [NP-Completeness (PDF)](/assets/pdfs/study/algorithms/lecture-20-np-completeness.pdf)
+- Lecture 20: [Lecture PDF](/assets/pdfs/study/algorithms/lecture-20-np-completeness.pdf) · NP-Completeness

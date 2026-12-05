@@ -202,15 +202,13 @@ MVDR의 목표 보존 조건 **wᴴa = 1**에서 a는 목표음의 채널별 응
 
 ## Source Materials
 
-| 회차 | 강의 글 또는 복습 주제 | 원자료 |
-| --- | --- | --- |
-| 6강 | [단일 채널 마스킹과 복원](/study/speech-and-audio-recognition/lecture-06-source-separation/) | [슬라이드 PDF](/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-06.pdf) |
-| 7강 | [여러 화자의 분리와 PIT](/study/speech-and-audio-recognition/lecture-07-source-separation-2/) | [슬라이드 PDF](/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-07-v2.pdf) |
-| 8-1강 | [마이크 배열과 지연 정렬](/study/speech-and-audio-recognition/lecture-08-multichannel-source-separation-01/) | [슬라이드 PDF](/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-08-1.pdf) |
-| 8-2강 | [빔 패턴과 MVDR](/study/speech-and-audio-recognition/lecture-08-multichannel-source-separation-02/) | [슬라이드 PDF](/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-08-2.pdf) |
-| 9-1강 | [공간 공분산과 필터](/study/speech-and-audio-recognition/lecture-09-multichannel-source-separation-01/) | [슬라이드 PDF](/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-09-1.pdf) |
-| 9-2강 | [신경망을 이용한 다채널 분리](/study/speech-and-audio-recognition/lecture-09-multichannel-source-separation-02/) | [슬라이드 PDF](/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-09-2.pdf) |
-| 9강 실습 | [MVDR 필터를 적용하고 결과 듣기](/study/speech-and-audio-recognition/lecture-09-mvdr-lab/) | [실습 안내서 PDF](/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-09-mvdr-lab-guide.pdf) |
-| 10강 | [음원 위치 추정](/study/speech-and-audio-recognition/lecture-10-sound-source-localization/) | [슬라이드 PDF](/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-10-sound-source-localization.pdf) |
-| 11강 · 12월 1일 | 파동 방정식과 FDTD | [공통 슬라이드 PDF 2–33쪽](/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-11-sound-propagation-and-synthesis.pdf#page=2) |
-| 11강 · 12월 3일 | [기하음향·RIR·감쇠 지표](/study/speech-and-audio-recognition/2026-12-03-room-impulse-response/) | [공통 슬라이드 PDF 25–73쪽](/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-11-sound-propagation-and-synthesis.pdf#page=25) |
+- Lecture 6: [Lecture PDF](/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-06.pdf) · [Single-Channel Masking and Reconstruction study note](/study/speech-and-audio-recognition/lecture-06-source-separation/)
+- Lecture 7: [Lecture PDF](/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-07-v2.pdf) · [Multi-Speaker Separation and PIT study note](/study/speech-and-audio-recognition/lecture-07-source-separation-2/)
+- Lecture 8-1: [Lecture PDF](/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-08-1.pdf) · [Microphone Arrays and Delay Alignment study note](/study/speech-and-audio-recognition/lecture-08-multichannel-source-separation-01/)
+- Lecture 8-2: [Lecture PDF](/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-08-2.pdf) · [Beam Patterns and MVDR study note](/study/speech-and-audio-recognition/lecture-08-multichannel-source-separation-02/)
+- Lecture 9-1: [Lecture PDF](/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-09-1.pdf) · [Spatial Covariance and Filtering study note](/study/speech-and-audio-recognition/lecture-09-multichannel-source-separation-01/)
+- Lecture 9-2: [Lecture PDF](/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-09-2.pdf) · [Neural Multichannel Separation study note](/study/speech-and-audio-recognition/lecture-09-multichannel-source-separation-02/)
+- Lecture 9 Lab: [Lab Guide PDF](/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-09-mvdr-lab-guide.pdf) · [MVDR Lab study note](/study/speech-and-audio-recognition/lecture-09-mvdr-lab/)
+- Lecture 10: [Lecture PDF](/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-10-sound-source-localization.pdf) · [Sound Source Localization study note](/study/speech-and-audio-recognition/lecture-10-sound-source-localization/)
+- Lecture 11 (Dec 1): [Lecture PDF](/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-11-sound-propagation-and-synthesis.pdf#page=2) (pp. 2–33) · Wave Equation and FDTD
+- Lecture 11 (Dec 3): [Lecture PDF](/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-11-sound-propagation-and-synthesis.pdf#page=25) (pp. 25–73) · [Geometric Acoustics and Room Impulse Response study note](/study/speech-and-audio-recognition/2026-12-03-room-impulse-response/)

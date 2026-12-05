@@ -273,18 +273,16 @@ Epona의 공개 원본 개요는 <a href="https://arxiv.org/abs/2506.24113" targ
 
 기말 복습 범위는 **Lecture 12 Object Tracking I부터 Lecture 21 Simulation까지**입니다.
 
-| 회차 | 주제 | 열 수 있는 자료 |
-|---:|---|---|
-| 12 | Object Tracking I | [Lecture PDF](/assets/pdfs/study/autonomous-driving/lecture-12-object-tracking-01.pdf) · [Published study note](/study/autonomous-driving/lecture-12-object-tracking-01/) |
-| 13 | Object Tracking II | [Lecture PDF](/assets/pdfs/study/autonomous-driving/lecture-13-object-tracking-02.pdf) · [Published study note](/study/autonomous-driving/lecture-13-object-tracking-02/) |
-| 14 | Prediction I | [Lecture PDF](/assets/pdfs/study/autonomous-driving/lecture-14-prediction-01.pdf) · [Published study note](/study/autonomous-driving/lecture-14-prediction-01/) |
-| 15 | Prediction II | [Lecture PDF](/assets/pdfs/study/autonomous-driving/lecture-15-prediction-02.pdf) |
-| 16 | Prediction III | [Lecture PDF](/assets/pdfs/study/autonomous-driving/lecture-16-prediction-03.pdf) · [Published study note](/study/autonomous-driving/lecture-16-prediction-03/) |
-| 17 | Planning and Control I | [Lecture PDF](/assets/pdfs/study/autonomous-driving/lecture-17-planning-control-01.pdf) · [Published study note](/study/autonomous-driving/lecture-17-planning-control-01/) |
-| 18 | Planning and Control II | [Lecture PDF](/assets/pdfs/study/autonomous-driving/lecture-18-planning-control-02.pdf) · [Published study note](/study/autonomous-driving/lecture-18-planning-control-02/) |
-| 19 | Planning and Control III | [Lecture PDF](/assets/pdfs/study/autonomous-driving/lecture-19-planning-control-03.pdf) · [Published study note](/study/autonomous-driving/lecture-19-planning-control-03/) |
-| 20 | Planning and Control IV | [Lecture PDF](/assets/pdfs/study/autonomous-driving/lecture-20-planning-control-04.pdf) · [Published study note](/study/autonomous-driving/lecture-20-planning-control-04/) |
-| 21 | Simulation | [Lecture PDF](/assets/pdfs/study/autonomous-driving/lecture-21-simulation.pdf) |
+- Lecture 12: [Lecture PDF](/assets/pdfs/study/autonomous-driving/lecture-12-object-tracking-01.pdf) · [Object Tracking I study note](/study/autonomous-driving/lecture-12-object-tracking-01/)
+- Lecture 13: [Lecture PDF](/assets/pdfs/study/autonomous-driving/lecture-13-object-tracking-02.pdf) · [Object Tracking II study note](/study/autonomous-driving/lecture-13-object-tracking-02/)
+- Lecture 14: [Lecture PDF](/assets/pdfs/study/autonomous-driving/lecture-14-prediction-01.pdf) · [Prediction I study note](/study/autonomous-driving/lecture-14-prediction-01/)
+- Lecture 15: [Lecture PDF](/assets/pdfs/study/autonomous-driving/lecture-15-prediction-02.pdf) · Prediction II
+- Lecture 16: [Lecture PDF](/assets/pdfs/study/autonomous-driving/lecture-16-prediction-03.pdf) · [Prediction III study note](/study/autonomous-driving/lecture-16-prediction-03/)
+- Lecture 17: [Lecture PDF](/assets/pdfs/study/autonomous-driving/lecture-17-planning-control-01.pdf) · [Planning and Control I study note](/study/autonomous-driving/lecture-17-planning-control-01/)
+- Lecture 18: [Lecture PDF](/assets/pdfs/study/autonomous-driving/lecture-18-planning-control-02.pdf) · [Planning and Control II study note](/study/autonomous-driving/lecture-18-planning-control-02/)
+- Lecture 19: [Lecture PDF](/assets/pdfs/study/autonomous-driving/lecture-19-planning-control-03.pdf) · [Planning and Control III study note](/study/autonomous-driving/lecture-19-planning-control-03/)
+- Lecture 20: [Lecture PDF](/assets/pdfs/study/autonomous-driving/lecture-20-planning-control-04.pdf) · [Planning and Control IV study note](/study/autonomous-driving/lecture-20-planning-control-04/)
+- Lecture 21: [Lecture PDF](/assets/pdfs/study/autonomous-driving/lecture-21-simulation.pdf) · Simulation
 
 ### Lab and assignment connection
 
