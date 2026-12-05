@@ -1,7 +1,7 @@
 ---
 layout: default
 date: 2026-12-01 22:59:01 +0900
-last_modified_at: 2026-12-05 17:42:10 +0900
+last_modified_at: 2026-12-05 20:51:08 +0900
 title: "Algorithms: Final Review"
 course: "Algorithms"
 topic: "Comprehensive Review from Graph Basics through NP-Completeness"
@@ -23,7 +23,8 @@ keywords:
 
 > **핵심:** 입력의 방향·가중치·cycle 여부를 확인합니다. 원하는 출력이 연결, 최단 거리, 순서, 순회, 문자열 위치, 난이도 분류 중 무엇인지 정합니다. 알고리즘을 고른 뒤에는 성립 조건과 실패 조건도 함께 설명합니다.
 
-[객관식과 서술형으로 구성한 Algorithms Final Quiz 풀기]({{ "/study/algorithms/final-quiz/" | relative_url }}){: .button-link }
+[Final Quiz · Set 1]({{ "/study/algorithms/final-quiz/" | relative_url }}){: .button-link }
+[Final Quiz · Set 2]({{ "/study/algorithms/final-quiz-2/" | relative_url }}){: .button-link }
 
 ## 범위와 자료 확인
 
@@ -329,7 +330,7 @@ Hamiltonian Cycle을 TSP 결정 문제로 바꿀 때 원래 간선 비용을 1, 
 
 </details>
 
-[Algorithms Final Quiz에서 직접 답하기]({{ "/study/algorithms/final-quiz/" | relative_url }})
+[Practice Set 1]({{ "/study/algorithms/final-quiz/" | relative_url }}) · [Practice Set 2]({{ "/study/algorithms/final-quiz-2/" | relative_url }})
 
 ## Source Materials
 

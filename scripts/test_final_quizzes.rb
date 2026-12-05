@@ -35,10 +35,11 @@ class FinalQuizzesTest < Minitest::Test
   def test_final_review_is_the_only_study_note_linking_each_quiz
     site = self.class.site
     notes = site.collections.fetch("study").docs
-    %w[algorithms autonomous-driving speech-and-audio-recognition].each do |course|
+    [%w[algorithms final-quiz], %w[algorithms final-quiz-2], %w[autonomous-driving final-quiz],
+     %w[speech-and-audio-recognition final-quiz]].each do |course, slug|
       base = "/study/#{course}/"
       review = base + "final-review/"
-      quiz = base + "final-quiz/"
+      quiz = base + slug + "/"
       page = site.pages.find { |p| p.url == quiz }
       refute_nil page, quiz
       html = Nokogiri::HTML(page.output)
@@ -125,5 +126,14 @@ class FinalQuizzesTest < Minitest::Test
         assert_operator questions.count { |q| q.key?("answer") }, :>=, 5, "Preserve calculation practice"
       end
     end
+  end
+
+  def test_second_algorithm_set_practises_the_same_topics_with_new_questions
+    first, second = %w[final-quiz final-quiz-2].map do |slug|
+      self.class.site.pages.find { |page| page.url == "/study/algorithms/#{slug}/" }.data.fetch("quiz_questions")
+    end
+    assert_equal first.map { |q| q.fetch("topic") }.uniq.sort, second.map { |q| q.fetch("topic") }.uniq.sort
+    assert_empty first.map { |q| q.fetch("prompt").strip } & second.map { |q| q.fetch("prompt").strip }
+    assert second.any? { |q| q.key?("answer") }, "Set 2 must include numeric responses as well"
   end
 end
