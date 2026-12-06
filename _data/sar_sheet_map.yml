@@ -1,0 +1,93 @@
+header:
+  eyebrow: 화살표를 따라 고르는 화면용 개념 지도
+  title: 관측에서 목표 출력까지
+  intro: 기술 이름부터 외우지 않고, 입력에서 무엇을 알아내거나 남길지 먼저 고릅니다.
+
+input:
+  label: 입력
+  title: 마이크가 받은 혼합 신호
+  body: '\(x_m(t)\)에는 음성, 잡음, 반사음이 함께 들어옵니다.'
+  warning_title: 마이크 수 ≠ 화자 수
+  warning_body: 마이크 1개에도 여러 화자가 들어올 수 있고, 마이크 여러 개가 화자 1명을 들을 수도 있습니다.
+
+goals:
+  label: 선택 1
+  title: 무엇을 출력해야 하나요?
+  items:
+    - label: 한 신호를 깨끗하게
+      title: 잡음 제거·음질 향상
+      body: 목표 음성은 남기고 잡음과 간섭을 줄입니다.
+      detail_label: '대표 상황:'
+      detail: 마이크 1개에 목표 음성과 잡음
+    - label: 화자별 신호가 필요
+      title: 음원 분리
+      body: 섞여 들어온 여러 화자를 각각의 출력으로 나눕니다.
+      detail_label: '대표 상황:'
+      detail: 마이크 수와 무관하게 화자 여러 명
+    - label: 위치가 필요
+      title: 음원 방향 찾기
+      body: 마이크 사이의 도착 시간·위상·공간 스펙트럼으로 DoA를 추정합니다.
+      methods:
+        - name: SRP
+          body: 지연을 가정해 합친 에너지가 큰 방향
+        - name: MUSIC
+          body: 후보 조향 벡터가 잡음 부분공간에 가장 적게 투영되는 방향이며, 점수 높이는 음원 전력이 아님
+
+microphones:
+  label: 선택 2
+  title: 마이크가 여러 개인가요?
+  single_label: '1개:'
+  single: 시간·주파수 특징으로 향상·분리합니다.
+  multiple_label: '여러 개:'
+  multiple: 마이크마다 다른 도착 시각·위상·크기를 아래처럼 이용합니다.
+
+beamformers:
+  - label: 지연을 맞춰 더하기
+    title: DAS
+    body: 목표 방향의 신호를 정렬한 뒤 합칩니다.
+    output: '출력: 목표 방향이 강조된 한 채널'
+  - label: 왜곡 없이 간섭 최소화
+    title: MVDR
+    body: 목표 방향 응답은 유지하면서 출력 전력을 최소화합니다.
+    output: '출력: 목표 보존과 방향성 잡음 억제'
+  - label: 전체 오차 최소화
+    title: MWF
+    body: 기준 마이크의 목표 신호와 필터 출력 사이의 평균제곱오차를 줄입니다.
+    output: '출력: 목표 이득을 1로 고정하지 않고 잡음 억제와 목표 왜곡을 함께 조절한 한 채널'
+
+weights:
+  label: 선택 3
+  title: 여기서 “가중치”는 어디에 곱하나요?
+  items:
+    - label: 시간·주파수 칸
+      title: 마스크를 혼합 신호에 직접 곱하기
+      formula: '\(\hat{S}(t,f)=M(t,f)X(t,f)\)'
+      output: '출력: 선택된 시간·주파수 성분'
+    - label: 프레임 외적
+      title: 공간 공분산을 추정할 때 가중하기
+      formula: '\(\widehat{\mathbf{R}}(f)=\frac{\sum_t M(t,f)\mathbf{x}(t,f)\mathbf{x}^{H}(t,f)}{\sum_t M(t,f)}\)'
+      output: '출력: 마스크 합이 양수일 때 정규화한 필터용 통계량이며, 아직 오디오가 아닙니다.'
+    - label: 마이크별 필터
+      title: 채널마다 복소 필터를 곱해 합하기
+      formula: '\(Y(t,f)=\mathbf{w}^{H}(f)\mathbf{x}(t,f)\)'
+      output: '출력: 공간적으로 결합된 한 채널'
+
+relation:
+  title: 방향과 방 전달은 다르지만 연결됩니다
+  direction:
+    label: 어디에서 오는가
+    title: DoA · SRP · MUSIC
+    body: 음원의 방향을 추정합니다.
+  link: RIR의 지연·반사·위상 차이가 공간 단서를 만들고, 방향 추정과 빔포밍이 그 단서를 사용합니다.
+  transfer:
+    label: 어떻게 전달되는가
+    title: RIR · 방 전달
+    body: 음원에서 각 마이크까지의 직접음과 반사가 신호를 어떻게 바꾸는지 나타냅니다.
+
+summary:
+  label: 고르는 순서
+  items:
+    - 출력 목표
+    - 마이크와 공간 정보
+    - 가중치의 위치
+    - 알고리즘

@@ -35,10 +35,12 @@
 .sar-sheet-card h3 { margin: 0 0 .4rem !important; font-size: 1.08rem !important; line-height: 1.25 !important; }
 .sar-sheet-card p { margin: .35rem 0 !important; color: var(--sheet-muted); font-size: .94rem; line-height: 1.52; }
 .sar-sheet-formula {
+  display: flex; align-items: center; flex-wrap: wrap; gap: .35em 1em; max-width: 100%;
   overflow-wrap: anywhere; padding: .55rem .65rem; border-inline-start: .22rem solid var(--sheet-accent);
   background: var(--bg-elevated, #fff); color: var(--sheet-ink) !important;
   font: 650 .94rem/1.5 var(--reader-mono, ui-monospace, monospace) !important;
 }
+.sar-sheet-formula > span { display: block; max-width: 100%; overflow-x: auto; padding-block: .15em; }
 .sar-sheet-symbols { overflow-wrap: anywhere; }
 .sar-sheet-symbols strong, .sar-sheet-tip strong { color: var(--sheet-ink); }
 .sar-sheet-tip { padding-top: .35rem; border-top: 1px dotted var(--sheet-line); }
@@ -52,7 +54,7 @@
   background: repeating-linear-gradient(to bottom, transparent 0, transparent 1.72rem, var(--sheet-line) 1.76rem), var(--bg-elevated, #fff);
   color: var(--sheet-ink); font: inherit; line-height: 1.76rem;
 }
-.sar-sheet-print-note { display: none; }
+.sar-sheet-print-note, .sar-sheet-print-map { display: none; }
 
 @media (max-width: 760px) {
   .sar-sheet-cards { grid-template-columns: minmax(0, 1fr); }
@@ -94,10 +96,11 @@
     font-size: 13pt !important; line-height: 1.12 !important;
   }
   .sar-sheet-cards {
-    display: block; margin: 2mm 0;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5mm; margin: 2mm 0;
   }
+  .sar-sheet-print-map { display: block; margin: 1mm 0; font: 9pt/1.2 sans-serif; }
   .sar-sheet-card {
-    margin-bottom: 2mm; padding: 2mm 2.8mm; break-inside: avoid; page-break-inside: avoid;
+    margin: 0; padding: 1.4mm 2mm; break-inside: avoid; page-break-inside: avoid;
     border: .25mm solid #9aa6b2; background: #f6f9fc;
   }
   .sar-sheet-card h3 {
@@ -109,7 +112,7 @@
     font-size: 9pt !important; line-height: 1.25 !important;
   }
   .sar-sheet-formula {
-    padding: 1mm 1.8mm; border-inline-start: .7mm solid #20538a; background: #fff;
+    padding: .5mm 1mm; border-inline-start: .7mm solid #20538a; background: #fff;
     color: #111 !important; font-size: 8.25pt !important; line-height: 1.25 !important;
   }
   .sar-sheet-tip { padding-top: .7mm; border-top: .2mm dotted #9aa6b2; }
