@@ -32,6 +32,16 @@ reading_tip: "앞면에는 ‘어느 목소리를 남길까?’, 뒷면에는 �
         <p class="sar-sheet-formula">{{ card.formula | escape }}</p>
         <p class="sar-sheet-symbols"><strong>Symbols</strong> · {{ card.symbols | escape }}</p>
         {% if card.tip %}<p class="sar-sheet-tip">{{ card.tip | escape }}</p>{% endif %}
+        {% if card.details %}
+<details class="sar-sheet-details" markdown="block">
+<summary>{{ card.details.first.title | escape }}</summary>
+{% for item in card.details %}
+{% unless forloop.first %}<h4>{{ item.title | escape }}</h4>{% endunless %}
+<p>{{ item.text | escape }}</p>
+{% endfor %}
+{% if card.mask_weights_slide %}<a href="{{ '/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-09-1.pdf#page=23' | relative_url }}">Lecture PDF · mask weights, p. 23</a>{% endif %}
+</details>
+        {% endif %}
       </article>
       {% endfor %}
     </div>

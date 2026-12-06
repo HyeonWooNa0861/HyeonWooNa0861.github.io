@@ -42,6 +42,9 @@
 .sar-sheet-symbols { overflow-wrap: anywhere; }
 .sar-sheet-symbols strong, .sar-sheet-tip strong { color: var(--sheet-ink); }
 .sar-sheet-tip { padding-top: .35rem; border-top: 1px dotted var(--sheet-line); }
+.sar-sheet-details { margin-top: .7rem; }
+.sar-sheet-details summary { cursor: pointer; color: var(--sheet-accent); }
+.sar-sheet-details h4 { margin: 1rem 0 .25rem; }
 .sar-sheet-side > label { display: block; margin-top: 1rem; color: var(--sheet-ink); font-weight: 700; }
 .sar-sheet-input {
   display: block; box-sizing: border-box; width: 100%; min-height: 8rem; margin-top: .45rem;
@@ -79,6 +82,7 @@
   }
   .sar-sheet { width: 100%; max-width: none; margin: 0; color: #111; }
   .sar-sheet-intro, .sar-sheet-tools { display: none !important; }
+  .sar-sheet-details { display: none !important; }
   .sar-sheet-side {
     display: block; width: 100%; margin: 0; padding: 0;
     break-after: page; page-break-after: always; border: 0; background: #fff;
