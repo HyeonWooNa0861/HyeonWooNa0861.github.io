@@ -15,6 +15,8 @@ keywords: ["Source Separation", "PIT", "MVDR", "Spatial Covariance", "Sound Sour
 
 [SAR 기말 연습 퀴즈 풀기]({{ "/study/speech-and-audio-recognition/final-quiz/" | relative_url }}){: .button-link }
 
+[손글씨 한 장 준비하기: 공식·기호·내 메모]({{ "/study/speech-and-audio-recognition/final-sheet/" | relative_url }}){: .button-link }
+
 아래 수치는 개념을 확인하기 위한 연습 예시입니다.
 
 ## 6–7강: 마이크 하나에서 누구의 목소리를 남길까요?
