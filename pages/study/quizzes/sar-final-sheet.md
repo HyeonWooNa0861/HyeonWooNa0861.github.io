@@ -11,7 +11,7 @@ print_map: "Conv-TasNet은 화자별 파형을 따로 복원합니다. Souden MV
 <section class="sar-sheet" lang="ko">
   <header class="sar-sheet-intro">
     <h1>{{ page.sheet_heading | escape }}</h1>
-    <a href="{{ '/study/speech-and-audio-recognition/final-review/' | relative_url }}">Back to the final review and lecture slides</a>
+    <a href="{{ '/study/speech-and-audio-recognition/final-review/' | relative_url }}" target="_blank" rel="noopener" data-no-resource-reader>Back to the final review and lecture slides</a>
   </header>
   {% include sar-sheet-map.html %}
   <div class="sar-sheet-tools">
@@ -41,7 +41,7 @@ print_map: "Conv-TasNet은 화자별 파형을 따로 복원합니다. Souden MV
 {% unless forloop.first %}<h4>{{ item.title | escape }}</h4>{% endunless %}
 <p>{{ item.text | escape }}</p>
 {% endfor %}
-{% if card.mask_weights_slide %}<a href="{{ '/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-09-1.pdf#page=23' | relative_url }}">Lecture PDF · mask weights, p. 23</a>{% endif %}
+{% if card.mask_weights_slide %}<a href="{{ '/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-09-1.pdf#page=23' | relative_url }}" target="_blank" rel="noopener" data-no-resource-reader>Lecture PDF · mask weights, p. 23</a>{% endif %}
 </details>
         {% endif %}
       </article>

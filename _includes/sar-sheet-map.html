@@ -19,7 +19,14 @@
         <h3 class="sar-goal">{{ route.goal | escape }}</h3>
         {% for step in route.steps %}
         {% if step.inputs %}<ul class="sar-feed" aria-label="{{ map.synthesis.input_label | escape }}">{% for input in step.inputs %}<li>{{ input | escape }}</li>{% endfor %}</ul>{% endif %}
-        <div class="sar-step"><strong>{{ step.name | escape }}</strong><span>{{ step.note | escape }}</span></div>
+        <div class="sar-step"><strong>{{ step.name | escape }}</strong><span>{{ step.note | escape }}</span>
+          {% case step.slide %}
+          {% when "mask-covariance" %}<a href="{{ '/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-09-1.pdf#page=23' | relative_url }}" target="_blank" rel="noopener" data-no-resource-reader>Lecture PDF · p. 23 (new tab)</a>
+          {% when "conv-tasnet" %}<a href="{{ '/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-07-v2.pdf#page=14' | relative_url }}" target="_blank" rel="noopener" data-no-resource-reader>Lecture PDF · p. 14 (new tab)</a>
+          {% when "gcc-phat" %}<a href="{{ '/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-10-sound-source-localization.pdf#page=5' | relative_url }}" target="_blank" rel="noopener" data-no-resource-reader>Lecture PDF · p. 5 (new tab)</a>
+          {% when "decay-time" %}<a href="{{ '/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-11-sound-propagation-and-synthesis.pdf#page=61' | relative_url }}" target="_blank" rel="noopener" data-no-resource-reader>Lecture PDF · p. 61 (new tab)</a>
+          {% endcase %}
+        </div>
         {% endfor %}
         {% if route.output %}<p class="sar-result"><small>{{ map.output_label | escape }}</small><strong>{{ route.output | escape }}</strong></p>{% endif %}
         {% if route.continuation %}
@@ -37,10 +44,10 @@
     <ul class="sar-feed" aria-label="{{ map.beam_merge.input_label | escape }}">{% for input in map.beam_merge.inputs %}<li>{{ input | escape }}</li>{% endfor %}</ul>
     <div class="sar-step"><strong>{{ map.beam_merge.operation | escape }}</strong><p>{{ map.beam_merge.formula | escape }}</p><p>{{ map.beam_merge.example | escape }}</p></div>
     <div class="sar-step" id="sar-map-target-waveform"><strong>{{ map.beam_merge.output | escape }}</strong><p>{{ map.beam_merge.reconstruction | escape }}</p></div>
-    <a href="{{ '/study/speech-and-audio-recognition/lecture-02-spectral-analysis-lab/' | relative_url }}">{{ map.beam_merge.lab | escape }}</a>
+    <a href="{{ '/study/speech-and-audio-recognition/lecture-02-spectral-analysis-lab/' | relative_url }}" target="_blank" rel="noopener" data-no-resource-reader>{{ map.beam_merge.lab | escape }}</a>
     <details class="sar-map-weights"><summary>{{ map.beam_merge.case_title | escape }}</summary>
       <p>{{ map.beam_merge.case_note | escape }}</p>
-      <a href="{{ '/study/speech-and-audio-recognition/lecture-09-multichannel-source-separation-02/' | relative_url }}">{{ map.beam_merge.case_link | escape }}</a>
+      <a href="{{ '/study/speech-and-audio-recognition/lecture-09-multichannel-source-separation-02/' | relative_url }}" target="_blank" rel="noopener" data-no-resource-reader>{{ map.beam_merge.case_link | escape }}</a>
     </details>
   </section>
   {% endif %}
@@ -66,10 +73,10 @@
   <details class="sar-map-weights">
     <summary>{{ map.sources.title | escape }}</summary>
     <ul>
-      <li><a href="{{ '/assets/transcripts/study/speech-and-audio-recognition/lecture-09-mvdr-lab-2026-11-19-transcript.html' | relative_url }}">{{ map.sources.lab | escape }}</a></li>
-      <li><a href="{{ '/assets/transcripts/study/speech-and-audio-recognition/lecture-10-2026-11-24-transcript.html' | relative_url }}">{{ map.sources.delay | escape }}</a></li>
-      <li><a href="{{ '/assets/transcripts/study/speech-and-audio-recognition/lecture-10-2026-11-26-transcript.html' | relative_url }}">{{ map.sources.direction | escape }}</a></li>
-      <li><a href="{{ '/assets/transcripts/study/speech-and-audio-recognition/2026-12-03-room-impulse-response-transcript.html' | relative_url }}">{{ map.sources.room | escape }}</a></li>
+      <li><a href="{{ '/assets/transcripts/study/speech-and-audio-recognition/lecture-09-mvdr-lab-2026-11-19-transcript.html' | relative_url }}" target="_blank" rel="noopener" data-no-resource-reader>{{ map.sources.lab | escape }}</a></li>
+      <li><a href="{{ '/assets/transcripts/study/speech-and-audio-recognition/lecture-10-2026-11-24-transcript.html' | relative_url }}" target="_blank" rel="noopener" data-no-resource-reader>{{ map.sources.delay | escape }}</a></li>
+      <li><a href="{{ '/assets/transcripts/study/speech-and-audio-recognition/lecture-10-2026-11-26-transcript.html' | relative_url }}" target="_blank" rel="noopener" data-no-resource-reader>{{ map.sources.direction | escape }}</a></li>
+      <li><a href="{{ '/assets/transcripts/study/speech-and-audio-recognition/2026-12-03-room-impulse-response-transcript.html' | relative_url }}" target="_blank" rel="noopener" data-no-resource-reader>{{ map.sources.room | escape }}</a></li>
     </ul>
   </details>
 </section>
