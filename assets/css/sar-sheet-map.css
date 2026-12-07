@@ -1,4 +1,4 @@
-/* A shared input forks into independent goal → method → output paths. */
+/* Each input forks into paths; an estimated direction can feed a waveform path. */
 .sar-sheet-map {
   --rail: var(--accent, #246aa0);
   --paper: var(--bg-elevated, #fff);
@@ -20,7 +20,7 @@
   border-inline-start: 2px solid var(--rail);
 }
 .sar-route {
-  display: grid; grid-template-rows: auto 1fr auto; align-items: start;
+  display: grid; align-content: start; align-items: start;
   position: relative; min-width: 0; text-align: center; list-style: none;
   padding: var(--junction) .5rem 0 !important; margin: 0 !important;
 }
@@ -43,6 +43,10 @@
   position: relative; box-sizing: border-box; padding-top: calc(var(--junction) + .25rem);
 }
 .sar-step { align-self: stretch; }
+.sar-routes-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.sar-room-response { margin-block-start: .35rem; }
+.sar-room-response span { max-width: 50ch; }
+.sar-output-anchor { scroll-margin-block-start: 6rem; }
 .sar-step span { display: block; max-width: 26ch; margin: .25rem auto 0; font-size: .91rem; line-height: 1.55; }
 .sar-sheet-map .sar-result { margin: .25rem 0 0 !important; line-height: 1.45; }
 .sar-result small { color: var(--rail); }

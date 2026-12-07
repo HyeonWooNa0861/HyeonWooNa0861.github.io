@@ -2,19 +2,34 @@
 <section class="sar-sheet-map" lang="ko" aria-labelledby="sar-sheet-map-title">
   <h2 id="sar-sheet-map-title">{{ map.title | escape }}</h2>
   <p>{{ map.intro | escape }}</p>
+  {% for group in (1..2) %}
+  {% if group == 1 %}{% assign routes = map.routes %}{% else %}{% assign routes = map.synthesis.routes %}{% endif %}
   <div class="sar-flow">
+    {% if group == 1 %}
     <div class="sar-flow-root"><strong>{{ map.input | escape }}</strong><small>{{ map.input_note | escape }}</small></div>
-    <ul class="sar-routes" role="list">
-      {% for route in map.routes %}
+    {% else %}
+    <h3>{{ map.synthesis.title | escape }}</h3>
+    <div class="sar-flow-root"><strong>{{ map.synthesis.input | escape }}</strong>
+      <div class="sar-step sar-room-response"><strong>{{ map.synthesis.middle | escape }}</strong><span>{{ map.synthesis.note | escape }}</span></div>
+    </div>
+    {% endif %}
+    <ul class="sar-routes{% if group == 2 %} sar-routes-pair{% endif %}" role="list">
+      {% for route in routes %}
       <li class="sar-route">
         <h3 class="sar-goal">{{ route.goal | escape }}</h3>
-        <div class="sar-step"><strong>{{ route.method | escape }}</strong><span>{{ route.hint | escape }}</span></div>
+        {% for step in route.steps %}<div class="sar-step"><strong>{{ step.name | escape }}</strong><span>{{ step.note | escape }}</span></div>{% endfor %}
+        {% if route.output_id %}<span id="{{ route.output_id | escape }}" class="sar-output-anchor"></span>{% endif %}
         <p class="sar-result"><small>{{ map.output_label | escape }}</small><strong>{{ route.output | escape }}</strong></p>
+        {% if route.continuation %}
+        <div class="sar-step"><strong>{{ route.continuation.name | escape }}</strong><span>{{ route.continuation.note | escape }}</span></div>
+        <p class="sar-result"><a href="#sar-map-target-waveform">{{ route.continuation.output | escape }}</a></p>
+        {% endif %}
       </li>
       {% endfor %}
     </ul>
   </div>
-  <p class="sar-map-connection">{{ map.connection | escape }}</p>
+  {% if group == 1 %}<p class="sar-map-connection">{{ map.connection | escape }}</p>{% endif %}
+  {% endfor %}
   <details class="sar-map-weights">
     <summary>{{ map.weights.title | escape }}</summary>
     <dl>
@@ -32,5 +47,14 @@
       {% endfor %}
     </dl>
     <p>{{ map.room | escape }}</p>
+  </details>
+  <details class="sar-map-weights">
+    <summary>{{ map.sources.title | escape }}</summary>
+    <ul>
+      <li><a href="{{ '/assets/transcripts/study/speech-and-audio-recognition/lecture-09-mvdr-lab-2026-11-19-transcript.html' | relative_url }}">{{ map.sources.lab | escape }}</a></li>
+      <li><a href="{{ '/assets/transcripts/study/speech-and-audio-recognition/lecture-10-2026-11-24-transcript.html' | relative_url }}">{{ map.sources.delay | escape }}</a></li>
+      <li><a href="{{ '/assets/transcripts/study/speech-and-audio-recognition/lecture-10-2026-11-26-transcript.html' | relative_url }}">{{ map.sources.direction | escape }}</a></li>
+      <li><a href="{{ '/assets/transcripts/study/speech-and-audio-recognition/2026-12-03-room-impulse-response-transcript.html' | relative_url }}">{{ map.sources.room | escape }}</a></li>
+    </ul>
   </details>
 </section>

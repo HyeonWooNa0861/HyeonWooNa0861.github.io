@@ -3,9 +3,6 @@ layout: default
 title: "Speech and Audio Recognition: One-Page Summary"
 sheet_heading: "한페이지 요약"
 permalink: /study/speech-and-audio-recognition/final-sheet/
-exam_rule: "시험에는 백지 한 장의 앞뒤에 직접 손으로 쓴 자료를 사용합니다."
-practice_note: "이 페이지는 무엇을 옮겨 적을지 고르는 연습장입니다. 출력물과 포스트잇은 허용되지 않습니다."
-reading_tip: "앞면에는 ‘어느 목소리를 남길까?’, 뒷면에는 ‘어디서 왔고 방에서 어떻게 변했을까?’를 정리합니다. 시간이 짧다면 공간 공분산과 MVDR, 그리고 뒷면의 잔향 지표부터 보세요. 각 식에서 헷갈리는 기호 하나를 골라 내 말로 적으면 됩니다."
 print_map: "한 마이크: 혼합음 × 마스크 → 목표음 하나 또는 화자별 파형. 여러 마이크: 프레임 가중치 → 공분산 → 채널 가중합 → 목표음. 방향이 답이면 SRP·MUSIC, 방에서 들릴 소리가 답이면 음원과 RIR의 컨볼루션."
 ---
 
@@ -14,8 +11,6 @@ print_map: "한 마이크: 혼합음 × 마스크 → 목표음 하나 또는 �
 <section class="sar-sheet" lang="ko">
   <header class="sar-sheet-intro">
     <h1>{{ page.sheet_heading | escape }}</h1>
-    <p><strong>{{ page.exam_rule | escape }}</strong> {{ page.practice_note | escape }}</p>
-    <p>{{ page.reading_tip | escape }}</p>
     <a href="{{ '/study/speech-and-audio-recognition/final-review/' | relative_url }}">Back to the final review and lecture slides</a>
   </header>
   {% include sar-sheet-map.html %}
