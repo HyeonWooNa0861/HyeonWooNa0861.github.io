@@ -17,18 +17,33 @@
       {% for route in routes %}
       <li class="sar-route">
         <h3 class="sar-goal">{{ route.goal | escape }}</h3>
-        {% for step in route.steps %}<div class="sar-step"><strong>{{ step.name | escape }}</strong><span>{{ step.note | escape }}</span></div>{% endfor %}
-        {% if route.output_id %}<span id="{{ route.output_id | escape }}" class="sar-output-anchor"></span>{% endif %}
-        <p class="sar-result"><small>{{ map.output_label | escape }}</small><strong>{{ route.output | escape }}</strong></p>
+        {% for step in route.steps %}
+        {% if step.inputs %}<ul class="sar-feed" aria-label="{{ map.synthesis.input_label | escape }}">{% for input in step.inputs %}<li>{{ input | escape }}</li>{% endfor %}</ul>{% endif %}
+        <div class="sar-step"><strong>{{ step.name | escape }}</strong><span>{{ step.note | escape }}</span></div>
+        {% endfor %}
+        {% if route.output %}<p class="sar-result"><small>{{ map.output_label | escape }}</small><strong>{{ route.output | escape }}</strong></p>{% endif %}
         {% if route.continuation %}
         <div class="sar-step"><strong>{{ route.continuation.name | escape }}</strong><span>{{ route.continuation.note | escape }}</span></div>
-        <p class="sar-result"><a href="#sar-map-target-waveform">{{ route.continuation.output | escape }}</a></p>
         {% endif %}
+        {% if route.weight_link %}<p class="sar-result"><a href="#sar-map-channel-sum">{{ route.weight_link | escape }}</a></p>{% endif %}
       </li>
       {% endfor %}
     </ul>
   </div>
-  {% if group == 1 %}<p class="sar-map-connection">{{ map.connection | escape }}</p>{% endif %}
+  {% if group == 1 %}
+  <p class="sar-map-connection">{{ map.connection | escape }}</p>
+  <section class="sar-channel-sum" id="sar-map-channel-sum" aria-labelledby="sar-merge-title">
+    <h3 id="sar-merge-title">{{ map.beam_merge.title | escape }}</h3>
+    <ul class="sar-feed" aria-label="{{ map.beam_merge.input_label | escape }}">{% for input in map.beam_merge.inputs %}<li>{{ input | escape }}</li>{% endfor %}</ul>
+    <div class="sar-step"><strong>{{ map.beam_merge.operation | escape }}</strong><p>{{ map.beam_merge.formula | escape }}</p><p>{{ map.beam_merge.example | escape }}</p></div>
+    <div class="sar-step" id="sar-map-target-waveform"><strong>{{ map.beam_merge.output | escape }}</strong><p>{{ map.beam_merge.reconstruction | escape }}</p></div>
+    <a href="{{ '/study/speech-and-audio-recognition/lecture-02-spectral-analysis-lab/' | relative_url }}">{{ map.beam_merge.lab | escape }}</a>
+    <details class="sar-map-weights"><summary>{{ map.beam_merge.case_title | escape }}</summary>
+      <p>{{ map.beam_merge.case_note | escape }}</p>
+      <a href="{{ '/study/speech-and-audio-recognition/lecture-09-multichannel-source-separation-02/' | relative_url }}">{{ map.beam_merge.case_link | escape }}</a>
+    </details>
+  </section>
+  {% endif %}
   {% endfor %}
   <details class="sar-map-weights">
     <summary>{{ map.weights.title | escape }}</summary>

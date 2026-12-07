@@ -3,7 +3,7 @@ layout: default
 title: "Speech and Audio Recognition: One-Page Summary"
 sheet_heading: "한페이지 요약"
 permalink: /study/speech-and-audio-recognition/final-sheet/
-print_map: "한 마이크: 혼합음 × 마스크 → 목표음 하나 또는 화자별 파형. 여러 마이크: 프레임 가중치 → 공분산 → 채널 가중합 → 목표음. 방향이 답이면 SRP·MUSIC, 방에서 들릴 소리가 답이면 음원과 RIR의 컨볼루션."
+print_map: "Conv-TasNet은 화자별 파형을 따로 복원합니다. Souden MVDR·MWF는 공분산으로, LCMV는 방향 제약과 공분산으로 가중치를 정합니다. 선택한 가중치 × 원래 마이크 STFT → 채널 합산 → 역 STFT → 한 파형. SRP-PHAT은 마이크 쌍의 점수를 합쳐 방향을 찾고, 녹음 합성은 각 음원에 RIR을 적용한 뒤 파형을 더합니다."
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/sar-final-sheet.css' | relative_url }}">

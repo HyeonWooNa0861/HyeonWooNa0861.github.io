@@ -46,7 +46,20 @@
 .sar-routes-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .sar-room-response { margin-block-start: .35rem; }
 .sar-room-response span { max-width: 50ch; }
-.sar-output-anchor { scroll-margin-block-start: 6rem; }
+.sar-channel-sum, #sar-map-target-waveform { scroll-margin-block-start: 6rem; }
+.sar-channel-sum { max-width: 60ch; margin: 1.5rem auto; text-align: center; }
+.sar-sheet-map .sar-feed {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); list-style: none;
+  margin: .9rem 0 0 !important; padding: 0 !important; text-align: center;
+}
+.sar-sheet-map .sar-feed > li { position: relative; list-style: none; margin: 0; padding: 0 .35rem .9rem; }
+.sar-feed > li::after {
+  content: ""; position: absolute; bottom: 0; left: 50%; right: 0; height: .65rem;
+  border-bottom: 2px solid var(--rail); border-left: 2px solid var(--rail);
+}
+.sar-feed > li:last-child::after { left: 0; right: 50%; border-left: 0; border-right: 2px solid var(--rail); }
+.sar-feed + .sar-step, .sar-channel-sum .sar-step { justify-self: stretch; }
+.sar-channel-sum .sar-step p { margin: .35rem auto !important; }
 .sar-step span { display: block; max-width: 26ch; margin: .25rem auto 0; font-size: .91rem; line-height: 1.55; }
 .sar-sheet-map .sar-result { margin: .25rem 0 0 !important; line-height: 1.45; }
 .sar-result small { color: var(--rail); }
@@ -74,6 +87,10 @@
   .sar-step, .sar-sheet-map .sar-result { margin-left: .7rem !important; padding: .6rem 0 0 1.2rem; }
   .sar-step::before, .sar-result::before { left: .2rem; height: 1.15rem; width: .5rem; }
   .sar-step span { max-width: none; margin-inline: 0; }
+  .sar-feed + .sar-step, .sar-channel-sum .sar-step {
+    margin-left: 0 !important; padding: calc(var(--junction) + .25rem) 0 0; text-align: center;
+  }
+  .sar-feed + .sar-step::before, .sar-channel-sum .sar-step::before { left: 50%; height: var(--junction); }
 }
 @media (forced-colors: active) {
   .sar-route::after, .sar-step::before, .sar-result::before { forced-color-adjust: none; background: CanvasText; }
