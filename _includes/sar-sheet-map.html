@@ -1,99 +1,36 @@
 {% assign map = site.data.sar_sheet_map %}
-<section class="sar-sheet-map" aria-labelledby="sar-sheet-map-title" lang="ko">
-  <header class="sar-sheet-map__header">
-    <p class="sar-sheet-map__eyebrow">{{ map.header.eyebrow | escape }}</p>
-    <h2 id="sar-sheet-map-title">{{ map.header.title | escape }}</h2>
-    <p>{{ map.header.intro | escape }}</p>
-  </header>
-
-  <div class="sar-sheet-map__flow">
-    <article class="sar-sheet-map__node sar-sheet-map__node--start">
-      <span class="sar-sheet-map__step">{{ map.input.label | escape }}</span>
-      <h3>{{ map.input.title | escape }}</h3>
-      <p>{{ map.input.body | escape }}</p>
-      <p class="sar-sheet-map__warning"><strong>{{ map.input.warning_title | escape }}</strong><br>{{ map.input.warning_body | escape }}</p>
-    </article>
-
-    <div class="sar-sheet-map__arrow" aria-hidden="true">↓</div>
-
-    <article class="sar-sheet-map__node sar-sheet-map__node--decision">
-      <span class="sar-sheet-map__step">{{ map.goals.label | escape }}</span>
-      <h3>{{ map.goals.title | escape }}</h3>
-    </article>
-
-    <div class="sar-sheet-map__branches sar-sheet-map__branches--goals">
-      {% for item in map.goals.items %}
-      <article class="sar-sheet-map__branch">
-        <span class="sar-sheet-map__branch-label">{{ item.label | escape }}</span>
-        <h3>{{ item.title | escape }}</h3>
-        <p>{{ item.body | escape }}</p>
-        {% if item.detail %}<p class="sar-sheet-map__example"><strong>{{ item.detail_label | escape }}</strong> {{ item.detail | escape }}</p>{% endif %}
-        {% for method in item.methods %}<p class="sar-sheet-map__method"><strong>{{ method.name | escape }}</strong> · {{ method.body | escape }}</p>{% endfor %}
-      </article>
+<section class="sar-sheet-map" lang="ko" aria-labelledby="sar-sheet-map-title">
+  <h2 id="sar-sheet-map-title">{{ map.title | escape }}</h2>
+  <p>{{ map.intro | escape }}</p>
+  <div class="sar-flow">
+    <div class="sar-flow-root"><strong>{{ map.input | escape }}</strong><small>{{ map.input_note | escape }}</small></div>
+    <ul class="sar-routes" role="list">
+      {% for route in map.routes %}
+      <li class="sar-route">
+        <h3 class="sar-goal">{{ route.goal | escape }}</h3>
+        <div class="sar-step"><strong>{{ route.method | escape }}</strong><span>{{ route.hint | escape }}</span></div>
+        <p class="sar-result"><small>{{ map.output_label | escape }}</small><strong>{{ route.output | escape }}</strong></p>
+      </li>
       {% endfor %}
-    </div>
-
-    <div class="sar-sheet-map__arrow" aria-hidden="true">↓</div>
-
-    <article class="sar-sheet-map__node sar-sheet-map__node--decision">
-      <span class="sar-sheet-map__step">{{ map.microphones.label | escape }}</span>
-      <h3>{{ map.microphones.title | escape }}</h3>
-      <p><strong>{{ map.microphones.single_label | escape }}</strong> {{ map.microphones.single | escape }} <strong>{{ map.microphones.multiple_label | escape }}</strong> {{ map.microphones.multiple | escape }}</p>
-    </article>
-
-    <div class="sar-sheet-map__branches sar-sheet-map__branches--beamformers">
-      {% for item in map.beamformers %}
-      <article class="sar-sheet-map__branch">
-        <span class="sar-sheet-map__branch-label">{{ item.label | escape }}</span>
-        <h3>{{ item.title | escape }}</h3>
-        <p>{{ item.body | escape }}</p>
-        <p class="sar-sheet-map__output">{{ item.output | escape }}</p>
-      </article>
-      {% endfor %}
-    </div>
-
-    <div class="sar-sheet-map__arrow" aria-hidden="true">↓</div>
-
-    <article class="sar-sheet-map__node sar-sheet-map__node--decision">
-      <span class="sar-sheet-map__step">{{ map.weights.label | escape }}</span>
-      <h3>{{ map.weights.title | escape }}</h3>
-    </article>
-
-    <div class="sar-sheet-map__branches sar-sheet-map__branches--weights">
-      {% for item in map.weights.items %}
-      <article class="sar-sheet-map__branch">
-        <span class="sar-sheet-map__branch-label">{{ item.label | escape }}</span>
-        <h3>{{ item.title | escape }}</h3>
-        <p class="sar-sheet-map__formula">{{ item.formula | escape }}</p>
-        <p class="sar-sheet-map__output">{{ item.output | escape }}</p>
-      </article>
-      {% endfor %}
-    </div>
-
-    <div class="sar-sheet-map__arrow" aria-hidden="true">↓</div>
-
-    <div class="sar-sheet-map__relation" role="group" aria-labelledby="sar-sheet-map-relation-title">
-      <h3 id="sar-sheet-map-relation-title">{{ map.relation.title | escape }}</h3>
-      <div class="sar-sheet-map__relation-grid">
-        <article>
-          <span class="sar-sheet-map__branch-label">{{ map.relation.direction.label | escape }}</span>
-          <h4>{{ map.relation.direction.title | escape }}</h4>
-          <p>{{ map.relation.direction.body | escape }}</p>
-        </article>
-        <p class="sar-sheet-map__relation-link"><span aria-hidden="true">⇄</span><span>{{ map.relation.link | escape }}</span></p>
-        <article>
-          <span class="sar-sheet-map__branch-label">{{ map.relation.transfer.label | escape }}</span>
-          <h4>{{ map.relation.transfer.title | escape }}</h4>
-          <p>{{ map.relation.transfer.body | escape }}</p>
-        </article>
-      </div>
-    </div>
+    </ul>
   </div>
-
-  <footer class="sar-sheet-map__summary">
-    <strong>{{ map.summary.label | escape }}</strong>
-    {% for item in map.summary.items %}
-      <span>{{ item | escape }}</span>{% unless forloop.last %}<span aria-hidden="true">›</span>{% endunless %}
-    {% endfor %}
-  </footer>
+  <p class="sar-map-connection">{{ map.connection | escape }}</p>
+  <details class="sar-map-weights">
+    <summary>{{ map.weights.title | escape }}</summary>
+    <dl>
+      {% for item in map.weights.items %}
+      <dt>{{ item.label | escape }} · {{ item.title | escape }}</dt>
+      <dd><span>{{ item.formula | escape }}</span>{{ item.output | escape }}</dd>
+      {% endfor %}
+    </dl>
+  </details>
+  <details class="sar-map-weights">
+    <summary>{{ map.methods.title | escape }}</summary>
+    <dl>
+      {% for item in map.methods.items %}
+      <dt>{{ item.name | escape }}</dt><dd>{{ item.text | escape }}</dd>
+      {% endfor %}
+    </dl>
+    <p>{{ map.room | escape }}</p>
+  </details>
 </section>
