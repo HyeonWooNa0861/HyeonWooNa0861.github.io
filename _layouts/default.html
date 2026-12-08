@@ -5305,14 +5305,11 @@
         initBranchModal();
 
         function initResourceReader() {
-          if (document.documentElement.dataset.readerEmbed === "true") return;
-
           var pageShell = document.querySelector(".page-shell");
           var readerContent = document.querySelector(".page-content");
           if (!pageShell || !readerContent) return;
 
-          var readerLinks = Array.prototype.slice.call(readerContent.querySelectorAll("a[href]")).filter(getReaderResource);
-          if (!readerLinks.length) return;
+          var readerLinks = [];
 
           var readerBackdrop = null;
           var readerPanel = null;
@@ -5327,6 +5324,126 @@
           var lastReaderTrigger = null;
           var inertBackground = [];
           var readerModalQuery = window.matchMedia("(max-width: 980px)");
+
+          function getStudySlideViewerUrl(url) {
+            if (!url || url.origin !== window.location.origin || url.search) return null;
+            if (/%(?:2e|2f|5c)/i.test(url.pathname)) return null;
+
+            var decodedPath;
+            try {
+              decodedPath = decodeURIComponent(url.pathname);
+            } catch (error) {
+              return null;
+            }
+            if (!/^\/assets\/pdfs\/study\/.+\.pdf$/i.test(decodedPath)) return null;
+
+            var pageMatch = url.hash.match(/^#page=([1-9][0-9]*)$/);
+            if (!pageMatch) return null;
+
+            var viewerUrl = new URL("/assets/slide-viewer/index.html", window.location.origin);
+            viewerUrl.searchParams.set("file", decodedPath);
+            viewerUrl.hash = "page=" + pageMatch[1];
+            return viewerUrl.href;
+          }
+
+          function configureStudySlideLink(link, viewerUrl) {
+            link.setAttribute("href", viewerUrl);
+            link.setAttribute("target", "_blank");
+            link.setAttribute("rel", "noopener");
+            link.setAttribute("data-no-resource-reader", "");
+            link.removeAttribute("aria-haspopup");
+            link.removeAttribute("aria-expanded");
+            link.removeAttribute("data-pdf-reader-link");
+          }
+
+          function routeStudySlideLink(link) {
+            if (!link || link.hasAttribute("download")) return false;
+
+            var sourceUrl;
+            try {
+              sourceUrl = new URL(link.getAttribute("href"), window.location.href);
+            } catch (error) {
+              return false;
+            }
+
+            var viewerUrl = getStudySlideViewerUrl(sourceUrl);
+            if (!viewerUrl) return false;
+
+            configureStudySlideLink(link, viewerUrl);
+            return true;
+          }
+
+          function routeStudySlideFigure(figure) {
+            if (!figure || !figure.querySelectorAll) return false;
+
+            var images = figure.querySelectorAll("img");
+            if (images.length !== 1) return false;
+
+            var viewerUrls = [];
+            Array.prototype.forEach.call(figure.querySelectorAll("a[href]"), function (link) {
+              if (link.hasAttribute("download")) return;
+              var sourceUrl;
+              try {
+                sourceUrl = new URL(link.getAttribute("href"), window.location.href);
+              } catch (error) {
+                return;
+              }
+              var viewerUrl = getStudySlideViewerUrl(sourceUrl);
+              if (viewerUrl && viewerUrls.indexOf(viewerUrl) === -1) viewerUrls.push(viewerUrl);
+            });
+            if (viewerUrls.length !== 1) return false;
+
+            var image = images[0];
+            var imageLink = image.closest && image.closest("a");
+            if (imageLink && figure.contains(imageLink)) {
+              if (imageLink.hasAttribute("download")) return false;
+
+              var imageLinkUrl;
+              try {
+                imageLinkUrl = new URL(imageLink.getAttribute("href"), window.location.href);
+              } catch (error) {
+                return false;
+              }
+              var isDirectSlideLink = !!getStudySlideViewerUrl(imageLinkUrl);
+              var isLocalImagePreview = imageLinkUrl.origin === window.location.origin
+                && !imageLinkUrl.search
+                && /^\/assets\/images\/.+\.(?:avif|gif|jpe?g|png|svg|webp)$/i.test(imageLinkUrl.pathname);
+              if (!isDirectSlideLink && !isLocalImagePreview) return false;
+            } else {
+              imageLink = document.createElement("a");
+              image.parentNode.insertBefore(imageLink, image);
+              imageLink.appendChild(image);
+            }
+            configureStudySlideLink(imageLink, viewerUrls[0]);
+            return true;
+          }
+
+          function routeStudySlideLinks(root) {
+            if (!root) return;
+            var parentFigure = root.closest && root.closest("figure");
+            if (parentFigure) routeStudySlideFigure(parentFigure);
+            if (root.matches && root.matches("figure")) routeStudySlideFigure(root);
+            if (root.querySelectorAll) {
+              Array.prototype.forEach.call(root.querySelectorAll("figure"), routeStudySlideFigure);
+            }
+            if (root.matches && root.matches("a[href]")) routeStudySlideLink(root);
+            if (root.querySelectorAll) {
+              Array.prototype.forEach.call(root.querySelectorAll("a[href]"), routeStudySlideLink);
+            }
+          }
+
+          routeStudySlideLinks(readerContent);
+          if ("MutationObserver" in window) {
+            new MutationObserver(function (records) {
+              records.forEach(function (record) {
+                Array.prototype.forEach.call(record.addedNodes, routeStudySlideLinks);
+              });
+            }).observe(readerContent, { childList: true, subtree: true });
+          }
+
+          if (document.documentElement.dataset.readerEmbed === "true") return;
+          readerLinks = Array.prototype.slice.call(readerContent.querySelectorAll("a[href]")).filter(getReaderResource);
+          if (!readerLinks.length) return;
 
           function getLinkUrl(link) {
             if (!link || link.hasAttribute("download")) return false;

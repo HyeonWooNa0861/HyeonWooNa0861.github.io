@@ -101,6 +101,19 @@ class ValidateBlogTest < Minitest::Test
     refute_includes output, token
   end
 
+  def test_non_utf8_cmap_still_scans_ascii_signatures
+    token = "ghp_" + ("z" * 40)
+    write("clean.bcmap", "\xFF\xFEAdobe".b)
+    write("flagged.bcmap", "\xFF\xFE\n#{token}".b)
+    git("add", ".")
+
+    output, status = validate
+    refute status.success?
+    assert_includes output, "flagged.bcmap: possible GitHub token"
+    refute_includes output, "cannot scan for secrets"
+    refute_includes output, token
+  end
+
   def test_pem_and_extensionless_private_keys_are_scanned_without_echoing_content
     encrypted_header = "-----BEGIN " + "ENCRYPTED PRIVATE KEY-----"
     dsa_header = "-----BEGIN " + "DSA PRIVATE KEY-----"

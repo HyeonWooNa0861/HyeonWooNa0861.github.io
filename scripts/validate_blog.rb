@@ -1950,7 +1950,7 @@ end
 
 def scan_repository_secrets(errors)
   repository_text_paths(errors).each do |path|
-    text = path.read(encoding: "UTF-8", invalid: :replace, undef: :replace, replace: "�")
+    text = path.binread.force_encoding(Encoding::UTF_8).scrub
     SECRET_PATTERNS.each do |name, pattern|
       errors << "#{relative_path(path)}: possible #{name}" if text.match?(pattern)
     end

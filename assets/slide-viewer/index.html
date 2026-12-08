@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Lecture PDF Viewer</title>
+  <link rel="stylesheet" href="./viewer.css">
+</head>
+<body>
+  <main class="viewer-shell">
+    <header class="viewer-toolbar" aria-label="PDF navigation">
+      <div class="viewer-navigation">
+        <button type="button" data-previous aria-label="Previous slide">Previous</button>
+        <label class="page-control">
+          <span class="visually-hidden">Slide number</span>
+          <input type="number" min="1" step="1" inputmode="numeric" data-page aria-label="Slide number">
+          <span aria-hidden="true">/</span>
+          <output data-total aria-label="Total slides">-</output>
+        </label>
+        <button type="button" data-next aria-label="Next slide">Next</button>
+      </div>
+      <a class="original-link" data-original target="_blank" rel="noopener" hidden>Open original PDF</a>
+    </header>
+
+    <section class="viewer-stage" data-stage aria-busy="true">
+      <p class="viewer-status" data-status role="status" aria-live="polite">Loading lecture slide...</p>
+      <canvas data-canvas role="img" aria-label="Lecture slide"></canvas>
+      <section class="viewer-error" data-error hidden>
+        <h1>Slide preview unavailable</h1>
+        <p data-error-message>The requested PDF could not be displayed.</p>
+        <a data-error-original target="_blank" rel="noopener" hidden>Open the original PDF</a>
+      </section>
+    </section>
+  </main>
+  <script type="module" src="./viewer.js"></script>
+</body>
+</html>

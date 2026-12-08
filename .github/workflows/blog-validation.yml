@@ -46,6 +46,7 @@ jobs:
           ruby scripts/test_study_assignment_navigation.rb
           ruby scripts/validate_blog.rb
           node scripts/test_resource_reader.cjs
+          node scripts/test_study_slide_links.cjs
           ruby scripts/test_kramdown_math_render.rb
           NODE_PATH="$RUNNER_TEMP/mathjax-audit/node_modules" node scripts/test_mathjax_tex_render_fixture.cjs
           NODE_PATH="$RUNNER_TEMP/mathjax-audit/node_modules" node scripts/test_mathjax_tex_render.cjs
