@@ -13,7 +13,7 @@ function between(startMarker, endMarker) {
 }
 
 const helpers = between(
-  "function getStudySlideViewerUrl(url)",
+  "function getStudySlidePdfUrl(url)",
   "routeStudySlideLinks(readerContent);"
 );
 
@@ -33,12 +33,12 @@ function MutationObserver() {
 const context = vm.createContext({ URL, window, document, MutationObserver });
 vm.runInContext(helpers, context);
 
-const routed = context.getStudySlideViewerUrl(new URL(
+const routed = context.getStudySlidePdfUrl(new URL(
   "https://hyeonwoona0861.github.io/assets/pdfs/study/algorithms/lecture-16-topological-sorting.pdf#page=29"
 ));
 assert.equal(
   routed,
-  "https://hyeonwoona0861.github.io/assets/slide-viewer/index.html?file=%2Fassets%2Fpdfs%2Fstudy%2Falgorithms%2Flecture-16-topological-sorting.pdf#page=29"
+  "https://hyeonwoona0861.github.io/assets/pdfs/study/algorithms/lecture-16-topological-sorting.pdf#page=29"
 );
 
 [
@@ -50,7 +50,7 @@ assert.equal(
   "https://hyeonwoona0861.github.io/assets/pdfs/study/algorithms/lecture.pdf?download=1#page=2",
   "https://hyeonwoona0861.github.io/assets/pdfs/study/%2e%2e/research/paper.pdf#page=2"
 ].forEach(source => {
-  assert.equal(context.getStudySlideViewerUrl(new URL(source)), null, source);
+  assert.equal(context.getStudySlidePdfUrl(new URL(source)), null, source);
 });
 
 function fakeLink(href, attributes = {}) {
@@ -91,12 +91,12 @@ const downloadedSlide = fakeLink(
 );
 assert.equal(context.routeStudySlideLink(downloadedSlide), false);
 
-const encoded = context.getStudySlideViewerUrl(new URL(
+const encoded = context.getStudySlidePdfUrl(new URL(
   "https://hyeonwoona0861.github.io/assets/pdfs/study/C%2B%2B/Lecture%201.pdf#page=7"
 ));
 assert.equal(
   encoded,
-  "https://hyeonwoona0861.github.io/assets/slide-viewer/index.html?file=%2Fassets%2Fpdfs%2Fstudy%2FC%2B%2B%2FLecture+1.pdf#page=7"
+  "https://hyeonwoona0861.github.io/assets/pdfs/study/C%2B%2B/Lecture%201.pdf#page=7"
 );
 
 function figureFixture({ imageHref = null, imageAttributes = {}, pdfHrefs = [], pdfAttributes = [] } = {}) {
@@ -128,8 +128,7 @@ const adcFigure = figureFixture({
   pdfHrefs: ["/assets/pdfs/study/autonomous-driving/lecture-12-object-tracking-01.pdf#page=14"]
 });
 assert.equal(context.routeStudySlideFigure(adcFigure.figure), true);
-assert.ok(adcFigure.imageLink.values.get("href").includes("/slide-viewer/index.html"));
-assert.match(adcFigure.imageLink.values.get("href"), /#page=14$/);
+assert.equal(adcFigure.imageLink.values.get("href"), new URL(adcFigure.pdfLinks[0].values.get("href"), window.location).href);
 
 const bareFigure = figureFixture({
   pdfHrefs: ["/assets/pdfs/study/algorithms/lecture-16-topological-sorting.pdf#page=29"]
@@ -142,7 +141,7 @@ const directPdfFigure = figureFixture({
   imageHref: "/assets/pdfs/study/algorithms/lecture-16-topological-sorting.pdf#page=29"
 });
 assert.equal(context.routeStudySlideFigure(directPdfFigure.figure), true);
-assert.match(directPdfFigure.imageLink.values.get("href"), /\/slide-viewer\/index\.html/);
+assert.equal(directPdfFigure.imageLink.values.get("href"), routed);
 
 const ambiguousFigure = figureFixture({
   imageHref: "/assets/images/example.png",
@@ -200,4 +199,18 @@ assert.ok(routingCall < readerDiscovery, "slide links must be routed before the 
 const embedReturn = layout.indexOf('if (document.documentElement.dataset.readerEmbed === "true") return;');
 assert.ok(routingCall < embedReturn, "embedded Study pages must route slide links before disabling the resource reader");
 
-console.log("PASS: Study PDF page links use the shared viewer while plain, external, download, and unsafe links remain unchanged");
+const legacyPage = fs.readFileSync("assets/slide-viewer/index.html", "utf8");
+const legacyScript = legacyPage.match(/<script>([\s\S]+?)<\/script>/)[1];
+function legacyDestination(file, hash) {
+  let destination = null;
+  const location = { origin: window.location.origin, search: "?" + new URLSearchParams({ file }),
+    hash, replace(url) { destination = url; } };
+  vm.runInNewContext(legacyScript, { location, URL, URLSearchParams });
+  return destination;
+}
+assert.equal(legacyDestination(new URL(routed).pathname, "#page=29"), routed);
+assert.equal(legacyDestination("/assets/pdfs/study/C++/Lecture 1.pdf", ""), window.location.origin + "/assets/pdfs/study/C++/Lecture%201.pdf");
+for (const file of ["https://example.org/file.pdf", "//example.org/a.pdf", "/assets/pdfs/study/../private.pdf", "/assets/pdfs/study/%2Felse.pdf"]) {
+  assert.equal(legacyDestination(file, "#page=1"), null);
+}
+console.log("PASS: Study slides and old bookmarks open the original PDFs; other links are unchanged");

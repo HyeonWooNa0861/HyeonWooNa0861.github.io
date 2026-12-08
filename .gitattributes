@@ -1,5 +1,2 @@
 # Preserve Markdown hard line breaks in downloadable seminar source notes.
 assets/seminars/**/*.md.txt whitespace=-blank-at-eol
-# Keep upstream font/decoder license texts byte-identical to the verified release.
-assets/vendor/pdfjs/**/LICENSE* whitespace=-blank-at-eol,-blank-at-eof
-assets/vendor/pdfjs/cmaps/*.bcmap binary

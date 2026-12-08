@@ -5325,7 +5325,7 @@
           var inertBackground = [];
           var readerModalQuery = window.matchMedia("(max-width: 980px)");
 
-          function getStudySlideViewerUrl(url) {
+          function getStudySlidePdfUrl(url) {
             if (!url || url.origin !== window.location.origin || url.search) return null;
             if (/%(?:2e|2f|5c)/i.test(url.pathname)) return null;
 
@@ -5340,14 +5340,11 @@
             var pageMatch = url.hash.match(/^#page=([1-9][0-9]*)$/);
             if (!pageMatch) return null;
 
-            var viewerUrl = new URL("/assets/slide-viewer/index.html", window.location.origin);
-            viewerUrl.searchParams.set("file", decodedPath);
-            viewerUrl.hash = "page=" + pageMatch[1];
-            return viewerUrl.href;
+            return url.href;
           }
 
-          function configureStudySlideLink(link, viewerUrl) {
-            link.setAttribute("href", viewerUrl);
+          function configureStudySlideLink(link, pdfUrl) {
+            link.setAttribute("href", pdfUrl);
             link.setAttribute("target", "_blank");
             link.setAttribute("rel", "noopener");
             link.setAttribute("data-no-resource-reader", "");
@@ -5366,10 +5363,10 @@
               return false;
             }
 
-            var viewerUrl = getStudySlideViewerUrl(sourceUrl);
-            if (!viewerUrl) return false;
+            var pdfUrl = getStudySlidePdfUrl(sourceUrl);
+            if (!pdfUrl) return false;
 
-            configureStudySlideLink(link, viewerUrl);
+            configureStudySlideLink(link, pdfUrl);
             return true;
           }
 
@@ -5379,7 +5376,7 @@
             var images = figure.querySelectorAll("img");
             if (images.length !== 1) return false;
 
-            var viewerUrls = [];
+            var pdfUrls = [];
             Array.prototype.forEach.call(figure.querySelectorAll("a[href]"), function (link) {
               if (link.hasAttribute("download")) return;
               var sourceUrl;
@@ -5388,10 +5385,10 @@
               } catch (error) {
                 return;
               }
-              var viewerUrl = getStudySlideViewerUrl(sourceUrl);
-              if (viewerUrl && viewerUrls.indexOf(viewerUrl) === -1) viewerUrls.push(viewerUrl);
+              var pdfUrl = getStudySlidePdfUrl(sourceUrl);
+              if (pdfUrl && pdfUrls.indexOf(pdfUrl) === -1) pdfUrls.push(pdfUrl);
             });
-            if (viewerUrls.length !== 1) return false;
+            if (pdfUrls.length !== 1) return false;
 
             var image = images[0];
             var imageLink = image.closest && image.closest("a");
@@ -5404,7 +5401,7 @@
               } catch (error) {
                 return false;
               }
-              var isDirectSlideLink = !!getStudySlideViewerUrl(imageLinkUrl);
+              var isDirectSlideLink = !!getStudySlidePdfUrl(imageLinkUrl);
               var isLocalImagePreview = imageLinkUrl.origin === window.location.origin
                 && !imageLinkUrl.search
                 && /^\/assets\/images\/.+\.(?:avif|gif|jpe?g|png|svg|webp)$/i.test(imageLinkUrl.pathname);
@@ -5414,7 +5411,7 @@
               image.parentNode.insertBefore(imageLink, image);
               imageLink.appendChild(image);
             }
-            configureStudySlideLink(imageLink, viewerUrls[0]);
+            configureStudySlideLink(imageLink, pdfUrls[0]);
             return true;
           }
 
