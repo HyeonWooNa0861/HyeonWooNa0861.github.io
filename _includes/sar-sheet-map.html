@@ -21,10 +21,10 @@
         {% if step.inputs %}<ul class="sar-feed" aria-label="{{ map.synthesis.input_label | escape }}">{% for input in step.inputs %}<li>{{ input | escape }}</li>{% endfor %}</ul>{% endif %}
         <div class="sar-step"><strong>{{ step.name | escape }}</strong><span>{{ step.note | escape }}</span>
           {% case step.slide %}
-          {% when "mask-covariance" %}<a href="{{ '/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-09-1.pdf#page=23' | relative_url }}" target="_blank" rel="noopener" data-no-resource-reader>Lecture PDF · p. 23 (new tab)</a>
-          {% when "conv-tasnet" %}<a href="{{ '/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-07-v2.pdf#page=14' | relative_url }}" target="_blank" rel="noopener" data-no-resource-reader>Lecture PDF · p. 14 (new tab)</a>
-          {% when "gcc-phat" %}<a href="{{ '/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-10-sound-source-localization.pdf#page=5' | relative_url }}" target="_blank" rel="noopener" data-no-resource-reader>Lecture PDF · p. 5 (new tab)</a>
-          {% when "decay-time" %}<a href="{{ '/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-11-sound-propagation-and-synthesis.pdf#page=61' | relative_url }}" target="_blank" rel="noopener" data-no-resource-reader>Lecture PDF · p. 61 (new tab)</a>
+          {% when "mask-covariance" %}<a href="{{ '/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-09-1.pdf#page=23' | relative_url }}">Lecture PDF · p. 23</a>
+          {% when "conv-tasnet" %}<a href="{{ '/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-07-v2.pdf#page=14' | relative_url }}">Lecture PDF · p. 14</a>
+          {% when "gcc-phat" %}<a href="{{ '/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-10-sound-source-localization.pdf#page=5' | relative_url }}">Lecture PDF · p. 5</a>
+          {% when "decay-time" %}<a href="{{ '/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-11-sound-propagation-and-synthesis.pdf#page=61' | relative_url }}">Lecture PDF · p. 61</a>
           {% endcase %}
         </div>
         {% endfor %}

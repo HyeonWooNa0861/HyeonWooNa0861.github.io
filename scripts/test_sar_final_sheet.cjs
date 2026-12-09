@@ -3,6 +3,24 @@ const fs = require("node:fs");
 const vm = require("node:vm");
 
 const source = fs.readFileSync("assets/js/sar-final-sheet.js", "utf8");
+const mapInclude = fs.readFileSync("_includes/sar-sheet-map.html", "utf8");
+
+const pdfLinks = [...mapInclude.matchAll(/<a\s+href="[^"]+\.pdf#page=\d+' \| relative_url }}"([^>]*)>([^<]+)<\/a>/g)];
+assert.equal(pdfLinks.length, 4, "SAR map should expose all four source PDF links to the resource reader");
+for (const [, attributes, label] of pdfLinks) {
+  assert.doesNotMatch(attributes, /\btarget=/, "source PDF links should follow the in-page resource reader");
+  assert.doesNotMatch(attributes, /\bdata-no-resource-reader\b/, "source PDF links must not opt out of the resource reader");
+  assert.doesNotMatch(label, /new tab/i, "source PDF labels must not promise a new tab");
+}
+
+const nonPdfResourceLinks = [...mapInclude.matchAll(/<a\s+href="[^"]+"([^>]*)>/g)]
+  .filter((match) => !match[0].includes(".pdf#page=") && match[1].includes("data-no-resource-reader"));
+assert.equal(nonPdfResourceLinks.length, 6, "SAR map should retain all six non-PDF resource links");
+for (const [, attributes] of nonPdfResourceLinks) {
+  assert.match(attributes, /\btarget="_blank"/, "non-PDF resources should retain new-tab behavior");
+  assert.match(attributes, /\brel="noopener"/, "non-PDF resources should retain opener isolation");
+}
+assert.match(mapInclude, /<a href="#sar-map-channel-sum">/, "SAR map should retain its in-page link");
 
 function input(side) {
   const handlers = {};
@@ -111,4 +129,4 @@ assert.equal(blocked.front.value, "화면에는 남아야 하는 메모");
 assert.equal(blocked.front.printNote.textContent, "화면에는 남아야 하는 메모");
 assert.match(blocked.status.textContent, /Copy your notes/);
 
-console.log("PASS: SAR sheet restores independent notes, mirrors plain text, deletes blanks, degrades without storage, and prints");
+console.log("PASS: SAR map routes source PDFs through the resource reader, preserves other links, and sheet notes work");

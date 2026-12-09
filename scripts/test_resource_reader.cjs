@@ -88,7 +88,7 @@ assert.match(openReader, /readerPanel\.hidden = false;/);
 assert.match(openReader, /data-resource-reader-tab-close/);
 assert.doesNotMatch(openReader, /data-pdf-reader-title|data-resource-reader-kicker|pdf-reader-toolbar/);
 
-const closeReader = between("function closeResourceReader()", "readerLinks\.forEach");
+const closeReader = between("function closeResourceReader()", "function addPickerOption(");
 assert.match(closeReader, /\.frame\.removeAttribute\("src"\);/);
 assert.match(closeReader, /readerPanel\.setAttribute\("aria-hidden", "true"\);/);
 assert.match(closeReader, /readerPanel\.hidden = true;/);
@@ -370,18 +370,33 @@ function readerFixture({ modal = false, inert = true, additionalSources = 0, ext
   content.appendChild(searchResults);
   const mediaListeners = [];
   const media = { matches: modal, addEventListener(type, listener) { mediaListeners.push(listener); } };
+  let notifyAddition;
+  class MutationObserver {
+    constructor(callback) { notifyAddition = node => callback([{addedNodes: [node]}]); }
+    observe() {}
+  }
   class FixtureHTMLElement {}
   if (inert) Object.defineProperty(FixtureHTMLElement.prototype, "inert", { writable: true, value: false });
   const window = {
     location: new URL("https://hyeonwoona0861.github.io/study/example/"),
-    matchMedia() { return media; }
+    matchMedia() { return media; },
+    MutationObserver
   };
   const readerStart = layout.indexOf("function initResourceReader()");
   const readerEnd = layout.indexOf("\n        initResourceReader();", readerStart);
   assert.notEqual(readerStart, -1);
   assert.notEqual(readerEnd, -1);
-  vm.runInNewContext(`${layout.slice(readerStart, readerEnd)}\ninitResourceReader();`, { document, window, URL, HTMLElement: FixtureHTMLElement });
+  vm.runInNewContext(`${layout.slice(readerStart, readerEnd)}\ninitResourceReader();`, { document, window, URL, MutationObserver, HTMLElement: FixtureHTMLElement });
   return {
+    addLink(href) {
+      const link = document.createElement("a");
+      link.href = href;
+      link.setAttribute("data-no-resource-reader", "true");
+      link.setAttribute("target", "_blank");
+      content.appendChild(link);
+      notifyAddition(link);
+      return link;
+    },
     document, content, links, background, searchLink,
     panel: () => document.querySelector("[data-pdf-reader-panel]"),
     tabWraps: () => shell.querySelectorAll(".pdf-reader-tab-wrap"),
@@ -450,7 +465,38 @@ assert.equal(new URL(studyReader.frames()[1].getAttribute("src")).pathname, tran
 studyReader.tabs()[0].dispatch("click");
 assertTabState(studyReader, 0);
 
+for (const modal of [false, true]) {
+  for (const suffix of ["", "#page=29"]) {
+    const path = "/assets/pdfs/study/algorithms/lecture-16-topological-sorting.pdf" + suffix;
+    const view = readerFixture({modal, extraResource: path});
+    const link = view.links.at(-1);
+    for (const gesture of [{metaKey: true}, {ctrlKey: true}, {button: 1}]) {
+      assert.equal(link.dispatch("click", gesture).defaultPrevented, false);
+    }
+    assert.equal(view.panel(), null);
+    assert.equal(link.dispatch("click").defaultPrevented, true);
+    assertTabState(view, 0);
+    const expected = "https://hyeonwoona0861.github.io" + path;
+    assert.equal(view.frames()[0].src, expected);
+    const original = view.panel().querySelector("[data-reader-original-pdf]");
+    assert.equal(original.href, expected);
+    assert.equal(original.getAttribute("target"), "_blank");
+    view.links[3].dispatch("click");
+    assert.equal(original.hidden, true);
+    view.tabs()[0].dispatch("click");
+    assert.equal(original.hidden, false);
+    assert.equal(original.href, expected);
+  }
+}
+
 const desktop = readerFixture();
+const lateView = readerFixture();
+lateView.links[0].dispatch("click");
+const late = lateView.addLink("/assets/pdfs/study/example.pdf#page=3");
+assert.equal(late.hasAttribute("target"), false);
+assert.equal(late.dispatch("click").defaultPrevented, true);
+assert.match(lateView.frames()[1].src, /example\.pdf#page=3$/);
+assert.ok(lateView.panel().querySelector("[data-resource-reader-picker]").options.some(option => option.value === lateView.frames()[1].src));
 desktop.links[0].textContent = "PDF";
 desktop.links[1].textContent = "Named Resource";
 assert.equal(desktop.links[0].dispatch("click", { ctrlKey: true }).defaultPrevented, false, "modified clicks must retain native browser behavior");

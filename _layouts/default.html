@@ -5317,6 +5317,7 @@
           var readerGrid = null;
           var readerTabs = null;
           var readerPicker = null;
+          var originalPdfLink = null;
           var readerCount = null;
           var readerClose = null;
           var readerItems = [];
@@ -5349,12 +5350,9 @@
 
           function configureStudySlideLink(link, pdfUrl) {
             link.setAttribute("href", pdfUrl);
-            link.setAttribute("target", "_blank");
-            link.setAttribute("rel", "noopener");
-            link.setAttribute("data-no-resource-reader", "");
-            link.removeAttribute("aria-haspopup");
-            link.removeAttribute("aria-expanded");
-            link.removeAttribute("data-pdf-reader-link");
+            // Older notes opted out to open the standalone PDF on mobile.
+            link.removeAttribute("target");
+            link.removeAttribute("data-no-resource-reader");
           }
 
           function routeStudySlideLink(link) {
@@ -5437,14 +5435,20 @@
           if ("MutationObserver" in window) {
             new MutationObserver(function (records) {
               records.forEach(function (record) {
-                Array.prototype.forEach.call(record.addedNodes, routeStudySlideLinks);
+                Array.prototype.forEach.call(record.addedNodes, function (node) {
+                  routeStudySlideLinks(node);
+                  if (document.documentElement.dataset.readerEmbed === "true") return;
+                  if (node.matches && node.matches("a[href]")) registerReaderLink(node);
+                  if (node.querySelectorAll) {
+                    Array.prototype.forEach.call(node.querySelectorAll("a[href]"), registerReaderLink);
+                  }
+                });
               });
             }).observe(readerContent, { childList: true, subtree: true });
           }
 
           if (document.documentElement.dataset.readerEmbed === "true") return;
-          readerLinks = Array.prototype.slice.call(readerContent.querySelectorAll("a[href]")).filter(getReaderResource);
-          if (!readerLinks.length) return;
+          Array.prototype.forEach.call(readerContent.querySelectorAll("a[href]"), registerReaderLink);
 
           function getLinkUrl(link) {
             if (!link || link.hasAttribute("download")) return false;
@@ -5623,6 +5627,7 @@
               '  <div class="pdf-reader-toolbar">',
               '    <p class="pdf-reader-count" data-resource-reader-count role="status">0 open</p>',
               '    <div class="pdf-reader-actions">',
+              '      <a href="#" data-reader-original-pdf target="_blank" rel="noopener" hidden>Open original PDF ↗</a>',
               '      <select class="pdf-reader-picker" data-resource-reader-picker aria-label="Add another resource"><option value="">Add a resource…</option></select>',
               '      <button class="pdf-reader-close" data-pdf-reader-close-all type="button" aria-label="Close resource viewer" title="Close resource viewer"><span aria-hidden="true">×</span></button>',
               '    </div>',
@@ -5635,19 +5640,11 @@
             readerGrid = readerPanel.querySelector("[data-resource-reader-grid]");
             readerTabs = readerPanel.querySelector("[data-resource-reader-tabs]");
             readerPicker = readerPanel.querySelector("[data-resource-reader-picker]");
+            originalPdfLink = readerPanel.querySelector("[data-reader-original-pdf]");
             readerCount = readerPanel.querySelector("[data-resource-reader-count]");
             readerClose = readerPanel.querySelector("[data-pdf-reader-close-all]");
 
-            var listedSources = [];
-            readerLinks.forEach(function (link) {
-              var resource = getReaderResource(link);
-              if (!resource || listedSources.indexOf(resource.sourceUrl) !== -1) return;
-              listedSources.push(resource.sourceUrl);
-              var option = document.createElement("option");
-              option.value = resource.sourceUrl;
-              option.textContent = resource.type + " — " + getResourceLabel(link, resource);
-              readerPicker.appendChild(option);
-            });
+            readerLinks.forEach(addPickerOption);
             readerPicker.addEventListener("change", function () {
               var sourceUrl = readerPicker.value;
               readerPicker.value = "";
@@ -5780,6 +5777,9 @@
 
           function activateResourceItem(entry, focusTab) {
             activeReaderItem = entry;
+            originalPdfLink.hidden = entry.resource.type !== "PDF";
+            if (originalPdfLink.hidden) originalPdfLink.removeAttribute("href");
+            else originalPdfLink.href = entry.resource.sourceUrl;
             readerItems.forEach(function (item) {
               var isActive = item === entry;
               item.card.hidden = !isActive;
@@ -5964,7 +5964,21 @@
             }
           }
 
-          readerLinks.forEach(function (link) {
+          function addPickerOption(link) {
+            var resource = getReaderResource(link);
+            if (!resource || Array.prototype.some.call(readerPicker.options, function (option) {
+              return option.value === resource.sourceUrl;
+            })) return;
+            var option = document.createElement("option");
+            option.value = resource.sourceUrl;
+            option.textContent = resource.type + " — " + getResourceLabel(link, resource);
+            readerPicker.appendChild(option);
+          }
+
+          function registerReaderLink(link) {
+            if (readerLinks.indexOf(link) !== -1 || !getReaderResource(link)) return;
+            readerLinks.push(link);
+            if (readerPicker) addPickerOption(link);
             link.setAttribute("data-pdf-reader-link", "");
             link.setAttribute("aria-haspopup", "dialog");
             link.setAttribute("aria-expanded", "false");
@@ -5978,7 +5992,7 @@
               event.preventDefault();
               openResourceReader(link, resource);
             });
-          });
+          }
 
           document.addEventListener("keydown", function (event) {
             if (event.key === "Escape") {

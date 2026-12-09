@@ -67,6 +67,8 @@ function fakeLink(href, attributes = {}) {
 const slide = fakeLink(
   "/assets/pdfs/study/algorithms/lecture-16-topological-sorting.pdf#page=29",
   {
+    "target": "_blank",
+    "data-no-resource-reader": "true",
     "aria-haspopup": "dialog",
     "aria-expanded": "false",
     "data-pdf-reader-link": ""
@@ -74,18 +76,17 @@ const slide = fakeLink(
 );
 assert.equal(context.routeStudySlideLink(slide), true);
 assert.equal(slide.values.get("href"), routed);
-assert.equal(slide.values.get("target"), "_blank");
-assert.equal(slide.values.get("rel"), "noopener");
-assert.equal(slide.values.get("data-no-resource-reader"), "");
-assert.equal(slide.values.has("aria-haspopup"), false);
-assert.equal(slide.values.has("aria-expanded"), false);
-assert.equal(slide.values.has("data-pdf-reader-link"), false);
+assert.equal(slide.values.has("target"), false);
+assert.equal(slide.values.has("data-no-resource-reader"), false);
+assert.equal(slide.values.get("aria-haspopup"), "dialog");
+assert.equal(slide.values.get("aria-expanded"), "false");
+assert.equal(slide.values.has("data-pdf-reader-link"), true);
 
 const plainPdf = fakeLink("/assets/pdfs/study/algorithms/lecture-16-topological-sorting.pdf");
 assert.equal(context.routeStudySlideLink(plainPdf), true);
 assert.equal(plainPdf.values.get("href"), new URL("/assets/pdfs/study/algorithms/lecture-16-topological-sorting.pdf", window.location).href);
-assert.equal(plainPdf.values.get("target"), "_blank");
-assert.equal(plainPdf.values.has("data-no-resource-reader"), true);
+assert.equal(plainPdf.values.has("target"), false);
+assert.equal(plainPdf.values.has("data-no-resource-reader"), false);
 
 const downloadedSlide = fakeLink(
   "/assets/pdfs/study/algorithms/lecture-16-topological-sorting.pdf#page=29",
@@ -136,7 +137,7 @@ const bareFigure = figureFixture({
   pdfHrefs: ["/assets/pdfs/study/algorithms/lecture-16-topological-sorting.pdf#page=29"]
 });
 assert.equal(context.routeStudySlideFigure(bareFigure.figure), true);
-assert.equal(bareFigure.image.parentNode.values.get("target"), "_blank");
+assert.equal(bareFigure.image.parentNode.values.has("target"), false);
 assert.match(bareFigure.image.parentNode.values.get("href"), /#page=29$/);
 
 const directPdfFigure = figureFixture({
@@ -195,8 +196,9 @@ assert.match(helpers, /root\.closest && root\.closest\("figure"\)/);
 
 const routingCall = layout.indexOf("routeStudySlideLinks(readerContent);");
 const readerDiscovery = layout.indexOf(
-  'readerLinks = Array.prototype.slice.call(readerContent.querySelectorAll("a[href]")).filter(getReaderResource);'
+  'Array.prototype.forEach.call(readerContent.querySelectorAll("a[href]"), registerReaderLink);'
 );
+assert.notEqual(readerDiscovery, -1);
 assert.ok(routingCall < readerDiscovery, "slide links must be routed before the resource reader claims them");
 const embedReturn = layout.indexOf('if (document.documentElement.dataset.readerEmbed === "true") return;');
 assert.ok(routingCall < embedReturn, "embedded Study pages must route slide links before disabling the resource reader");
