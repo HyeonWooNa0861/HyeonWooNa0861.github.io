@@ -1,0 +1,26 @@
+.review-paths { margin-block: 1.5rem 2.5rem; }
+.review-paths .review-path {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .65rem 2.3rem;
+  list-style: none;
+  margin: 0;
+  padding: .85rem 0;
+  border-bottom: 1px solid var(--line, #8d98a6);
+}
+.review-paths .review-path li { position: relative; min-width: 0; margin: 0; padding: 0; }
+.review-path li + li::before {
+  content: "→"; position: absolute; left: -1.85rem; top: .65rem;
+  color: var(--accent-strong); font-size: 1.2rem;
+}
+.review-path-edge { display: block; font-size: .85rem; line-height: 1.45; }
+.review-path a small { color: var(--accent-strong); }
+.review-path a { display: inline-flex; align-items: baseline; gap: .5em; min-height: 44px; padding-block: .45rem; box-sizing: border-box; font-weight: 650; }
+.review-path a small { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.review-path a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.page-content :is([id^="adc-lec-"],[id^="sar-lec-"],[id^="algo-lec-"]) { scroll-margin-block-start: 6rem; }
+@media (max-width: 640px) {
+  .review-paths .review-path { grid-template-columns: 1fr; gap: .25rem; }
+  .review-paths .review-path li:not(:first-child) { margin-left: .6rem; padding-left: 1.1rem; border-left: 2px solid var(--accent-soft); }
+  .review-path li + li::before { content: "↓"; left: -.47rem; top: -.3rem; background: var(--bg); }
+}

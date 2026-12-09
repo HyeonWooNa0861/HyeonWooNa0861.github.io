@@ -60,6 +60,9 @@ jobs:
           --strict_front_matter
           --destination "$RUNNER_TEMP/gitblog-site"
 
+      - name: Check final review lecture routes and inline formulas
+        run: ruby scripts/test_final_review_pages.rb "$RUNNER_TEMP/gitblog-site"
+
       - name: Check changed lines for whitespace errors
         env:
           EVENT_NAME: ${{ github.event_name }}

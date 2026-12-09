@@ -3617,6 +3617,7 @@
       };
     </script>
     <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+    {% if page.review_graph %}<link rel="stylesheet" href="{{ '/assets/css/final-review-paths.css' | relative_url }}">{% endif %}
   </head>
   <body class="{% if page.url == '/' %}home-page{% else %}content-page{% endif %}{% if page.collection %} posted-page collection-{{ page.collection | escape }}{% endif %}">
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -5326,6 +5327,10 @@
           var readerModalQuery = window.matchMedia("(max-width: 980px)");
 
           function getStudySlidePdfUrl(url) {
+            return url && url.hash ? getStudyPdfUrl(url) : null;
+          }
+
+          function getStudyPdfUrl(url) {
             if (!url || url.origin !== window.location.origin || url.search) return null;
             if (/%(?:2e|2f|5c)/i.test(url.pathname)) return null;
 
@@ -5337,8 +5342,7 @@
             }
             if (!/^\/assets\/pdfs\/study\/.+\.pdf$/i.test(decodedPath)) return null;
 
-            var pageMatch = url.hash.match(/^#page=([1-9][0-9]*)$/);
-            if (!pageMatch) return null;
+            if (url.hash && !/^#page=[1-9][0-9]*$/.test(url.hash)) return null;
 
             return url.href;
           }
@@ -5363,7 +5367,7 @@
               return false;
             }
 
-            var pdfUrl = getStudySlidePdfUrl(sourceUrl);
+            var pdfUrl = getStudyPdfUrl(sourceUrl);
             if (!pdfUrl) return false;
 
             configureStudySlideLink(link, pdfUrl);

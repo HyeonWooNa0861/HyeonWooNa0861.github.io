@@ -2,8 +2,9 @@
 layout: default
 title: "Speech and Audio Recognition: Final Review"
 date: 2026-12-04 16:30:00 +0900
-last_modified_at: 2026-12-09 11:49:00 +0900
+last_modified_at: 2026-12-09 15:06:00 +0900
 course: "Speech and Audio Recognition"
+review_graph: speech-and-audio-recognition
 topic: "Source separation, beamforming, localization, and room acoustics"
 order: 91
 major_topic: "Speech and Audio Processing"
@@ -17,6 +18,102 @@ keywords: ["Source Separation", "PIT", "MVDR", "Spatial Covariance", "Sound Sour
 [SAR 기말 연습 퀴즈 풀기]({{ "/study/speech-and-audio-recognition/final-quiz/" | relative_url }}){: .button-link }
 
 [공식·기호 정리]({{ "/study/speech-and-audio-recognition/final-sheet/" | relative_url }}){: .button-link }
+
+<nav class="review-paths" aria-labelledby="review-paths-title" lang="ko">
+  <h2 id="review-paths-title">개념 사이의 연결</h2>
+  <ol class="review-path" aria-label="목표 음성의 마스크에서 시작하는 경로">
+    <li><span class="review-path-edge">혼합음에서 목표음을 남깁니다</span><a href="#sar-lec-6"><small>6</small> 목표 음성의 마스크</a></li>
+    <li><span class="review-path-edge">목표가 여러 화자라면</span><a href="#sar-lec-7"><small>7</small> 다중 화자 분리</a></li>
+  </ol>
+  <ol class="review-path" aria-label="마이크 배열과 시간차에서 시작하는 경로">
+    <li><span class="review-path-edge">마이크 간 도착 시간차를 봅니다</span><a href="#sar-lec-8-1"><small>8-1</small> 마이크 배열과 시간차</a></li>
+    <li><span class="review-path-edge">한 방향을 보존하고 간섭을 줄이면</span><a href="#sar-lec-8-2"><small>8-2</small> 빔 패턴과 MVDR</a></li>
+    <li><span class="review-path-edge">필터에 필요한 채널 간 관계를 추정하면</span><a href="#sar-lec-9-1"><small>9-1</small> 공간 공분산</a></li>
+  </ol>
+  <ol class="review-path" aria-label="목표 음성의 마스크에서 시작하는 경로">
+    <li><span class="review-path-edge">시간·주파수 칸의 비중을 추정합니다</span><a href="#sar-lec-6"><small>6</small> 목표 음성의 마스크</a></li>
+    <li><span class="review-path-edge">마스크를 공간 공분산의 가중치로 쓰면</span><a href="#sar-lec-9-2"><small>9-2</small> 마스크 기반 빔포밍</a></li>
+    <li><span class="review-path-edge">계산한 가중치를 실제 신호에 적용하면</span><a href="#sar-lec-9-lab"><small>9 실습</small> MVDR 청취 실습</a></li>
+  </ol>
+  <ol class="review-path" aria-label="공간 공분산에서 시작하는 경로">
+    <li><span class="review-path-edge">필터에 목표음과 잡음의 공분산이 필요합니다</span><a href="#sar-lec-9-1"><small>9-1</small> 공간 공분산</a></li>
+    <li><span class="review-path-edge">두 공분산을 혼합음에서 따로 추정하려면</span><a href="#sar-lec-9-2"><small>9-2</small> 마스크 기반 빔포밍</a></li>
+  </ol>
+  <ol class="review-path" aria-label="공간 공분산에서 시작하는 경로">
+    <li><span class="review-path-edge">채널 사이의 공간 정보를 얻습니다</span><a href="#sar-lec-9-1"><small>9-1</small> 공간 공분산</a></li>
+    <li><span class="review-path-edge">파형 대신 도착 방향을 구한다면</span><a href="#sar-lec-10"><small>10</small> 음원 방향 추정</a></li>
+  </ol>
+  <ol class="review-path" aria-label="파동과 경계 반사에서 시작하는 경로">
+    <li><span class="review-path-edge">벽에 닿은 파동이 반사됩니다</span><a href="#sar-lec-11-1"><small>11-1</small> 파동과 경계 반사</a></li>
+    <li><span class="review-path-edge">마이크에 도착한 반사음을 시간순으로 모으면</span><a href="#sar-lec-11-2"><small>11-2</small> 방 임펄스 응답과 잔향</a></li>
+  </ol>
+</nav>
+
+## 강의별 핵심 설명
+
+각 수업이 어떤 문제에서 출발했고, 다음 방법이 왜 필요해졌는지 강의 순서대로 연결합니다. Lecture 6과 Lecture 7 앞부분은 슬라이드 기준이며, 이후 회차는 슬라이드와 해당 날짜의 강의 설명을 함께 반영했습니다.
+
+### Lecture 6 — 한 채널 분리의 출력과 손실 {#sar-lec-6}
+
+Lecture 6은 denoising, source separation, diarization의 출력이 각각 깨끗한 파형, 여러 source 파형, 화자 활동 구간으로 다르다는 문제에서 시작합니다. 그 뒤 encoder가 혼합음을 표현으로 바꾸고, mask가 목표 성분의 비율을 정하며, decoder가 다시 들을 수 있는 파형을 만드는 흐름을 설명합니다. 이 순서가 필요한 이유는 log-Mel처럼 인식에 유용한 압축 특징만으로는 원래 주파수별 크기와 위상을 유일하게 복원할 수 없기 때문입니다. [Lecture 6 PDF, pp. 2–17](/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-06.pdf#page=2){: target="_blank" rel="noopener" data-no-resource-reader="true" }
+
+PDF 21–28쪽은 MA, SA, waveform loss를 세 단계의 알고리즘이 아니라 **오차를 비교하는 위치가 다른 목적함수**로 나눕니다. MA는 mask, SA는 mask를 적용한 spectrum, waveform loss는 iSTFT 또는 decoder 뒤의 파형을 정답과 비교합니다. 같은 magnitude라도 phase가 다르면 합성 파형이 바뀌므로, PSA·complex mask·waveform 모델이 필요한 이유도 여기서 이어집니다. PDF 29–48쪽의 DCCRN, FullSubNet+, Demucs, Hybrid Transformer Demucs, Band-Split RNN은 이름을 외우기보다 복소 STFT, 파형, 주파수 대역 중 어디에서 정보를 보존하고 문맥을 처리하는지 비교해야 합니다. [Lecture 6 PDF, pp. 21–48](/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-06.pdf#page=21){: target="_blank" rel="noopener" data-no-resource-reader="true" }
+
+### Lecture 7 — 순열 문제에서 긴 문맥과 실제 혼합으로 {#sar-lec-7}
+
+Lecture 7 앞부분의 블라인드 분리에서는 출력 1과 출력 2에 어느 화자가 들어갈지 정해져 있지 않습니다. Deep Clustering은 시간–주파수 칸을 embedding으로 바꾸고 같은 화자의 칸끼리 가깝게 만들어 고정된 출력 번호를 피합니다. PIT는 분리된 출력과 정답의 가능한 순열을 모두 비교해 손실이 가장 작은 대응을 선택합니다. 따라서 DPCL은 칸 사이의 소속 관계를, PIT는 출력과 정답의 대응을 푸는 서로 다른 장치입니다. [Lecture 7 PDF, pp. 7–12](/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-07-v2.pdf#page=7){: target="_blank" rel="noopener" data-no-resource-reader="true" }
+
+10월 29일 후속 전사에서는 TasNet의 learned encoder가 만든 latent vector에 화자별 soft mask를 적용하는 흐름을 실제로 따라갑니다. 이어서 DPRNN이 긴 sequence를 겹치는 chunk로 나누고, chunk 안과 chunk 사이를 번갈아 처리하는 이유를 설명합니다. SepFormer는 같은 dual-path 틀에서 RNN을 self-attention으로 바꾸고, TF-GridNet은 복소 STFT의 시간축과 주파수축을 함께 읽습니다. 후반의 unknown source count, Dynamic Mixing, MixIT는 단순한 최신 모델 목록이 아니라, 고정 출력 수와 clean source 정답이 실제 녹음에서 성립하지 않을 때 학습 문제를 어떻게 다시 정의하는지 보여 줍니다. [Lecture 7 PDF, pp. 13–26](/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-07-v2.pdf#page=13){: target="_blank" rel="noopener" data-no-resource-reader="true" }
+
+### Lecture 8-1 — 도착 거리 차이를 공간 필터로 바꾸기 {#sar-lec-8-1}
+
+11월 3일 전사는 ULA 그림에서 기준 마이크까지 남은 거리 차이를 $$d\sin\theta$$의 배수로 계산한 뒤, 그 거리를 음속으로 나눠 채널별 delay를 얻는 과정을 반복해 설명합니다. 이 계산은 방향을 이미 안다는 가정 아래 각 마이크의 파형을 같은 시각에 맞추기 위한 것입니다. 단순한 scalar 합으로는 주파수마다 다른 위상 지연을 보정할 수 없으므로, Dirac delta와 convolution으로 delay를 표현하고 LTI filter의 출력으로 beamforming을 정의합니다. [Lecture 8-1 PDF, pp. 4–24](/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-08-1.pdf#page=4){: target="_blank" rel="noopener" data-no-resource-reader="true" }
+
+Delay-and-Sum은 목표 방향의 성분을 정렬해 평균하지만 다른 방향을 완전히 제거하지는 않습니다. STFT로 가면 시간 convolution이 주파수별 곱으로 바뀌어 steering vector를 적용하기 쉬워집니다. 같은 배열에서도 주파수가 높을수록 main lobe가 좁아지지만, 마이크 간격이 $$\lambda/2$$보다 커지면 서로 다른 방향이 같은 위상 패턴을 만드는 spatial aliasing이 생깁니다. 따라서 마이크 수, aperture, 간격, 최고 사용 주파수는 독립적으로 고를 수 없습니다. [Lecture 8-1 PDF, pp. 25–29](/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-08-1.pdf#page=25){: target="_blank" rel="noopener" data-no-resource-reader="true" }
+
+### Lecture 8-2 — 고정된 DAS에서 관측 적응형 MVDR로 {#sar-lec-8-2}
+
+11월 5일 전사는 먼저 DAS beam pattern의 side lobe를 짚습니다. Side lobe가 작아도 간섭 자체가 강하면 출력에 남고, main lobe가 넓으면 가까운 두 방향을 구분하기 어렵습니다. 이 한계 때문에 MVDR는 목표 방향의 응답을 1로 고정한 채, 실제 관측의 공분산으로 계산한 출력 power $$\mathbf w^H\mathbf R\mathbf w$$를 최소화합니다. 수업은 이 제약이 없으면 모든 가중치를 0으로 두는 해가 생긴다는 점과, 간섭 방향에 null이 생기는 과정을 연결합니다. [Lecture 8-2 PDF, pp. 4–11](/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-08-2.pdf#page=4){: target="_blank" rel="noopener" data-no-resource-reader="true" }
+
+여기서는 용어를 구분해야 합니다. 혼합 공분산 $$\mathbf R_x$$를 최소화하면 엄밀히 MPDR이고, 잡음 공분산 $$\mathbf R_n$$을 사용하면 MVDR입니다. 등방성 잡음처럼 $$\mathbf R_n=\sigma^2\mathbf I$$이면 MVDR 해는 DAS와 같은 방향이 됩니다. 마이크가 제공하는 자유도에는 한계가 있고, 가까운 방향에 지나치게 깊은 null을 만들면 센서 잡음과 steering mismatch가 커질 수 있습니다. 마지막에는 후보 각도마다 필터를 만들어 출력 power를 비교하는 Capon 방향 추정으로 이어집니다. [Lecture 8-2 PDF, pp. 12–17](/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-08-2.pdf#page=12){: target="_blank" rel="noopener" data-no-resource-reader="true" }
+
+### Lecture 9-1 — 공간 공분산으로 목표와 잡음을 나누기 {#sar-lec-9-1}
+
+11월 10일과 12일 자료를 함께 보면, 이 회차는 DoA를 직접 주지 않아도 다채널 관측에서 공간 통계를 얻는 방법을 설명합니다. ICA는 주파수 bin별 독립성을 사용하지만 bin마다 출력 순서가 바뀔 수 있고, IVA는 한 source의 여러 주파수 성분을 벡터로 묶어 이 permutation 문제를 줄입니다. 이후 핵심은 공간 공분산입니다. 대각 원소는 채널별 power, 비대각 원소는 두 채널의 크기와 위상 관계를 담습니다. 목표와 잡음이 비상관일 때만 혼합 공분산을 두 공분산의 합으로 나눌 수 있습니다. [Lecture 9-1 PDF, pp. 4–12](/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-09-1.pdf#page=4){: target="_blank" rel="noopener" data-no-resource-reader="true" }
+
+11월 12일 전사에서 실제 설명한 범위는 PDF 11–24쪽입니다. MWF는 기준 마이크의 목표와 출력 사이 MSE를 줄이므로 잡음과 음성 왜곡을 함께 절충합니다. Souden MVDR는 목표·잡음 공분산과 기준 마이크를 사용해 목표 gain을 보존합니다. Rank-one 목표 공분산 조건에서는 MWF와 MVDR의 필터 방향이 같아도 gain은 다릅니다. Mask는 혼합 spectrum을 바로 잘라 내는 값이 아니라, 목표 또는 잡음 공분산을 계산할 때 각 시간–주파수 관측의 외적에 주는 가중치입니다. 잡음 mask에 목표 음성이 새면 필터가 목표 방향을 잡음으로 배워 target cancellation을 만들 수 있습니다. [Lecture 9-1 PDF, pp. 11–24](/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-09-1.pdf#page=11){: target="_blank" rel="noopener" data-no-resource-reader="true" }
+
+### Lecture 9-2 — 신경망이 mask, filter, spectrum 중 무엇을 예측하는가 {#sar-lec-9-2}
+
+11월 12일 수업은 PDF 2–11쪽까지 실제 설명했습니다. IPD 같은 채널 간 위상 특징을 입력으로 사용하고, 신경망 mask로 목표·잡음 공분산을 추정한 뒤, 미분 가능한 Souden MVDR를 거쳐 ASR loss를 앞단까지 전달합니다. MIMO-Speech는 여러 화자에 대해 beamforming과 ASR을 함께 수행하고, CTC loss에 PIT를 적용해 출력 화자 순서를 맞춥니다. 이 흐름의 요점은 신경망이 직접 최종 파형을 만들지 않아도 **선형 필터에 필요한 통계**를 예측할 수 있다는 것입니다. 11월 12일에는 FaSNet을 다음 수업으로 예고만 했으므로 그 회차에서 자세히 설명했다고 보지 않습니다. [Lecture 9-2 PDF, pp. 2–11](/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-09-2.pdf#page=2){: target="_blank" rel="noopener" data-no-resource-reader="true" }
+
+11월 17일 수업은 후반 방법들을 이어 설명합니다. FaSNet은 시간영역의 채널별 filter를 직접 예측하고, Beam-TasNet은 DNN 출력으로 공분산을 만든 뒤 원래 혼합 신호에 MVDR를 적용합니다. 슬라이드의 같은 조건에서는 TasNet 직접 출력이 SDR 12.7 dB·WER 21.8%이고, MVDR 출력은 17.2 dB·14.0%입니다. 이는 DNN 추정치를 통계로 평균한 뒤 mixture를 선형 필터링하는 이점을 보여 주는 해당 실험 결과이지, 모든 데이터에서의 우위를 뜻하지 않습니다. TF-GridNet과 SpatialNet은 복소 spectrum을 직접 추정하면서 시간·주파수·채널 문맥을 결합합니다. 따라서 방법을 비교할 때는 입력 표현, 예측 대상, mixture를 다시 필터링하는지, 데이터와 마이크 수가 같은지를 함께 확인해야 합니다. [Lecture 9-2 PDF, pp. 12–25](/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-09-2.pdf#page=12){: target="_blank" rel="noopener" data-no-resource-reader="true" }
+
+### Lecture 9 Lab — 같은 혼합음에서 DoA와 mask 기반 MVDR 비교 {#sar-lec-9-lab}
+
+11월 19일 실습은 이론식을 같은 합성 장면에 적용해 비교합니다. 6 × 5 × 3 m 방, 4 cm 간격의 8채널 ULA, $$RT60=0.25\,\mathrm{s}$$, 목표 20°, 간섭 −40°, SIR 0 dB, 기준 마이크의 센서 잡음 SNR 20 dB를 고정합니다. DoA 기반 MPDR·oracle 잡음 공분산 MVDR, oracle mask 기반 Souden MVDR·MWF, SepFormer 추정 mask 기반 필터가 모두 같은 혼합음을 처리하므로, 입력 조건 차이가 아니라 공간 통계와 필터 선택의 차이를 볼 수 있습니다. [Lecture 9 Lab Guide, pp. 1–7](/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-09-mvdr-lab-guide.pdf#page=1){: target="_blank" rel="noopener" data-no-resource-reader="true" }
+
+결과표에서는 SepFormer의 단일 채널 직접 출력이 SI-SDR 0.67 dB·WER 27.8%였지만, 그 출력으로 mask만 만들고 Souden MVDR를 적용하면 7.73 dB·5.6%가 됩니다. Oracle mask의 Souden MVDR는 SI-SDR 10.29–10.33 dB였지만 WER은 11.1%였고, oracle 잡음 공분산을 쓴 DoA MVDR는 SI-SDR 7.90 dB·WER 5.6%였습니다. 따라서 SI-SDR이 높으면 WER도 반드시 낮다는 결론은 성립하지 않습니다. 또한 이 실습의 평가 target은 건조한 원음이 아니라 기준 마이크에 도달한 **반향 포함 목표 음성**입니다. [Lecture 9 Lab Guide, pp. 8–10](/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-09-mvdr-lab-guide.pdf#page=8){: target="_blank" rel="noopener" data-no-resource-reader="true" }
+
+### Lecture 10 — 빔포머를 방향 탐색기로 뒤집기 {#sar-lec-10}
+
+11월 24일 수업은 두 마이크의 TDOA에서 시작합니다. GCC-PHAT은 cross-spectrum의 크기를 정규화해 위상차가 지지하는 지연 peak를 찾고, SRP-PHAT은 후보 방향이 예측한 여러 마이크 쌍의 지연 점수를 합칩니다. DAS 기반 SRP는 peak가 넓을 수 있어 가까운 두 음원을 합쳐 보지만, Capon spectrum은 각 후보 방향의 gain을 1로 유지하면서 다른 성분을 줄여 더 좁은 peak를 만듭니다. 다만 공분산 역행렬이 필요해 frame 수가 부족하면 불안정합니다. 슬라이드는 경험칙으로 snapshot 수 $$T\ge2M$$일 때 약 3 dB의 SNR 손실을 제시합니다. [Lecture 10 PDF, pp. 2–11](/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-10-sound-source-localization.pdf#page=2){: target="_blank" rel="noopener" data-no-resource-reader="true" }
+
+11월 26일 수업은 MUSIC을 복습하고 반사와 광대역 조건으로 확장했습니다. MUSIC은 공분산의 signal subspace와 noise subspace를 나누고, 후보 steering vector가 noise subspace에 직교하는 방향을 찾습니다. Pseudo-spectrum의 peak 위치가 DoA이며 높이를 음원 power로 읽으면 안 됩니다. 직접음과 반사음이 강하게 상관되면 두 방향이어도 signal covariance가 rank one처럼 보여 분리가 실패할 수 있고, 광대역 음성은 주파수별 결과를 결합해야 합니다. 후반에는 GCC-PHAT 특징을 입력으로 쓰는 학습 기반 SSL, DoA를 LCMV·IPD mask에 넣는 분리, 사건 종류·시각·방향을 함께 추정하는 SELD까지 연결했습니다. ACCDOA·Multi-ACCDOA와 DCASE는 PDF 29–30쪽의 자료 범위이며, 확인된 11월 26일 발화의 직접 설명 범위로 확대하지 않습니다. [Lecture 10 PDF, pp. 12–30](/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-10-sound-source-localization.pdf#page=12){: target="_blank" rel="noopener" data-no-resource-reader="true" }
+
+### Lecture 11-1 · 12월 1일 — 파동 방정식을 FDTD 갱신식으로 바꾸기 {#sar-lec-11-1}
+
+12월 1일 수업은 반사음이 DoA를 흐리는 현상에서 출발해, 그 반사 자체를 어떻게 계산하는지로 질문을 바꿨습니다. 공기 덩어리가 음원에서 마이크까지 이동하는 것이 아니라 압축과 팽창의 변화가 전파된다는 점을 설명하고, 진행파의 주파수·파장·파수와 파동 방정식으로 공간 변화와 시간 변화를 연결했습니다. 고정 경계와 자유 경계에서는 음압과 입자 속도의 반사 부호가 다르며, 실제 벽은 임피던스와 입사각에 따라 일부 에너지를 흡수합니다. [Lecture 11 PDF, pp. 2–24](/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-11-sound-propagation-and-synthesis.pdf#page=2){: target="_blank" rel="noopener" data-no-resource-reader="true" }
+
+FDTD는 시간과 공간의 2차 미분을 중앙차분으로 바꾸고, 인접 격자와 이전 두 시각의 압력으로 다음 상태를 계산합니다. 2 kHz까지 계산하려면 슬라이드 예시처럼 파장당 약 8개 격자를 두어 $$\Delta x\approx2.1\,\mathrm{cm}$$가 필요합니다. 격자를 절반으로 줄이면 3차원 공간 점이 약 8배가 되고 안정 조건 때문에 시간 단계도 약 2배 늘어, 같은 물리 시간을 계산하는 비용이 약 16배가 됩니다. 따라서 FDTD는 회절·간섭·방 모드를 직접 만들 수 있지만 고주파의 큰 방에서는 비쌉니다. 12월 1일 수업은 geometric 또는 ray-based method를 비교 대상으로 소개했으며, 자세한 경로 계산은 다음 수업으로 넘겼습니다. [Lecture 11 PDF, pp. 25–33](/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-11-sound-propagation-and-synthesis.pdf#page=25){: target="_blank" rel="noopener" data-no-resource-reader="true" }
+
+### Lecture 11-2 · 12월 3일 — 경로를 RIR로 모으고 잔향 지표를 구분하기 {#sar-lec-11-2}
+
+12월 3일 수업은 FDTD의 고주파 계산 비용을 복습한 뒤 기하음향으로 넘어갑니다. Image Source Method는 벽 너머의 가상 음원으로 정반사 경로를 찾고, ray tracing은 많은 광선의 반사·흡수·확산을 추적합니다. 저주파의 회절과 방 모드는 파동 기반 계산이 더 잘 설명하고, 고주파에서는 경로 기반 근사가 효율적입니다. 두 접근의 공통 출력은 음원 위치의 impulse가 마이크에 도착한 시간 응답인 RIR입니다. 입력 파형과 RIR을 convolution하면 직접음, 초기 반사, 후기 잔향이 포함된 관측을 합성합니다. [Lecture 11 PDF, pp. 34–60](/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-11-sound-propagation-and-synthesis.pdf#page=34){: target="_blank" rel="noopener" data-no-resource-reader="true" }
+
+잔향 지표는 서로 다른 질문에 답합니다. **RT60**은 에너지 감쇠 곡선이 60 dB 줄어드는 시간을 나타냅니다. 실측에서는 T30의 −5∼−35 dB 또는 EDT의 0∼−10 dB 기울기를 60 dB 감쇠 시간으로 외삽합니다. **DRR**은 직접음 구간과 그 뒤 반사·잔향 구간의 에너지 비입니다. **$$C_{50}$$**은 직접음만이 아니라 직접음 도착 뒤 50 ms까지의 초기 에너지를 분자에 넣고, 그 이후 에너지와 비교합니다. 그러므로 DRR과 $$C_{50}$$은 분할 경계와 의미가 다르며, RT60처럼 감쇠 시간을 재는 지표도 아닙니다. 수업 중 철회한 RT60 그래프 해석은 근거에서 제외하고 PDF 61–64쪽의 정의를 따릅니다. [Lecture 11 PDF, pp. 61–64](/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-11-sound-propagation-and-synthesis.pdf#page=61){: target="_blank" rel="noopener" data-no-resource-reader="true" }
+
+마지막에는 음성·잡음 위치별 RIR을 적용하고 기준 마이크에서 목표 SNR을 맞춰 다채널 합성 데이터를 만드는 흐름을 설명했습니다. 모든 잡음 채널에 같은 gain을 적용해야 마이크 사이의 공간 관계가 보존됩니다. 방 크기, 재료, 배열, 음원 위치를 바꾸는 domain randomization은 한 방에만 맞춘 모델을 피하기 위한 것입니다. PDF 68쪽의 `wav_direct`는 이름과 달리 직접음만이 아니라 직접음 도착부터 50 ms까지의 early 성분을 포함하고, `wav_spatial`은 전체 잔향을 포함합니다. 어떤 파형을 target으로 삼는지는 분리, 잔향 제거, 원거리 ASR 중 어느 과제를 학습하는지에 따라 달라집니다. [Lecture 11 PDF, pp. 65–73](/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-11-sound-propagation-and-synthesis.pdf#page=65){: target="_blank" rel="noopener" data-no-resource-reader="true" }
 
 ## 관측 신호에서 목표 출력까지
 
@@ -32,6 +129,8 @@ keywords: ["Source Separation", "PIT", "MVDR", "Spatial Covariance", "Sound Sour
 같은 `mask`라는 말도 쓰임이 다릅니다. 단일 채널 분리에서는 혼합 표현에 mask를 곱해 목표 표현을 만듭니다. 신경망 기반 MVDR에서는 mask를 시간 프레임의 가중치로 사용해 목표음·잡음의 공간 공분산을 추정합니다.
 
 ## 1. 한 마이크에서 목소리를 나눕니다
+
+이 절의 mask·loss는 [Lecture 6](#sar-lec-6)에서, PIT와 분리 구조의 발전은 [Lecture 7](#sar-lec-7)에서 시작한 강의 흐름입니다.
 
 ### Masking: 혼합음의 각 칸에서 목표 성분을 고릅니다
 
@@ -136,6 +235,8 @@ DPRNN 자체가 두 화자로 제한되지는 않습니다. 출력 수를 고정
 </details>
 
 ## 2. 여러 마이크로 원하는 방향을 남깁니다
+
+도착 시각 정렬은 [Lecture 8-1](#sar-lec-8-1), 관측 적응형 MVDR는 [Lecture 8-2](#sar-lec-8-2), 공분산과 신경망 결합은 [Lecture 9-1](#sar-lec-9-1)·[Lecture 9-2](#sar-lec-9-2)·[Lecture 9 Lab](#sar-lec-9-lab)의 설명으로 이어집니다.
 
 ### Delay-and-Sum: 목표 방향의 도착 시각을 맞춰 더합니다
 
@@ -332,6 +433,8 @@ $$\mathbf{U}_N$$은 잡음 부분공간의 정규직교 기저입니다. 분모�
 
 ## 4. 방이 소리를 바꾸는 과정을 계산합니다
 
+파동과 격자의 관계는 [12월 1일 Lecture 11](#sar-lec-11-1), RIR과 잔향 지표의 구분은 [12월 3일 Lecture 11](#sar-lec-11-2)에서 설명한 순서로 확인할 수 있습니다.
+
 ### FDTD: 파동 방정식을 격자에서 시간순으로 계산합니다
 
 FDTD는 방을 격자로 나누고 주변 점의 음압으로 다음 시각의 음압을 계산합니다. 한 단계에서 파동이 지나치게 많은 격자를 건너뛰지 않도록 CFL 안정 조건을 지켜야 합니다. 1차원 표준 격자에서는 다음 조건을 사용합니다.
@@ -342,7 +445,7 @@ $$
 
 $$c$$는 음속, $$\Delta t$$는 시간 간격, $$\Delta x$$는 격자 간격입니다. $$\Delta x=3.43\,\mathrm{cm}$$이고 $$c=343\,\mathrm{m/s}$$이면 $$\Delta t$$는 최대 0.10 ms입니다. 0.20 ms를 쓰면 한 단계에 파동이 두 칸을 이동해 조건을 어깁니다.
 
-계산된 impulse 응답이 RIR입니다. 입력과 RIR을 convolution하면 방에서 녹음될 파형을 얻습니다. 첫 도착은 직접음, 뒤의 반사와 긴 꼬리는 초기 반사와 후기 잔향입니다. RT60은 60 dB 감쇠 시간, DRR은 직접음과 나머지의 에너지 비, $$C_{50}$$은 직접음 도착 뒤 50 ms 전후의 에너지 비입니다.
+계산된 impulse 응답이 RIR입니다. 입력과 RIR을 convolution하면 방에서 녹음될 파형을 얻습니다. 첫 도착은 직접음, 뒤의 반사와 긴 꼬리는 초기 반사와 후기 잔향입니다. RT60은 60 dB 감쇠 시간, DRR은 직접음과 나머지의 에너지 비, $$C_{50}$$은 직접음 도착부터 50 ms까지와 그 이후의 에너지 비입니다.
 
 <figure>
   <a href="{{ "/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-11-sound-propagation-and-synthesis.pdf#page=29" | relative_url }}" target="_blank" rel="noopener" data-no-resource-reader><img src="{{ "/assets/images/study/speech-and-audio-recognition/final-review/lecture-11-p29-fdtd-grid.png" | relative_url }}" alt="방 평면을 격자로 나누고 음원 마이크 가구와 격자 간격을 표시한 FDTD 강의 슬라이드" loading="lazy"></a>
@@ -401,7 +504,7 @@ ISM은 벽 너머의 거울 위치에 가상 음원을 두어 정반사 경로�
 | T30 | -5 dB부터 -35 dB까지의 기울기를 60 dB로 외삽 | 안정적인 중간 감쇠 구간은 얼마나 깁니까? |
 | EDT | 처음 10 dB 감쇠를 60 dB로 외삽 | 처음 느끼는 울림은 얼마나 빠르게 줄어듭니까? |
 | DRR | 직접음 에너지와 나머지 에너지의 비 | 직접음이 반사음보다 얼마나 강합니까? |
-| $$C_{50}$$ | 직접음 도착 뒤 50 ms 전후의 에너지 비 | 말소리의 초기 에너지가 후기 잔향보다 얼마나 강합니까? |
+| $$C_{50}$$ | 직접음 도착부터 50 ms까지와 그 이후의 에너지 비 | 말소리의 초기 에너지가 후기 잔향보다 얼마나 강합니까? |
 
 EDC는 RIR 뒤쪽부터 남은 에너지를 누적해 dB로 표시합니다.
 
@@ -448,7 +551,7 @@ Sabine 값은 실제 RIR에서 측정한 T30이나 EDT와 반드시 같지 않�
 
 방·재료·배열·음원 위치를 바꾸는 domain randomization은 한 공간에만 맞춘 모델을 피합니다. 분리와 잔향 제거는 서로 다른 정답 파형을 요구하므로 합성 데이터의 target도 과제에 맞춰 정해야 합니다. [Lecture 11 PDF, pp. 65–73](/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-11-sound-propagation-and-synthesis.pdf#page=65){: target="_blank" rel="noopener" data-no-resource-reader="true" }
 
-실습 자료의 `wav_direct`는 직접음만이 아니라 직접음 뒤 40 ms 안의 반사까지 남깁니다. 80 ms 반사는 빠지고, 전체 RIR을 적용한 `wav_spatial`에는 두 반사가 모두 남습니다. [Lecture 11 PDF, p. 68](/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-11-sound-propagation-and-synthesis.pdf#page=68){: target="_blank" rel="noopener" data-no-resource-reader="true" }
+실습 자료의 `wav_direct`는 이름과 달리 직접음만이 아니라 직접음 도착부터 50 ms까지의 early 성분을 남깁니다. 50 ms 이후 반사는 빠지고, 전체 RIR을 적용한 `wav_spatial`에는 후기 잔향까지 남습니다. 이 50 ms 분할은 PDF 68쪽의 target 정의이며, 특정 반사가 40 ms에 있다는 예시와 혼동하면 안 됩니다. [Lecture 11 PDF, p. 68](/assets/pdfs/study/speech-and-audio-recognition/speech-audio-lecture-11-sound-propagation-and-synthesis.pdf#page=68){: target="_blank" rel="noopener" data-no-resource-reader="true" }
 
 </details>
 

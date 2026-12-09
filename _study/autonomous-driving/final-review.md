@@ -4,6 +4,7 @@ date: 2026-12-01 22:20:00 +0900
 last_modified_at: 2026-12-09 11:40:00 +0900
 title: "Autonomous Driving Computing: Final Review"
 course: "Autonomous Driving"
+review_graph: autonomous-driving
 topic: "Object Tracking, Motion Prediction, Planning, Control, and Simulation"
 order: 93
 major_topic: "Autonomous Systems"
@@ -31,6 +32,98 @@ keywords:
 | 제어(Control) | 주어진 궤적, 현재 차량 상태 | 조향·가속·제동 명령 | 계획을 제때 따라가는가? |
 | 시뮬레이션(Simulation) | 현재 상태, 행동, 환경 | 다음 상태와 센서 관측 | 모의 환경에서만 잘 달리는가? |
 
+<nav class="review-paths" aria-labelledby="review-paths-title" lang="ko">
+  <h2 id="review-paths-title">개념 사이의 연결</h2>
+  <ol class="review-path" aria-label="검출과 추적에서 시작하는 경로">
+    <li><span class="review-path-edge">프레임마다 차를 검출합니다</span><a href="#adc-lec-12"><small>12</small> 검출과 추적</a></li>
+    <li><span class="review-path-edge">가려진 뒤에도 같은 차를 찾으면</span><a href="#adc-lec-13"><small>13</small> 가려진 차량의 ID</a></li>
+    <li><span class="review-path-edge">그 차의 이동 기록이 쌓이면</span><a href="#adc-lec-14"><small>14</small> 주변 차량의 미래 경로</a></li>
+  </ol>
+  <ol class="review-path" aria-label="주변 차량의 미래 경로에서 시작하는 경로">
+    <li><span class="review-path-edge">주변 차량의 움직임을 예측합니다</span><a href="#adc-lec-14"><small>14</small> 주변 차량의 미래 경로</a></li>
+    <li><span class="review-path-edge">차선과 이동 기록을 선분으로 읽으면</span><a href="#adc-lec-15"><small>15</small> VectorNet과 예측 오차</a></li>
+    <li><span class="review-path-edge">목적지가 하나로 정해지지 않으면</span><a href="#adc-lec-16"><small>16</small> 여러 미래 경로</a></li>
+  </ol>
+  <ol class="review-path" aria-label="여러 미래 경로에서 시작하는 경로">
+    <li><span class="review-path-edge">주변 차의 가능한 미래를 얻습니다</span><a href="#adc-lec-16"><small>16</small> 여러 미래 경로</a></li>
+    <li><span class="review-path-edge">이제 내 차의 행동을 정하면</span><a href="#adc-lec-17"><small>17</small> 경로와 행동 결정</a></li>
+    <li><span class="review-path-edge">그 행동을 데이터에서 직접 배운다면</span><a href="#adc-lec-18"><small>18</small> 운전 모방과 폐루프 학습</a></li>
+  </ol>
+  <ol class="review-path" aria-label="운전 모방과 폐루프 학습에서 시작하는 경로">
+    <li><span class="review-path-edge">조향 명령만 보면 판단 이유가 보이지 않습니다</span><a href="#adc-lec-18"><small>18</small> 운전 모방과 폐루프 학습</a></li>
+    <li><span class="review-path-edge">후보 궤적별 비용을 드러내면</span><a href="#adc-lec-19"><small>19</small> 후보 궤적의 비용</a></li>
+    <li><span class="review-path-edge">고른 궤적이 안전하고 편안한지 평가하면</span><a href="#adc-lec-20"><small>20</small> 계획 평가와 언어 지시</a></li>
+  </ol>
+  <ol class="review-path" aria-label="계획 평가와 언어 지시에서 시작하는 경로">
+    <li><span class="review-path-edge">주행 시스템이 행동을 냅니다</span><a href="#adc-lec-20"><small>20</small> 계획 평가와 언어 지시</a></li>
+    <li><span class="review-path-edge">그 행동이 다음 관측을 바꾼다면</span><a href="#adc-lec-21"><small>21</small> 시뮬레이션과 평가</a></li>
+  </ol>
+</nav>
+
+## 강의별 핵심 설명
+
+아래 순서는 강의가 실제로 연결한 문제 해결 흐름입니다. 각 회차의 슬라이드와 전사에서 반복해 설명한 예를 중심으로 정리했습니다.
+
+### Lecture 12 — 검출 상자를 같은 객체로 연결합니다 {#adc-lec-12}
+
+12강은 한 frame의 object detection을 여러 frame의 object tracking으로 확장합니다. 먼저 각 검출 box에 ID를 붙이고, 다음 frame의 box와 중심점 거리를 계산해 가능한 연결을 이분 그래프로 표현합니다. 그러나 각 track이 가장 가까운 detection을 독립적으로 고르면 같은 detection에 여러 ID가 몰릴 수 있습니다. 그래서 Hungarian algorithm으로 한 track과 한 detection을 한 번씩만 사용하면서 전체 연결 비용이 최소인 배정을 찾습니다. 강의는 세 작업자에게 세 일을 배정하는 비용 행렬을 행·열 단위로 줄여 최소 비용 26을 얻는 예로 이 과정을 설명합니다. 검출 수와 기존 track 수가 다를 때는 dummy 행이나 열로 정사각 행렬을 만든 뒤, 남은 detection에는 새 ID를 부여합니다. ([Lecture 12, pp. 15–29]({{ "/assets/pdfs/study/autonomous-driving/lecture-12-object-tracking-01.pdf#page=15" | relative_url }}))
+
+이 회차의 강조점은 **가까운 쌍 하나가 아니라 전체 일대일 배정**입니다. 다만 Hungarian algorithm은 주어진 비용 행렬의 최적 배정만 구합니다. box가 흔들리거나 잠시 사라졌을 때 다음 위치를 추정하지는 못하므로, [13강의 motion model과 appearance](#adc-lec-13)가 이 한계를 보완합니다.
+
+### Lecture 13 — 움직임을 예측해 ID를 안정시킵니다 {#adc-lec-13}
+
+13강은 detection noise와 occlusion 때문에 거리 기반 연결이 흔들리는 문제에서 출발합니다. Kalman filter는 등속도 motion model과 실제 detection을 함께 사용해 현재 위치를 추정합니다. detection이 한 frame 빠져도 이전 속도로 다음 위치를 예상할 수 있고, 관측이 돌아오면 prediction과 measurement를 다시 결합합니다. SORT는 이 prediction, bounding box IoU, Hungarian assignment를 한 pipeline으로 묶습니다. DeepSORT는 객체 영역의 appearance feature와 cosine similarity를 더해 비슷한 위치에서 객체가 교차할 때 ID를 구분합니다. ([Lecture 13, pp. 8–14]({{ "/assets/pdfs/study/autonomous-driving/lecture-13-object-tracking-02.pdf#page=8" | relative_url }}))
+
+성능 평가는 MOTA로 이어집니다. 슬라이드의 두 사례는 frame별 FN, FP, ID switch를 실제 객체 수와 함께 세어 MOTA가 0과 $$1/6$$이 되는 과정을 보여 줍니다. 따라서 높은 MOTA는 detection과 ID 유지의 누적 오류가 적다는 뜻이지, box 위치 오차 자체가 작다는 뜻은 아닙니다. ([Lecture 13, p. 16]({{ "/assets/pdfs/study/autonomous-driving/lecture-13-object-tracking-02.pdf#page=16" | relative_url }})) 안정된 ID와 이동 이력이 생기면 다음 질문은 그 actor가 앞으로 어디로 갈지입니다.
+
+### Lecture 14 — 주변 문맥과 예측 불확실성을 함께 표현합니다 {#adc-lec-14}
+
+14강은 tracking 결과, HD map, 주변 actor가 미래 궤적에 미치는 영향을 CNN이 읽을 수 있는 raster image로 바꿉니다. 예측 대상을 정해진 pixel에 놓고 진행 방향이 위를 향하게 회전한 뒤, 차도·인도·횡단보도·차선과 주변 actor의 현재 및 과거 위치를 색과 밝기로 구분합니다. 강의의 300×300 image와 0.1 m/pixel 예는 좌표계를 고정하면 서로 다른 장면도 대상 차량 중심의 비슷한 문제로 바뀐다는 점을 보여 줍니다. ([Lecture 14, pp. 17–21]({{ "/assets/pdfs/study/autonomous-driving/lecture-14-prediction-01.pdf#page=17" | relative_url }}))
+
+미래는 한 점으로 확정되지 않으므로 모델은 위치 평균뿐 아니라 시점별 표준편차도 예측할 수 있습니다. 오차가 큰데 확신까지 높으면 큰 손실을 주고, 표준편차를 무조건 키워 손실을 피하지 못하게 log 항을 함께 둡니다. 속도·가속도·방향 변화율도 raster feature에 연결하며, $$H$$개 미래 시점의 좌표만 내면 $$2H$$개, 불확실성까지 내면 $$3H$$개 값이 필요합니다. ([Lecture 14, pp. 22–27]({{ "/assets/pdfs/study/autonomous-driving/lecture-14-prediction-01.pdf#page=22" | relative_url }})) 다음 회차는 raster의 빈 공간 계산과 해상도 한계를 줄이기 위해 vector 표현으로 바꿉니다.
+
+### Lecture 15 — 도로와 이동 기록을 polyline 관계로 읽습니다 {#adc-lec-15}
+
+15강의 VectorNet은 차선·횡단보도와 actor history에서 key point를 뽑아 연결하고, 시작점·끝점·객체 종류·도로 종류·polyline ID를 가진 vector로 표현합니다. MLP와 max pooling으로 각 polyline의 feature를 만든 뒤 self-attention으로 멀리 떨어진 lane, crosswalk, actor 사이의 상호작용을 계산합니다. 일부 polyline feature를 가리고 주변 정보로 복원하는 보조 과제는 BERT의 빈칸 복원과 비슷합니다. 추가 label 없이도 전체 장면 관계를 학습하도록 유도한다는 점이 핵심입니다. ([Lecture 15, pp. 11–21]({{ "/assets/pdfs/study/autonomous-driving/lecture-15-prediction-02.pdf#page=11" | relative_url }}))
+
+손실 설명에서는 L2가 큰 outlier에 민감하고 L1은 0 근처에서 gradient가 불연속이라는 차이를 비교한 뒤 Huber loss를 사용합니다. 강의 예제의 잔차 0.8, 0.5, 3.0은 $$\delta=1$$에서 각각 0.32, 0.125, 2.5의 손실을 만듭니다. 마지막에는 모든 예측 시점의 평균 거리인 ADE와 마지막 시점 거리인 FDE를 구분합니다. ([Lecture 15, pp. 22–26]({{ "/assets/pdfs/study/autonomous-driving/lecture-15-prediction-02.pdf#page=22" | relative_url }})) 표현이 좋아져도 미래를 하나만 출력하면 여러 의도를 평균내는 문제가 남습니다.
+
+### Lecture 16 — 종점을 먼저 고르고 여러 미래를 남깁니다 {#adc-lec-16}
+
+16강은 직진과 좌회전이 모두 가능한데 단일 모델이 둘 사이의 존재하지 않는 경로를 내는 mode averaging을 먼저 보여 줍니다. TNT는 예측 마지막 시점에 actor가 있을 수 있는 target을 먼저 만듭니다. 차량 target은 차선 중심선을 따라, 보행자 target은 현재 위치 주변 grid에서 뽑습니다. 논문 설정의 $$N=1000$$개 후보마다 score와 offset을 예측하고, 상위 $$M=50$$개 target만 다음 단계로 보냅니다. ([Lecture 16, pp. 7–19]({{ "/assets/pdfs/study/autonomous-driving/lecture-16-prediction-03.pdf#page=7" | relative_url }}))
+
+각 target을 조건으로 중간 trajectory를 생성하면 “어디로 갈지”가 정해져 의도 불확실성이 줄어듭니다. 그다음 전체 경로를 다시 채점하고, NMS와 비슷하게 서로 너무 가까운 후보를 제거해 최종 $$K=6$$개를 남깁니다. ([Lecture 16, pp. 20–22]({{ "/assets/pdfs/study/autonomous-driving/lecture-16-prediction-03.pdf#page=20" | relative_url }})) 높은 target score와 좋은 전체 trajectory score는 같은 뜻이 아닙니다. Prediction이 다른 actor의 가능한 미래를 주면, [17강의 planning](#adc-lec-17)은 그 가능성 속에서 ego vehicle이 할 일을 정합니다.
+
+### Lecture 17 — Route, Behavior, Motion을 서로 다른 수준에서 정합니다 {#adc-lec-17}
+
+17강은 planning을 목적지까지의 큰 길, 현재 상황의 행동, 실제로 따라갈 세부 궤적으로 나눕니다. Route planning은 도로 지점을 node, 진행 가능한 방향을 edge, 거리나 예상 시간을 weight로 둔 directed graph에서 경로를 찾습니다. Dijkstra는 출발점부터의 누적 비용이 작은 node부터 확정하고, `A*`는 여기에 목적지까지 남은 비용의 추정값을 더해 탐색 우선순위를 정합니다. ([Lecture 17, pp. 18–23]({{ "/assets/pdfs/study/autonomous-driving/lecture-17-planning-control-01.pdf#page=18" | relative_url }}))
+
+Behavior planning은 정해진 route 위에서 차선 변경, 추월, 양보, 속도 유지 같은 결정을 내립니다. 강의의 FSM 예는 감속·정지·주행 상태와 전이 조건을 사용하며, 교차로 접근·정지선·교차로 내부에서 행동이 달라짐을 보여 줍니다. Motion planning은 이 결정을 차량의 steering·acceleration 제약을 만족하는 path 또는 시간 trajectory로 구체화합니다. 평행 주차처럼 여러 번 방향을 바꾸는 상황은 단순 route만으로 해결되지 않는 예입니다. ([Lecture 17, pp. 25–34]({{ "/assets/pdfs/study/autonomous-driving/lecture-17-planning-control-01.pdf#page=25" | relative_url }})) Control은 계획한 궤적을 운전대·가속·브레이크 신호로 실행합니다.
+
+### Lecture 18 — Open-loop 모방과 Closed-loop 상호작용을 비교합니다 {#adc-lec-18}
+
+18강은 modular pipeline의 장점과 한계를 함께 설명합니다. 각 module은 AP, MOTA, ADE·FDE처럼 분명한 목표와 지표를 갖지만, 앞단의 오탐·미탐이 뒤로 누적되고 순차 실행의 latency가 늘며 uncertainty를 다음 module에 전달하기 어렵습니다. End-to-end 방식은 sensor에서 actuator command까지 하나의 학습 문제로 연결합니다. ([Lecture 18, pp. 8–12]({{ "/assets/pdfs/study/autonomous-driving/lecture-18-planning-control-02.pdf#page=8" | relative_url }}))
+
+Open-loop behavior cloning은 사람 운전자의 영상과 steering 기록을 정답으로 사용합니다. NVIDIA 사례는 좌·중앙·우 camera와 약 72시간의 주행 자료로 CNN을 학습하지만, 모델이 낸 잘못된 조작이 다음 입력을 바꾸는 상황은 기록 데이터에서 경험하지 못합니다. Closed-loop reinforcement learning은 행동이 환경을 바꾸고 observation과 reward가 돌아오게 합니다. Learning to Drive in a Day 사례의 actor는 steering과 speed를 내고 critic은 state–action value를 평가합니다. 실제와 비슷한 입력 분포를 경험할 수 있지만 실제 도로에서 위험한 시행착오를 반복하기 어렵습니다. ([Lecture 18, pp. 14–33]({{ "/assets/pdfs/study/autonomous-driving/lecture-18-planning-control-02.pdf#page=14" | relative_url }})) 중간 판단을 진단하기 어렵다는 문제는 [19강의 interpretable planner](#adc-lec-19)로 이어집니다.
+
+### Lecture 19 — 실행 가능한 후보 위에서 비용을 비교합니다 {#adc-lec-19}
+
+19강의 Neural Motion Planner는 LiDAR 10 sweeps와 rasterized HD map을 BEV에서 함께 처리합니다. Perception head는 주변 actor의 현재·미래 box를, cost volume head는 미래 시각별 각 위치의 주행 비용을 출력합니다. 즉 command만 내는 end-to-end model보다 중간 판단을 확인할 수 있습니다. ([Lecture 19, pp. 14–19]({{ "/assets/pdfs/study/autonomous-driving/lecture-19-planning-control-03.pdf#page=14" | relative_url }}))
+
+각 미래 시각의 최소 비용 pixel만 연결하면 차량이 순간적으로 방향을 바꾸거나 물리 한계를 넘는 경로가 될 수 있습니다. 강의는 steering angle과 acceleration으로 실행 가능한 trajectory를 먼저 sampling하고, 각 후보가 시간별로 지나는 위치의 cost를 더한 뒤 최솟값을 고르는 순서를 강조합니다. 정답 cost volume은 없으므로 사람의 trajectory 비용이 sampled negative보다 margin만큼 낮아지도록 max-margin loss로 학습합니다. ([Lecture 19, pp. 20–28]({{ "/assets/pdfs/study/autonomous-driving/lecture-19-planning-control-03.pdf#page=20" | relative_url }})) 낮은 pixel cost가 곧 주행 가능한 trajectory를 뜻하지 않으며, negative도 단지 비교 후보일 뿐 자동으로 불가능한 경로가 되는 것은 아닙니다.
+
+### Lecture 20 — 계획을 여러 지표로 평가하고 언어 지시와 연결합니다 {#adc-lec-20}
+
+20강은 먼저 L2 distance, future collision rate, lane violation을 분리해 봅니다. 같은 3초 예측에서 imitation learning은 실제 궤적에 더 가깝지만, Neural Motion Planner는 collision과 lane violation이 더 낮은 표를 제시합니다. 따라서 사람 경로와의 거리가 작다는 사실만으로 더 안전하다고 결론낼 수 없습니다. ([Lecture 20, pp. 7–10]({{ "/assets/pdfs/study/autonomous-driving/lecture-20-planning-control-04.pdf#page=7" | relative_url }}))
+
+GPT-Driver는 text-only LLM이 sensor를 직접 읽기 어렵다는 문제를 perception·prediction 결과와 ego state를 문장과 숫자 token으로 바꾸어 해결합니다. 주변 객체, 주행 목표, 과거 경유점으로 prompt를 만들고 Thoughts, Meta Action, Trajectory를 출력한 뒤 좌표를 control에 사용합니다. LMDrive는 RGB·LiDAR feature를 Q-Former와 adapter로 language model 표현에 맞추고 navigation instruction, history와 함께 읽어 control signal과 지시 완료 여부를 냅니다. ([Lecture 20, pp. 12–39]({{ "/assets/pdfs/study/autonomous-driving/lecture-20-planning-control-04.pdf#page=12" | relative_url }})) 언어 reasoning은 중간 판단을 읽게 하지만 그럴듯한 설명만으로 안전을 보장하지는 않습니다.
+
+### Lecture 21 — 위험한 다음 상태를 Simulation에서 만듭니다 {#adc-lec-21}
+
+21강은 open-loop data collection의 시간·비용과 distribution shift, 실제 도로 closed-loop 시행착오의 위험을 한 문제로 묶습니다. 두 방식 모두 사고가 날 만한 edge case를 충분히 모으기 어렵기 때문에 행동이 다음 상태와 sensor observation을 바꾸는 simulation이 필요합니다. ([Lecture 21, pp. 9–18]({{ "/assets/pdfs/study/autonomous-driving/lecture-21-simulation.pdf#page=9" | relative_url }}))
+
+CARLA 같은 physics-based simulator는 도로, 차량, sensor 규칙과 내부 상태를 사람이 정의하므로 같은 조건을 반복하고 정답을 얻기 쉽지만 rendering과 physics가 현실과 다를 수 있습니다. Diffusion-based simulator는 forward noising과 U-Net의 reverse denoising을 학습하고, cross-attention으로 text나 trajectory 조건을 넣어 장면을 생성합니다. Epona는 이를 자율주행 world model에 적용한 예입니다. ([Lecture 21, pp. 19–28]({{ "/assets/pdfs/study/autonomous-driving/lecture-21-simulation.pdf#page=19" | relative_url }})) 생성 영상이 자연스럽다는 사실은 차량 운동, 충돌, 장기 일관성이 정확하다는 뜻이 아니므로 sim-to-real과 planner 성능을 별도로 검증해야 합니다. 이 회차가 앞선 tracking–prediction–planning–control 흐름을 실제 행동 피드백 속에서 시험하는 마지막 연결점입니다.
+
 
 ## 다섯 단계의 핵심 동작
 
@@ -52,7 +145,7 @@ $$t$$는 화면 번호입니다. 분자는 그 화면에서 놓친 물체($$FN_t
 
 Object detection은 현재 frame의 box를 찾습니다. Object tracking은 다음 frame의 box가 이전의 어느 객체인지 연결해 같은 ID를 유지합니다. 이를 **data association**이라고 합니다.
 
-이전 track $i$와 현재 detection $j$의 연결 비용을 $C_{ij}$라고 하겠습니다. 중심점 거리, IoU, motion prediction, appearance feature 등을 비용에 사용할 수 있습니다. 각 track이 가장 가까운 detection을 따로 고르면 한 detection에 여러 ID가 몰릴 수 있습니다. Hungarian algorithm은 **행과 열을 한 번씩만 선택하면서 전체 비용합이 최소인 배정**을 찾습니다.
+이전 track $$i$$와 현재 detection $$j$$의 연결 비용을 $$C_{ij}$$라고 하겠습니다. 여기서 $$i$$는 이전 frame에서 이어 오던 객체 번호, $$j$$는 현재 frame에서 새로 찾은 detection 번호입니다. $$C_{ij}$$는 두 객체가 서로 같은 객체라고 연결할 때 드는 비용입니다. 중심점 거리, IoU, motion prediction, appearance feature 등을 비용에 사용할 수 있습니다. 각 track이 가장 가까운 detection을 따로 고르면 한 detection에 여러 ID가 몰릴 수 있습니다. Hungarian algorithm은 **행과 열을 한 번씩만 선택하면서 전체 비용합이 최소인 배정**을 찾습니다.
 
 검출 수와 track 수가 다르면 dummy 행이나 열로 정사각 행렬을 만들 수 있습니다. Dummy는 계산 형태를 맞출 뿐입니다. 새 track 생성, 가림 유지, 연결 거절은 threshold와 track lifecycle 규칙이 따로 결정합니다.
 
@@ -168,7 +261,7 @@ $$
   <figcaption>Source: <a href="{{ "/assets/pdfs/study/autonomous-driving/lecture-17-planning-control-01.pdf#page=12" | relative_url }}">Lecture 17, p. 12</a>. 가운데 BEV 장면에서 장애물과 다른 actor의 미래를 먼저 보고, 그 사이로 ego vehicle이 따라갈 안전한 path 또는 시간 trajectory를 만든다고 읽습니다.</figcaption>
 </figure>
 
-Route planning은 도로망을 weighted directed graph로 보고 Dijkstra나 A*로 경로를 찾을 수 있습니다. A*는 현재까지의 비용 $g$와 남은 비용 추정 $h$를 합친 $f=g+h$로 탐색 순서를 정합니다. Behavior planning의 FSM은 전환 조건을 읽기 쉽지만, 정의하지 않은 상태와 guard 충돌을 자동으로 없애지 않습니다.
+Route planning은 도로망을 weighted directed graph로 보고 Dijkstra나 `A*`로 경로를 찾을 수 있습니다. `A*`는 현재까지의 비용 $$g$$와 남은 비용 추정 $$h$$를 합친 $$f=g+h$$로 탐색 순서를 정합니다. Behavior planning의 FSM은 전환 조건을 읽기 쉽지만, 정의하지 않은 상태와 guard 충돌을 자동으로 없애지 않습니다.
 
 Motion planning은 선택한 behavior를 실제로 움직일 수 있는 trajectory로 바꿉니다. 충돌 회피만 보는 것이 아니라 차량의 steering·acceleration 제약, 승차감, 목표 진행도도 함께 봐야 합니다. Control은 이 trajectory를 차량이 따라가게 합니다.
 
@@ -267,7 +360,7 @@ Epona의 공개 원본 개요는 <a href="https://arxiv.org/abs/2506.24113" targ
 - Lecture 12: [Lecture PDF](/assets/pdfs/study/autonomous-driving/lecture-12-object-tracking-01.pdf) · [Object Tracking I study note](/study/autonomous-driving/lecture-12-object-tracking-01/)
 - Lecture 13: [Lecture PDF](/assets/pdfs/study/autonomous-driving/lecture-13-object-tracking-02.pdf) · [Object Tracking II study note](/study/autonomous-driving/lecture-13-object-tracking-02/)
 - Lecture 14: [Lecture PDF](/assets/pdfs/study/autonomous-driving/lecture-14-prediction-01.pdf) · [Prediction I study note](/study/autonomous-driving/lecture-14-prediction-01/)
-- Lecture 15: [Lecture PDF](/assets/pdfs/study/autonomous-driving/lecture-15-prediction-02.pdf) · Prediction II
+- Lecture 15: [Lecture PDF](/assets/pdfs/study/autonomous-driving/lecture-15-prediction-02.pdf) · [Prediction II study note](/study/autonomous-driving/lecture-15-prediction-02/)
 - Lecture 16: [Lecture PDF](/assets/pdfs/study/autonomous-driving/lecture-16-prediction-03.pdf) · [Prediction III study note](/study/autonomous-driving/lecture-16-prediction-03/)
 - Lecture 17: [Lecture PDF](/assets/pdfs/study/autonomous-driving/lecture-17-planning-control-01.pdf) · [Planning and Control I study note](/study/autonomous-driving/lecture-17-planning-control-01/)
 - Lecture 18: [Lecture PDF](/assets/pdfs/study/autonomous-driving/lecture-18-planning-control-02.pdf) · [Planning and Control II study note](/study/autonomous-driving/lecture-18-planning-control-02/)

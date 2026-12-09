@@ -82,8 +82,10 @@ assert.equal(slide.values.has("aria-expanded"), false);
 assert.equal(slide.values.has("data-pdf-reader-link"), false);
 
 const plainPdf = fakeLink("/assets/pdfs/study/algorithms/lecture-16-topological-sorting.pdf");
-assert.equal(context.routeStudySlideLink(plainPdf), false);
-assert.equal(plainPdf.values.get("href"), "/assets/pdfs/study/algorithms/lecture-16-topological-sorting.pdf");
+assert.equal(context.routeStudySlideLink(plainPdf), true);
+assert.equal(plainPdf.values.get("href"), new URL("/assets/pdfs/study/algorithms/lecture-16-topological-sorting.pdf", window.location).href);
+assert.equal(plainPdf.values.get("target"), "_blank");
+assert.equal(plainPdf.values.has("data-no-resource-reader"), true);
 
 const downloadedSlide = fakeLink(
   "/assets/pdfs/study/algorithms/lecture-16-topological-sorting.pdf#page=29",
