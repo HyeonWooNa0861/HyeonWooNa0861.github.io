@@ -8,6 +8,7 @@ class FinalQuizzesTest < Minitest::Test
     "/study/algorithms/final-quiz/",
     "/study/algorithms/final-quiz-2/",
     "/study/autonomous-driving/final-quiz/",
+    "/study/autonomous-driving/final-quiz-2/",
     "/study/speech-and-audio-recognition/final-quiz/"
   ].freeze
 
@@ -42,11 +43,10 @@ class FinalQuizzesTest < Minitest::Test
   def test_final_review_is_the_only_study_note_linking_each_quiz
     site = self.class.site
     notes = site.collections.fetch("study").docs
-    [%w[algorithms final-quiz], %w[algorithms final-quiz-2], %w[autonomous-driving final-quiz],
-     %w[speech-and-audio-recognition final-quiz]].each do |course, slug|
+    QUIZ_ROUTES.each do |quiz|
+      course = quiz.split("/").fetch(2)
       base = "/study/#{course}/"
       review = base + "final-review/"
-      quiz = base + slug + "/"
       page = site.pages.find { |p| p.url == quiz }
       refute_nil page, quiz
       html = Nokogiri::HTML(page.output)
@@ -135,13 +135,22 @@ class FinalQuizzesTest < Minitest::Test
     end
   end
 
-  def test_second_algorithm_set_practises_the_same_topics_with_new_questions
-    first, second = %w[final-quiz final-quiz-2].map do |slug|
-      self.class.site.pages.find { |page| page.url == "/study/algorithms/#{slug}/" }.data.fetch("quiz_questions")
+  def test_second_sets_have_new_prompts_and_calculation_practice
+    %w[algorithms autonomous-driving].each do |course|
+      first, second = %w[final-quiz final-quiz-2].map do |slug|
+        self.class.site.pages.find { |page| page.url == "/study/#{course}/#{slug}/" }.data.fetch("quiz_questions")
+      end
+      if course == "algorithms"
+        assert_equal first.map { |q| q.fetch("topic") }.uniq.sort, second.map { |q| q.fetch("topic") }.uniq.sort
+      end
+      assert_empty first.map { |q| q.fetch("prompt").strip } & second.map { |q| q.fetch("prompt").strip }, course
+      assert second.any? { |q| q.key?("answer") }, "#{course} Set 2 must include numeric responses as well"
+      next unless course == "autonomous-driving"
+
+      second.select { |q| q.key?("answer") && q["unit"] && q["answer_display"] }.each do |q|
+        refute q["answer_display"].to_s.end_with?(q["unit"]), "The quiz template appends the unit: #{q['prompt']}"
+      end
     end
-    assert_equal first.map { |q| q.fetch("topic") }.uniq.sort, second.map { |q| q.fetch("topic") }.uniq.sort
-    assert_empty first.map { |q| q.fetch("prompt").strip } & second.map { |q| q.fetch("prompt").strip }
-    assert second.any? { |q| q.key?("answer") }, "Set 2 must include numeric responses as well"
   end
 
   def test_each_final_quiz_uses_at_least_one_visible_input_figure

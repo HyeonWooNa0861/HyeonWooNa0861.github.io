@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" role="img" aria-labelledby="title desc">
+  <title id="title">Hungarian assignment cost matrix for quiz set 2</title>
+  <desc id="desc">A two by two matrix. Track T1 costs 3 for detection D1 and 4 for detection D2. Track T2 costs 2 for detection D1 and 9 for detection D2.</desc>
+  <style>
+    .frame{fill:#fff;stroke:#74879a;stroke-width:3}.head{fill:#eef5fc}.grid{stroke:#74879a;stroke-width:2}.label{font:600 28px system-ui,sans-serif;fill:#243342}.cost{font:700 34px ui-monospace,monospace;fill:#2c6fbb}.note{font:500 22px system-ui,sans-serif;fill:#415466}
+  </style>
+  <text class="label" x="380" y="48" text-anchor="middle">Track–detection association cost</text>
+  <rect class="frame" x="120" y="85" width="520" height="285"/>
+  <rect class="head" x="120" y="85" width="520" height="95"/>
+  <rect class="head" x="120" y="85" width="170" height="285"/>
+  <path class="grid" d="M290 85V370M465 85V370M120 180H640M120 275H640"/>
+  <text class="label" x="205" y="145" text-anchor="middle">Track</text>
+  <text class="label" x="378" y="145" text-anchor="middle">D1</text>
+  <text class="label" x="553" y="145" text-anchor="middle">D2</text>
+  <text class="label" x="205" y="240" text-anchor="middle">T1</text>
+  <text class="label" x="205" y="335" text-anchor="middle">T2</text>
+  <text class="cost" x="378" y="242" text-anchor="middle">3</text>
+  <text class="cost" x="553" y="242" text-anchor="middle">4</text>
+  <text class="cost" x="378" y="337" text-anchor="middle">2</text>
+  <text class="cost" x="553" y="337" text-anchor="middle">9</text>
+  <text class="note" x="380" y="420" text-anchor="middle">Use each row and each column exactly once.</text>
+</svg>

@@ -1,7 +1,7 @@
 ---
 layout: default
 date: 2026-12-01 22:20:00 +0900
-last_modified_at: 2026-12-09 11:40:00 +0900
+last_modified_at: 2026-12-10 00:46:56 +0900
 title: "Autonomous Driving Computing: Final Review"
 course: "Autonomous Driving"
 review_graph: autonomous-driving
@@ -20,7 +20,8 @@ keywords:
 
 횡단보도 앞에서 앞차가 느려집니다. **추적**은 방금 본 차가 아까 그 차인지, **예측**은 그 차가 멈출지 묻습니다. **계획**은 내 차가 언제 감속할지 정하고, **제어**는 실제로 브레이크를 작동시킵니다. 바뀐 차간거리는 다음 판단의 입력이 됩니다.
 
-> [**Open the Final Quiz**]({{ "/study/autonomous-driving/final-quiz/" | relative_url }})
+[Final Quiz · Set 1]({{ "/study/autonomous-driving/final-quiz/" | relative_url }}){: .button-link }
+[Final Quiz · Set 2]({{ "/study/autonomous-driving/final-quiz-2/" | relative_url }}){: .button-link }
 
 ## 전체 흐름
 
