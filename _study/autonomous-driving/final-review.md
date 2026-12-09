@@ -1,7 +1,7 @@
 ---
 layout: default
 date: 2026-12-01 22:20:00 +0900
-last_modified_at: 2026-12-04 18:35:00 +0900
+last_modified_at: 2026-12-09 11:40:00 +0900
 title: "Autonomous Driving Computing: Final Review"
 course: "Autonomous Driving"
 topic: "Object Tracking, Motion Prediction, Planning, Control, and Simulation"
@@ -17,7 +17,7 @@ keywords:
 
 # Autonomous Driving Computing: Final Review
 
-앞차가 횡단보도 앞에서 감속합니다. 자율주행차는 먼저 여러 화면에 보이는 차가 **같은 앞차**인지 확인하고, 그 차가 멈출지 계속 갈지 예측합니다. 그다음에야 내 차가 언제 어디서 감속할지 정하고 브레이크를 제어합니다. 내가 감속하면 앞차와의 거리도 달라집니다. 그 결과를 다시 관찰해 다음 행동을 고르는 것이 **폐루프(closed-loop)**입니다. 12강의 추적부터 21강의 시뮬레이션까지, 각 단계가 이 상황에서 어떤 질문에 답하는지 살펴봅니다.
+횡단보도 앞에서 앞차가 느려집니다. **추적**은 방금 본 차가 아까 그 차인지, **예측**은 그 차가 멈출지 묻습니다. **계획**은 내 차가 언제 감속할지 정하고, **제어**는 실제로 브레이크를 작동시킵니다. 바뀐 차간거리는 다음 판단의 입력이 됩니다.
 
 > [**Open the Final Quiz**]({{ "/study/autonomous-driving/final-quiz/" | relative_url }})
 
@@ -25,19 +25,34 @@ keywords:
 
 | 단계 | 입력 | 핵심 출력 | 가장 먼저 확인할 실패 |
 |---|---|---|---|
-| Tracking | frame별 detection | 동일 객체의 ID와 track | 가림 뒤 ID가 바뀌었는가? |
-| Prediction | track, map, 주변 actor | 여러 미래 trajectory | 하나의 평균 경로로 서로 다른 의도를 지웠는가? |
-| Planning | route, 예측, 차량 제약 | ego trajectory | 충돌이 없지만 실행할 수 없는 경로인가? |
-| Control | 시간 정보가 있는 trajectory | steering, throttle, brake | 계획을 실제 차량이 안정적으로 따라가는가? |
-| Simulation | 상태, 행동, 환경 조건 | 다음 상태와 센서 관측 | 시뮬레이터에서만 성립하는 결과인가? |
+| 추적(Tracking) | 매 화면에서 검출한 물체 | 같은 물체를 이은 이동 기록 | 가려졌다 나타난 차의 ID가 바뀌었는가? |
+| 예측(Prediction) | 이동 기록, 차선, 주변 차량 | 가능한 미래 궤적들 | 직진과 좌회전을 평균 내서 존재하지 않는 경로를 만들었는가? |
+| 계획(Planning) | 목적지, 주변 예측, 차량 제약 | 내 차가 시간별로 도달할 위치 | 충돌은 피하지만 실제로 돌 수 없는 경로인가? |
+| 제어(Control) | 주어진 궤적, 현재 차량 상태 | 조향·가속·제동 명령 | 계획을 제때 따라가는가? |
+| 시뮬레이션(Simulation) | 현재 상태, 행동, 환경 | 다음 상태와 센서 관측 | 모의 환경에서만 잘 달리는가? |
 
-Prediction은 주변 객체가 무엇을 할지 답합니다. Planning은 ego vehicle이 무엇을 할지 답합니다. 두 출력을 혼동하면 다른 차량의 예상 경로를 ego의 명령처럼 읽게 됩니다.
 
-## 1. Object Tracking: 검출을 시간축으로 연결합니다
+## 다섯 단계의 핵심 동작
+
+### 1. Tracking: 같은 객체를 이어 붙입니다
+
+검출기는 한 화면에서 물체를 사각형으로 표시하지만, 다음 화면의 사각형이 같은 차인지는 모릅니다. **칼만 필터**가 직전 위치와 속도로 다음 위치를 예상하면, **헝가리안 알고리즘**은 예측과 검출 사이의 전체 비용이 가장 작도록 일대일로 짝짓습니다. SORT는 위치 예측과 상자의 겹침을 쓰고, DeepSORT는 비슷한 위치에서 두 차가 교차할 때 외형도 비교합니다.
+
+
+$$
+\mathrm{MOTA}=1-\frac{\sum_t(FN_t+FP_t+IDSW_t)}{\sum_t GT_t}
+$$
+
+$$t$$는 화면 번호입니다. 분자는 그 화면에서 놓친 물체($$FN_t$$), 잘못 검출한 물체($$FP_t$$), 잘못 바뀐 ID($$IDSW_t$$)의 수를 모두 더합니다. 분모는 실제 물체 수($$GT_t$$)의 화면별 합입니다. 물체가 총 100번 등장하고 오류가 각각 5, 3, 2번이면 MOTA는 $$1-10/100=0.9$$입니다. 같은 차를 잘 따라갔는지 보는 지표이지, 위치가 몇 m 어긋났는지를 재는 식은 아닙니다.
+
+<details markdown="block">
+<summary>헝가리안 배정과 SORT의 추적 과정</summary>
+
+#### Object Tracking: 검출을 시간축으로 연결합니다
 
 Object detection은 현재 frame의 box를 찾습니다. Object tracking은 다음 frame의 box가 이전의 어느 객체인지 연결해 같은 ID를 유지합니다. 이를 **data association**이라고 합니다.
 
-이전 track $$i$$와 현재 detection $$j$$의 연결 비용을 $$C_{ij}$$라고 하겠습니다. 중심점 거리, IoU, motion prediction, appearance feature 등을 비용에 사용할 수 있습니다. 각 track이 가장 가까운 detection을 따로 고르면 한 detection에 여러 ID가 몰릴 수 있습니다. Hungarian algorithm은 **행과 열을 한 번씩만 선택하면서 전체 비용합이 최소인 배정**을 찾습니다.
+이전 track $i$와 현재 detection $j$의 연결 비용을 $C_{ij}$라고 하겠습니다. 중심점 거리, IoU, motion prediction, appearance feature 등을 비용에 사용할 수 있습니다. 각 track이 가장 가까운 detection을 따로 고르면 한 detection에 여러 ID가 몰릴 수 있습니다. Hungarian algorithm은 **행과 열을 한 번씩만 선택하면서 전체 비용합이 최소인 배정**을 찾습니다.
 
 검출 수와 track 수가 다르면 dummy 행이나 열로 정사각 행렬을 만들 수 있습니다. Dummy는 계산 형태를 맞출 뿐입니다. 새 track 생성, 가림 유지, 연결 거절은 threshold와 track lifecycle 규칙이 따로 결정합니다.
 
@@ -48,7 +63,7 @@ Lecture 12의 Hungarian algorithm은 일대일 배정을 해결하지만, 검출
   <figcaption>Source: <a href="{{ "/assets/pdfs/study/autonomous-driving/lecture-12-object-tracking-01.pdf#page=16" | relative_url }}">Lecture 12, p. 16</a>. 왼쪽 track과 오른쪽 detection 사이 모든 후보를 비용과 함께 만든 뒤, 한 행과 한 열을 한 번씩 쓰는 전체 배정을 고릅니다.</figcaption>
 </figure>
 
-### Kalman filter, SORT, DeepSORT
+#### Kalman filter, SORT, DeepSORT
 
 | 방법 | 맡는 일 | 추가 단서 | 남는 한계 |
 |---|---|---|---|
@@ -63,22 +78,29 @@ Lecture 12의 Hungarian algorithm은 일대일 배정을 해결하지만, 검출
 
 Kalman filter는 tracker 전체가 아니라 **상태 추정기**입니다. SORT와 DeepSORT는 검출, 추정, 배정, track 관리를 묶은 시스템입니다.
 
-### MOTA는 어떤 오류를 합칩니까?
+</details>
+
+### 2. Prediction: 여러 미래를 남깁니다
+
+교차로에서 앞차는 직진할 수도, 좌회전할 수도 있습니다. 두 경로의 평균은 인도 위를 지날 수 있으므로 여러 후보를 남깁니다. 래스터 방식은 차선과 이동 기록을 격자 그림으로 바꾸고, VectorNet은 선분을 이은 형태로 보존합니다. TNT는 **도착점 후보를 먼저 고르고**, 각 도착점까지의 궤적을 만든 뒤 경로 전체에 다시 점수를 매깁니다.
+
 
 $$
-\mathrm{MOTA}
-=1-\frac{\sum_t(FN_t+FP_t+IDSW_t)}{\sum_t GT_t}
+\mathrm{ADE}=\frac{1}{H}\sum_{t=1}^{H}\lVert\hat{\mathbf p}_t-\mathbf p_t\rVert_2,
+\qquad
+\mathrm{FDE}=\lVert\hat{\mathbf p}_H-\mathbf p_H\rVert_2
 $$
 
-MOTA는 놓친 객체(FN), 불필요한 출력(FP), ID 변경(IDSW)을 함께 셉니다. 위치 오차 자체는 이 식에 직접 들어가지 않습니다. 따라서 MOTA 하나만으로 box 위치와 track 품질을 모두 설명할 수는 없습니다.
+$$H$$번 예측할 때 $$\hat{\mathbf p}_t$$는 시각 $$t$$에 예상한 위치, $$\mathbf p_t$$는 실제 위치입니다. 두 점 사이 거리를 매번 재서 **평균**을 내면 ADE, **마지막 값**만 쓰면 FDE입니다. 오차가 차례로 2 m, 1 m, 0 m라면 ADE는 1 m, FDE는 0 m입니다. 도착점은 맞혔지만 중간 경로는 달랐습니다.
 
-Lecture 13까지 얻은 ID와 이동 이력은 단순한 추적 결과로 끝나지 않습니다. Lecture 14에서는 이 이력을 지도와 주변 actor 정보에 결합해 **다른 차량이 앞으로 어디로 움직일지** 예측합니다.
+<details markdown="block">
+<summary>VectorNet과 TNT가 도착점·경로를 고르는 과정</summary>
 
-## 2. Motion Prediction: 하나가 아닌 여러 미래를 다룹니다
+#### Motion Prediction: 하나가 아닌 여러 미래를 다룹니다
 
 Tracking은 과거에서 현재까지의 궤적을 줍니다. Prediction은 이 궤적, 주변 actor, lane과 map을 사용해 미래 위치를 예측합니다. 같은 차량도 직진, 좌회전, 감속처럼 여러 의도를 가질 수 있으므로 단일 평균 경로만 내면 실제로는 불가능한 중간 경로가 생길 수 있습니다.
 
-### Raster와 vector 표현
+#### Raster와 vector 표현
 
 - **Raster:** map과 actor history를 이미지 layer로 그려 CNN에 넣습니다. 구현이 직관적이지만 빈 공간까지 계산하고 해상도에 영향을 받습니다.
 - **VectorNet:** lane과 actor history를 선분들의 polyline으로 표현합니다. 한 polyline 안의 특징을 모은 뒤 polyline 사이 관계를 계산합니다. 도로 구조를 직접 보존하지만 vector map과 관계 모델링이 필요합니다.
@@ -95,21 +117,7 @@ Tracking은 과거에서 현재까지의 궤적을 줍니다. Prediction은 이 
 
 Actor-centric 좌표계를 쓰면 관심 차량을 원점에 두고 진행 방향을 한 축으로 고정합니다. 장면이 회전해도 관심 차량을 기준으로 비슷한 문제로 볼 수 있습니다.
 
-Lecture 14의 raster는 장면을 이미지처럼 다루기 쉽지만, 빈 격자까지 계산하고 작은 위치 차이가 해상도에 묶입니다. Lecture 15의 vector 표현은 lane과 이동 이력을 polyline으로 보존해 이 문제를 줄입니다.
-
-### ADE와 FDE
-
-$$
-\mathrm{ADE}=\frac{1}{H}\sum_{t=1}^{H}\lVert \hat{\mathbf p}_t-\mathbf p_t\rVert_2,
-\qquad
-\mathrm{FDE}=\lVert \hat{\mathbf p}_H-\mathbf p_H\rVert_2
-$$
-
-오차가 2 m, 1 m, 0 m인 세 시점이라면 ADE는 1 m, FDE는 0 m입니다. 마지막 지점을 맞혀도 중간 경로가 맞았다고 볼 수 없는 이유입니다.
-
-표현을 raster에서 vector로 바꿔도 미래를 하나만 출력하면 좌회전과 직진 같은 서로 다른 의도가 평균될 수 있습니다. Lecture 16의 TNT는 이 단일 경로 한계를 다루기 위해 여러 target과 trajectory 후보를 유지합니다.
-
-### TNT가 가능한 미래를 줄이는 순서
+#### TNT가 가능한 미래를 줄이는 순서
 
 1. 도달 가능한 **target 후보**를 넓게 만듭니다.
 2. 후보를 분류하고 offset으로 위치를 보정합니다.
@@ -124,9 +132,28 @@ $$
 
 Target score와 trajectory score는 다릅니다. Target이 좋아도 그곳까지 가는 중간 경로가 나쁠 수 있습니다. NMS와 비슷한 선택은 중복을 줄일 뿐, 모든 가능한 미래나 안전을 보장하지 않습니다.
 
-여러 미래를 예측했다면 다음 질문은 **ego vehicle이 그 가능성을 보고 어떻게 움직일 것인가**입니다. 이 때문에 Lecture 17은 주변 actor의 prediction을 입력으로 받아 route, behavior, motion planning을 차례로 설명합니다.
+</details>
 
-## 3. Planning과 Control: 경로를 실제 차량 입력으로 바꿉니다
+### 3. Planning: 내 차가 실제로 달릴 궤적을 고릅니다
+
+경로(path)가 ‘어디로’ 달릴지 그린 선이라면, 궤적(trajectory)은 ‘언제’ 각 위치를 지날지까지 정합니다. Neural Motion Planner는 위치와 시각마다 비용을 매깁니다. 실제 조향·가속 범위 안에서 만든 궤적마다 그 위의 비용을 더해, 총비용이 낮은 궤적을 고릅니다.
+
+각 시각에서 가장 싼 칸만 고르면 차가 한순간에 옆 차선으로 튀는 결과가 나올 수 있습니다. **먼저 실행 가능한 궤적을 만들고 그다음 비용을 비교하는** 이유입니다.
+
+$$
+\mathcal L=\max\bigl(0,\;m+C(\tau_h)-C(\tau_n)\bigr)
+$$
+
+이 식은 학습 때 **운전자 궤적 하나와 대안 하나**를 비교합니다. $$C(\tau_h)$$는 운전자 궤적의 비용, $$C(\tau_n)$$은 대안의 비용, $$m$$은 둘 사이에 원하는 최소 차이입니다. 비용이 각각 2와 2.5이고 $$m=1$$이라면 차이는 0.5뿐이므로 손실 $$\mathcal L$$은 0.5입니다. 대안의 비용이 3 이상이면 필요한 차이를 채웠으므로 손실은 0입니다. 대안이라는 이유만으로 실제 주행이 불가능하다는 뜻은 아닙니다.
+
+### 4. Control과 평가: 계획을 실행하고 결과를 다시 봅니다
+
+제어기는 현재 차의 상태와 목표 궤적을 비교해 핸들·가속·브레이크 명령을 냅니다. **개루프(open-loop)**에서는 내가 늦게 제동해도 다음 입력은 이미 녹화된 화면입니다. **폐루프(closed-loop)**에서는 늦은 제동으로 차간거리가 줄고 그 결과가 다음 화면에 나타납니다. 운전자 경로와의 거리, 충돌률, 차선 이탈률을 따로 보는 이유입니다.
+
+<details markdown="block">
+<summary>비용 지도와 언어 지시가 주행 결정에 쓰이는 과정</summary>
+
+#### Planning과 Control: 경로를 실제 차량 입력으로 바꿉니다
 
 | 용어 | 의미 |
 |---|---|
@@ -141,13 +168,11 @@ Target score와 trajectory score는 다릅니다. Target이 좋아도 그곳까�
   <figcaption>Source: <a href="{{ "/assets/pdfs/study/autonomous-driving/lecture-17-planning-control-01.pdf#page=12" | relative_url }}">Lecture 17, p. 12</a>. 가운데 BEV 장면에서 장애물과 다른 actor의 미래를 먼저 보고, 그 사이로 ego vehicle이 따라갈 안전한 path 또는 시간 trajectory를 만든다고 읽습니다.</figcaption>
 </figure>
 
-Route planning은 도로망을 weighted directed graph로 보고 Dijkstra나 A*로 경로를 찾을 수 있습니다. A*는 현재까지의 비용 $$g$$와 남은 비용 추정 $$h$$를 합친 $$f=g+h$$로 탐색 순서를 정합니다. Behavior planning의 FSM은 전환 조건을 읽기 쉽지만, 정의하지 않은 상태와 guard 충돌을 자동으로 없애지 않습니다.
+Route planning은 도로망을 weighted directed graph로 보고 Dijkstra나 A*로 경로를 찾을 수 있습니다. A*는 현재까지의 비용 $g$와 남은 비용 추정 $h$를 합친 $f=g+h$로 탐색 순서를 정합니다. Behavior planning의 FSM은 전환 조건을 읽기 쉽지만, 정의하지 않은 상태와 guard 충돌을 자동으로 없애지 않습니다.
 
 Motion planning은 선택한 behavior를 실제로 움직일 수 있는 trajectory로 바꿉니다. 충돌 회피만 보는 것이 아니라 차량의 steering·acceleration 제약, 승차감, 목표 진행도도 함께 봐야 합니다. Control은 이 trajectory를 차량이 따라가게 합니다.
 
-Lecture 17의 세 단계 구조는 중간 판단을 확인하기 쉽지만, 모듈마다 별도 목표와 계산 시간이 필요하고 앞 단계 오류가 뒤로 전달됩니다. Lecture 18은 이 문제를 줄이려는 end-to-end 방식과 open-loop·closed-loop 학습을 비교합니다.
-
-## 4. Modular, End-to-End, Open-Loop, Closed-Loop
+#### Modular, End-to-End, Open-Loop, Closed-Loop
 
 **Modular pipeline**은 perception, prediction, planning, control을 나눕니다. 중간 결과를 조사하기 쉽지만, 앞 단계의 error·latency·uncertainty가 뒤로 전달됩니다.
 
@@ -162,9 +187,7 @@ Lecture 17의 세 단계 구조는 중간 판단을 확인하기 쉽지만, 모�
 
 Actor–critic에서는 actor가 행동을 만들고 critic이 state–action의 장기 return을 평가합니다. Reward가 잘못 정의되면 높은 return이 곧 안전한 운전을 뜻하지 않을 수 있습니다.
 
-End-to-end model이 command만 바로 내면 빠르게 연결할 수 있지만, 무엇을 보고 그 결정을 했는지 조사하기 어렵습니다. Lecture 19의 Neural Motion Planner는 주변 actor의 box와 cost volume을 중간 출력으로 함께 보여 이 판단 근거를 확인하려고 합니다.
-
-## 5. Neural Motion Planner: 예측과 계획을 비용으로 연결합니다
+#### Neural Motion Planner: 예측과 계획을 비용으로 연결합니다
 
 Neural Motion Planner는 여러 LiDAR sweep과 HD map을 BEV grid에서 처리합니다.
 
@@ -187,9 +210,7 @@ Neural Motion Planner는 여러 LiDAR sweep과 HD map을 BEV grid에서 처리�
 
 정답 cost volume은 없습니다. 학습에서는 human trajectory의 cost가 sampled negative trajectory보다 충분히 낮아지게 max-margin loss를 사용합니다. 후보 집합과 cost가 잘못되면 낮은 비용의 경로도 위험할 수 있습니다.
 
-해석 가능한 중간 출력에는 더 많은 label이 필요하고, 드문 상황에서는 cost와 box 자체가 틀릴 수 있습니다. Lecture 20은 먼저 L2·collision·lane violation으로 결과를 나누어 평가한 뒤, 일반 지식과 reasoning을 활용하려는 language-guided planning을 소개합니다.
-
-## 6. Language-Guided Planning과 평가지표
+#### Language-Guided Planning과 평가지표
 
 GPT-Driver는 주변 객체, 주행 목표, 예상 움직임을 글로 받고 reasoning과 trajectory 좌표를 출력합니다. 중간 판단을 읽을 수 있지만 설명이 그럴듯하다는 사실만으로 안전을 보장하지 않습니다.
 
@@ -204,9 +225,17 @@ LMDrive는 camera·LiDAR 특징과 navigation instruction을 함께 사용합니
 
 운전자 trajectory와의 L2 distance는 imitation 정도를 봅니다. Collision rate와 lane violation rate는 안전과 규칙 준수를 봅니다. 운전자와 조금 달라도 충돌이 적을 수 있으므로 한 지표만으로 모델을 평가하면 안 됩니다. 녹화된 장면에서 평가한 충돌률은 행동이 다음 장면을 바꾸는 완전한 closed-loop 결과와도 다릅니다.
 
-Lecture 20의 metric과 language model만으로는 드문 사고 장면을 충분히 수집하거나, 모델 행동이 다음 장면을 바꾸는 과정을 반복하기 어렵습니다. Lecture 21은 이 데이터·closed-loop 문제를 안전하게 실험하기 위해 simulation과 world model로 이어집니다.
+</details>
 
-## 7. Simulation: 위험한 다음 상태를 안전하게 만듭니다
+### 5. Simulation: 행동 뒤의 장면을 만듭니다
+
+물리 기반 시뮬레이터는 도로·차량·센서의 규칙으로 다음 상태를 계산합니다. 반면 확산 기반 세계 모델은 과거 화면과 내 차의 움직임을 조건으로 잡음에서 다음 장면을 생성합니다. 드문 사고 상황도 반복해 볼 수 있지만 영상이 자연스럽다는 것만으로 제동거리나 충돌 결과까지 정확하다고 볼 수는 없습니다.
+
+
+<details markdown="block">
+<summary>물리 시뮬레이터와 확산 모델의 차이</summary>
+
+#### Simulation: 위험한 다음 상태를 안전하게 만듭니다
 
 실제 도로에서는 사고나 드문 edge case를 반복해서 수집하기 어렵습니다. Simulation은 차량의 행동을 다음 상태와 센서 관측으로 바꾸므로 closed-loop 학습과 평가에 사용할 수 있습니다.
 
@@ -228,44 +257,6 @@ Epona는 초기 주행 frame을 조건으로 미래 영상을 생성하는 diffu
 </figure>
 
 Epona의 공개 원본 개요는 <a href="https://arxiv.org/abs/2506.24113" target="_blank" rel="noopener">official paper, Figure 1</a>에서 확인할 수 있습니다. A–D 패널은 장기 미래 장면 생성, trajectory 조건 제어, 교통 지식, motion planning을 각각 보여 주므로 영상 품질과 planner 성능을 같은 주장으로 합치지 않습니다.
-
-## 마지막 핵심 정리: 한 교차로에서 각 단계가 내리는 판단
-
-교차로에서 앞 차량이 감속하고 보행자가 진입하는 상황을 생각해 보겠습니다.
-
-1. Tracker가 앞 차량과 보행자의 ID를 유지합니다.
-2. Predictor가 앞 차량의 정지·진행과 보행자의 횡단 후보를 만듭니다.
-3. Behavior planner가 감속 또는 정지 행동을 고릅니다.
-4. Motion planner가 충돌을 피하고 차량 제약을 만족하는 trajectory 후보를 비교합니다.
-5. Controller가 steering과 brake command를 계산합니다.
-6. Simulator 또는 실제 차량의 다음 관측에서 결과를 확인합니다.
-
-앞 차량의 ID가 바뀌면 prediction history가 끊깁니다. 미래 후보가 하나뿐이면 횡단 가능성을 놓칠 수 있습니다. Planning cost가 imitation에만 치우치면 보행자보다 운전자 경로 복사를 우선할 수 있습니다. 각 단계의 평가지표와 실패 원인을 따로 확인해야 하는 이유입니다.
-
-## 시험 직전 체크
-
-- Detection과 tracking, prediction과 planning의 출력 차이를 말할 수 있습니까?
-- Hungarian algorithm이 개별 최근접 선택보다 필요한 이유를 설명할 수 있습니까?
-- Kalman filter, SORT, DeepSORT의 포함 관계를 설명할 수 있습니까?
-- ADE와 FDE를 계산하고 서로 다른 실패를 설명할 수 있습니까?
-- Route, path, trajectory, command를 구분할 수 있습니까?
-- Open-loop와 closed-loop의 데이터 흐름을 그릴 수 있습니까?
-- Cost volume에서 feasible trajectory를 먼저 만드는 이유를 설명할 수 있습니까?
-- L2, collision rate, lane violation rate가 답하는 질문을 구분할 수 있습니까?
-- 물리 기반 simulation과 diffusion world model의 장단점을 비교할 수 있습니까?
-
-<details markdown="block">
-<summary markdown="span">Review Answers: Final checklist</summary>
-
-1. Detection은 한 frame의 객체를 찾고 tracking은 같은 객체의 ID를 시간축으로 유지합니다. Prediction은 다른 actor의 미래 후보를 만들고 planning은 ego vehicle의 trajectory를 선택합니다.
-2. 개별 최근접 선택은 여러 track이 같은 detection을 고를 수 있습니다. Hungarian algorithm은 전체 비용합을 비교하면서 일대일 배정을 찾습니다.
-3. Kalman filter는 상태를 예측·보정하는 추정기입니다. SORT는 이 예측을 detection과 배정·track 관리에 연결하고, DeepSORT는 appearance matching과 cascade를 더합니다.
-4. ADE는 전체 horizon의 평균 위치 오차이고 FDE는 마지막 위치 오차입니다. 마지막 점을 맞혀 FDE가 작아도 중간 경로가 틀리면 ADE는 클 수 있습니다.
-5. Route는 도로망의 큰 구간, path는 시간 없는 공간 곡선, trajectory는 시간 정보가 붙은 path, command는 steering·throttle·brake 입력입니다.
-6. Open-loop는 기록된 입력과 정답 행동을 비교합니다. Closed-loop는 model action이 다음 상태를 바꾸고 그 관측이 다시 model에 들어옵니다.
-7. 시각별 최저 cost 위치는 서로 독립적이어서 차량 동역학을 어길 수 있습니다. Steering·acceleration 조건을 만족하는 후보를 먼저 만든 뒤 경로 전체 cost를 합산해야 합니다.
-8. L2는 운전자 trajectory와의 유사도, collision rate는 충돌, lane violation rate는 차선·주행 영역 위반을 봅니다. 한 지표가 다른 두 질문에 답하지 않습니다.
-9. 물리 기반 simulation은 상태와 규칙을 명시해 반복하기 쉽지만 현실 차이가 남습니다. Diffusion world model은 데이터의 복잡한 장면을 생성하지만 물리적 타당성과 장기 일관성을 별도로 검증해야 합니다.
 
 </details>
 
