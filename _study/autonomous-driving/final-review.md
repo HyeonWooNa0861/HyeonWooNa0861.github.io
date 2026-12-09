@@ -80,13 +80,13 @@ keywords:
 
 14강은 tracking 결과, HD map, 주변 actor가 미래 궤적에 미치는 영향을 CNN이 읽을 수 있는 raster image로 바꿉니다. 예측 대상을 정해진 pixel에 놓고 진행 방향이 위를 향하게 회전한 뒤, 차도·인도·횡단보도·차선과 주변 actor의 현재 및 과거 위치를 색과 밝기로 구분합니다. 강의의 300×300 image와 0.1 m/pixel 예는 좌표계를 고정하면 서로 다른 장면도 대상 차량 중심의 비슷한 문제로 바뀐다는 점을 보여 줍니다. ([Lecture 14, pp. 17–21]({{ "/assets/pdfs/study/autonomous-driving/lecture-14-prediction-01.pdf#page=17" | relative_url }}))
 
-미래는 한 점으로 확정되지 않으므로 모델은 위치 평균뿐 아니라 시점별 표준편차도 예측할 수 있습니다. 오차가 큰데 확신까지 높으면 큰 손실을 주고, 표준편차를 무조건 키워 손실을 피하지 못하게 log 항을 함께 둡니다. 속도·가속도·방향 변화율도 raster feature에 연결하며, $$H$$개 미래 시점의 좌표만 내면 $$2H$$개, 불확실성까지 내면 $$3H$$개 값이 필요합니다. ([Lecture 14, pp. 22–27]({{ "/assets/pdfs/study/autonomous-driving/lecture-14-prediction-01.pdf#page=22" | relative_url }})) 다음 회차는 raster의 빈 공간 계산과 해상도 한계를 줄이기 위해 vector 표현으로 바꿉니다.
+미래는 한 점으로 확정되지 않으므로 모델은 위치 평균뿐 아니라 시점별 표준편차도 예측할 수 있습니다. 오차가 큰데 확신까지 높으면 큰 손실을 주고, 표준편차를 무조건 키워 손실을 피하지 못하게 log 항을 함께 둡니다. 속도·가속도·방향 변화율도 raster feature에 연결하며, $$H$$개 미래 시점의 좌표만 내면 $$2H$$개, 불확실성까지 내면 $$3H$$개 값이 필요합니다. ([Lecture 14, pp. 22–27]({{ "/assets/pdfs/study/autonomous-driving/lecture-14-prediction-01.pdf#page=22" | relative_url }})) 다음 회차는 고정 격자에서 생기는 공간 정보 손실과 CNN의 제한된 수용 영역을 줄이기 위해 vector 표현으로 바꿉니다.
 
 ### Lecture 15 — 도로와 이동 기록을 polyline 관계로 읽습니다 {#adc-lec-15}
 
-15강의 VectorNet은 차선·횡단보도와 actor history에서 key point를 뽑아 연결하고, 시작점·끝점·객체 종류·도로 종류·polyline ID를 가진 vector로 표현합니다. MLP와 max pooling으로 각 polyline의 feature를 만든 뒤 self-attention으로 멀리 떨어진 lane, crosswalk, actor 사이의 상호작용을 계산합니다. 일부 polyline feature를 가리고 주변 정보로 복원하는 보조 과제는 BERT의 빈칸 복원과 비슷합니다. 추가 label 없이도 전체 장면 관계를 학습하도록 유도한다는 점이 핵심입니다. ([Lecture 15, pp. 11–21]({{ "/assets/pdfs/study/autonomous-driving/lecture-15-prediction-02.pdf#page=11" | relative_url }}))
+15강의 VectorNet은 차선·횡단보도와 차량 이동 기록에서 대표점을 뽑아 연결하고, 시작점·끝점·객체 종류·도로 종류·폴리라인 ID를 가진 벡터로 표현합니다. MLP와 max pooling으로 각 폴리라인의 특징을 만든 뒤 self-attention으로 멀리 떨어진 차선, 횡단보도, 차량 사이의 상호작용을 계산합니다. 일부 폴리라인 특징을 가리고 주변 정보로 복원하는 과제는 BERT의 빈칸 복원과 비슷합니다. 추가 label 없이 장면 관계를 학습하게 하는 **보조 신호**이며, 실제 핵심 출력은 예측 대상 차량의 미래 궤적입니다. ([Lecture 15, pp. 11–21]({{ "/assets/pdfs/study/autonomous-driving/lecture-15-prediction-02.pdf#page=11" | relative_url }}))
 
-손실 설명에서는 L2가 큰 outlier에 민감하고 L1은 0 근처에서 gradient가 불연속이라는 차이를 비교한 뒤 Huber loss를 사용합니다. 강의 예제의 잔차 0.8, 0.5, 3.0은 $$\delta=1$$에서 각각 0.32, 0.125, 2.5의 손실을 만듭니다. 마지막에는 모든 예측 시점의 평균 거리인 ADE와 마지막 시점 거리인 FDE를 구분합니다. ([Lecture 15, pp. 22–26]({{ "/assets/pdfs/study/autonomous-driving/lecture-15-prediction-02.pdf#page=22" | relative_url }})) 표현이 좋아져도 미래를 하나만 출력하면 여러 의도를 평균내는 문제가 남습니다.
+가린 특징을 복원할 때는 L2가 큰 이상치에 민감한 점과 오차가 0일 때 L1의 기울기가 정의되지 않는 점을 보완하기 위해 Huber loss를 사용합니다. 강의 예제의 잔차 0.8, 0.5, 3.0은 $$\delta=1$$에서 각각 0.32, 0.125, 2.5의 손실을 만듭니다. 실제 미래 궤적은 negative Gaussian log-likelihood로 학습합니다. 평가는 모든 예측 시점의 평균 거리인 ADE, 마지막 시점의 거리인 FDE, 지정 시점의 거리인 DE@t를 구분합니다. ([Lecture 15, pp. 22–26]({{ "/assets/pdfs/study/autonomous-driving/lecture-15-prediction-02.pdf#page=22" | relative_url }})) 표현이 좋아져도 미래를 하나만 출력하면 여러 의도를 평균내는 문제가 남습니다.
 
 ### Lecture 16 — 종점을 먼저 고르고 여러 미래를 남깁니다 {#adc-lec-16}
 
@@ -195,8 +195,8 @@ Tracking은 과거에서 현재까지의 궤적을 줍니다. Prediction은 이 
 
 #### Raster와 vector 표현
 
-- **Raster:** map과 actor history를 이미지 layer로 그려 CNN에 넣습니다. 구현이 직관적이지만 빈 공간까지 계산하고 해상도에 영향을 받습니다.
-- **VectorNet:** lane과 actor history를 선분들의 polyline으로 표현합니다. 한 polyline 안의 특징을 모은 뒤 polyline 사이 관계를 계산합니다. 도로 구조를 직접 보존하지만 vector map과 관계 모델링이 필요합니다.
+- **Raster:** 지도와 차량 이동 기록을 이미지 층으로 그려 CNN에 넣습니다. 구현이 직관적이지만 고정된 격자 해상도에서 공간 정보가 손실되고, 제한된 수용 영역 때문에 멀리 떨어진 요소의 관계를 놓칠 수 있습니다.
+- **VectorNet:** 차선과 차량 이동 기록을 선분들의 폴리라인으로 표현합니다. 한 폴리라인 안의 특징을 모은 뒤 폴리라인 사이 관계를 계산합니다. 도로 구조를 직접 보존하지만 벡터 지도와 관계 모델링이 필요합니다.
 
 <figure class="study-source-figure" id="final-review-raster-context">
   <a href="{{ "/assets/images/study/autonomous-driving/lecture-14-p18.png" | relative_url }}"><img src="{{ "/assets/images/study/autonomous-driving/lecture-14-p18.png" | relative_url }}" alt="교차로의 HD map과 actor를 관심 차량 중심의 raster image로 바꾸어 CNN 입력으로 사용하는 강의 슬라이드" loading="lazy"></a>
@@ -204,8 +204,8 @@ Tracking은 과거에서 현재까지의 궤적을 줍니다. Prediction은 이 
 </figure>
 
 <figure class="study-source-figure" id="final-review-vectornet-interaction">
-  <a href="{{ "/assets/images/study/autonomous-driving/lecture-15/p16-vectornet-interaction.png" | relative_url }}"><img src="{{ "/assets/images/study/autonomous-driving/lecture-15/p16-vectornet-interaction.png" | relative_url }}" alt="차선 횡단보도와 actor trajectory의 input vector를 polyline subgraph로 묶고 global interaction graph에서 서로 연결하는 VectorNet 강의 슬라이드" loading="lazy"></a>
-  <figcaption>Source: <a href="{{ "/assets/pdfs/study/autonomous-driving/lecture-15-prediction-02.pdf#page=16" | relative_url }}">Lecture 15, p. 16</a>. 점과 선분을 polyline별 feature로 모은 뒤, 오른쪽 global graph에서 lane·crosswalk·actor 사이 관계를 계산합니다.</figcaption>
+  <a href="{{ "/assets/images/study/autonomous-driving/lecture-15/p16-vectornet-interaction.png" | relative_url }}"><img src="{{ "/assets/images/study/autonomous-driving/lecture-15/p16-vectornet-interaction.png" | relative_url }}" alt="차선, 횡단보도, 차량 이동 궤적의 입력 벡터를 폴리라인별로 묶고 전체 상호작용 그래프에서 연결하는 VectorNet 강의 슬라이드" loading="lazy"></a>
+  <figcaption>Source: <a href="{{ "/assets/pdfs/study/autonomous-driving/lecture-15-prediction-02.pdf#page=16" | relative_url }}">Lecture 15, p. 16</a>. 점과 선분을 폴리라인별 특징으로 모은 뒤, 오른쪽 전체 그래프에서 차선·횡단보도·차량 사이 관계를 계산합니다.</figcaption>
 </figure>
 
 Actor-centric 좌표계를 쓰면 관심 차량을 원점에 두고 진행 방향을 한 축으로 고정합니다. 장면이 회전해도 관심 차량을 기준으로 비슷한 문제로 볼 수 있습니다.

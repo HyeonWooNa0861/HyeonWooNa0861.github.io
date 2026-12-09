@@ -20,6 +20,8 @@ keywords:
 
 # Algorithms: Final Review
 
+**기말 범위는 12강 Graph Basics부터 학기 마지막 수업까지입니다.** [20강 시험 안내, 3쪽](/assets/pdfs/study/algorithms/lecture-20-np-completeness.pdf#page=3){: target="_blank" rel="noopener" data-no-resource-reader="true" }에 나온 범위입니다. 이 글은 확인된 강의자료에 따라 12강부터 20강 NP-Completeness까지 정리합니다.
+
 그래프 순회부터 NP-completeness까지의 공통 질문은 같습니다. **입력을 어떻게 표현하고, 무엇을 구하며, 어느 조건에서 답을 믿을 수 있습니까?** 방향·가중치·cycle 여부를 확인한 뒤 도구를 고릅니다.
 
 [Final Quiz · Set 1]({{ "/study/algorithms/final-quiz/" | relative_url }}){: .button-link }
@@ -69,7 +71,7 @@ $$V$$는 정점 집합, $$E$$는 간선 집합입니다. 문자열에서는 $$n$
 ## Lecture 12 · Graph Basics
 {: #algo-lec-12 }
 
-12강은 그래프를 **정의 → AI 활용 → 컴퓨터 표현 → 순회** 순서로 설명합니다(PDF pp. 3–33). 정점과 간선으로 관계를 나타낸 뒤, path·cycle·simple path, connected graph·complete graph, weight와 direction을 구분합니다. 강의에서는 “모든 완전 그래프는 연결 그래프인가?”를 바로 확인합니다. 완전 그래프는 모든 정점 쌍이 직접 연결되므로 답은 `yes`이지만, 연결 그래프가 항상 완전 그래프인 것은 아닙니다(PDF pp. 7–9).
+12강은 그래프를 **정의 → AI 활용 → 컴퓨터 표현 → 순회** 순서로 설명합니다(PDF pp. 3–33). 정점과 간선으로 관계를 나타낸 뒤, path·cycle·simple path, connected graph·complete graph, weight와 direction을 구분합니다. 강의에서는 “모든 완전 그래프는 연결 그래프인가?”를 바로 확인합니다. 완전 그래프는 모든 정점 쌍이 직접 연결되므로 답은 `yes`이지만, 연결 그래프가 항상 완전 그래프인 것은 아닙니다(PDF pp. 7–9). Knowledge graph, graph neural network, 자율주행용 road graph extraction은 같은 그래프 표현이 AI의 관계 지식·이웃 정보·도로 연결을 담는 예입니다(PDF pp. 11–13).
 
 표현에서는 같은 그래프를 두 방식으로 옮깁니다. 인접 행렬은 정점이 $$N$$개면 $$N\times N$$이고, 간선 존재를 $$O(1)$$에 확인하지만 공간이 $$O(\lvert V\rvert^2)$$입니다. PDF p. 15의 여섯 정점 예에서 정점 `0`은 `1, 2, 3, 5`와 연결되므로 0행의 해당 열만 `1`입니다. 인접 리스트는 실제 이웃만 저장해 공간이 $$O(\lvert V\rvert+\lvert E\rvert)$$이고, 가중 그래프에서는 `(이웃, 가중치)` 쌍을 둡니다(PDF pp. 15–22).
 
@@ -287,7 +289,7 @@ Boyer–Moore는 두 단서를 함께 사용합니다. Bad character rule은 실
 ## Lecture 20 · NP-Completeness
 {: #algo-lec-20 }
 
-20강은 지금까지 “알고리즘을 아는 문제”를 풀었다면, 이번에는 효율적인 풀이가 알려지지 않은 문제를 어떻게 설명할지 묻습니다. 강의와 PDF p. 18은 상사가 어려운 문제를 시킨 상황을 예로 들어, 단순히 “못 풀겠습니다”가 아니라 문제의 난이도 분류를 근거로 보고하는 관점을 소개합니다. 분석 대상은 yes/no로 답하는 **결정 문제**입니다. 최단 거리처럼 값을 구하는 최적화 문제도 “길이 100 이하인 경로가 존재하는가?”로 바꿔 살펴볼 수 있습니다(PDF p. 20).
+20강은 지금까지 “알고리즘을 아는 문제”를 풀었다면, 이번에는 효율적인 풀이가 알려지지 않은 문제를 어떻게 설명할지 묻습니다. PDF pp. 10–13은 문제를 풀 수 있는지와 다항 시간에 풀 수 있는지를 나누고, 풀 수 없는 문제는 이번 강의에서 다루지 않는다고 명시합니다. 강의와 PDF p. 18은 상사가 어려운 문제를 시킨 상황을 예로 들어, 단순히 “못 풀겠습니다”가 아니라 문제의 난이도 분류를 근거로 보고하는 관점을 소개합니다. 분석 대상은 yes/no로 답하는 **결정 문제**입니다. 최단 거리처럼 값을 구하는 최적화 문제도 “길이 100 이하인 경로가 존재하는가?”로 바꿔 살펴볼 수 있습니다(PDF p. 20).
 
 - **P:** 결정 문제를 다항 시간에 해결할 수 있습니다.
 - **NP:** `yes` 답의 certificate가 주어졌을 때 다항 시간에 검증할 수 있습니다. `Non-Polynomial`의 약자가 아닙니다.
@@ -298,7 +300,7 @@ PDF pp. 22–23의 일반화된 Sudoku는 “답을 찾는 일”과 “채운 �
 
 환원 $$A\le_p B$$는 $$A$$의 입력을 다항 시간에 $$B$$의 입력으로 바꾸고, 두 입력의 yes/no 답을 같게 보존합니다(PDF p. 27). Hamiltonian Cycle을 TSP 결정 문제로 바꾸는 예에서는 기존 간선 비용을 `1`, 없는 간선 비용을 `∞`, 기준값을 $$K=n$$으로 둡니다(PDF pp. 28–29). 그러면 비용 $$n$$ 이하 cycle은 원래 간선만 써야 하므로 원래 그래프의 Hamiltonian cycle과 정확히 대응합니다. 이 예는 [17강의 TSP](#algo-lec-17)를 다시 사용하면서, **알려진 어려운 문제에서 새 문제로** 환원해야 새 문제의 어려움을 보일 수 있음을 설명합니다. 새 문제 $$B$$가 NP-hard임을 보이려면 알려진 NP-hard 문제 $$A$$를 $$A\le_p B$$ 방향으로 바꾸고, NP-complete라고 결론내리려면 $$B\in NP$$도 별도로 확인합니다(PDF pp. 31–33).
 
-시험 범위의 직접 강조는 더 좁습니다. 강연자는 시험에서는 이 분야의 “세계관 소개”를 알면 되고 깊은 내용은 관심이 있을 때 더 공부할 범위라고 안내했습니다. 따라서 핵심은 네 분류, 해결과 검증의 차이, 환원 방향입니다. Hamiltonian Cycle 환원과 SAT 계열은 이 분류가 왜 연결되는지 보여 주는 자료 범위의 예시입니다.
+NP-completeness도 기말 범위에 포함됩니다. 강사는 시험을 위해서는 이 분야의 큰 그림을 이해하는 것이 중요하다고 설명했습니다. 먼저 P·NP·NP-hard·NP-complete의 차이, 답을 찾는 일과 검증하는 일의 차이, 환원의 방향을 정리하세요. Hamiltonian Cycle과 SAT는 이 관계를 구체적으로 확인하는 예입니다(PDF pp. 27–33).
 
 <details markdown="block">
 <summary>NP-complete 관계와 Hamiltonian Cycle 환원</summary>
@@ -310,7 +312,7 @@ PDF pp. 22–23의 일반화된 Sudoku는 “답을 찾는 일”과 “채운 �
 
 <figure class="study-source-figure">
   <a href="{{ "/assets/pdfs/study/algorithms/lecture-20-np-completeness.pdf#page=29" | relative_url }}" target="_blank" rel="noopener"><img src="{{ "/assets/images/study/algorithms/source-figures/lecture-20-p29-ham-cycle-tsp-reduction.png" | relative_url }}" alt="Hamiltonian Cycle 그래프를 완전 가중 그래프로 바꾸어 TSP에 환원하는 원본 슬라이드" loading="lazy"></a>
-  <figcaption>Lecture 20, p. 29. 슬라이드는 <code>G</code>의 기존 간선에 비용 1, 새로 채운 빨간 간선에 <code>∞</code>를 둡니다. 본문처럼 새 간선 비용을 2로 두어도 같습니다. <code>K=n</code>일 때 새 간선을 하나라도 쓰면 순회 비용이 적어도 n+1이므로 탈락합니다. 따라서 비용 n 이하의 순회와 <code>G</code>의 Hamiltonian cycle이 정확히 대응합니다.</figcaption>
+  <figcaption>Lecture 20, p. 29. 슬라이드는 <code>G</code>의 기존 간선에 비용 1, 새로 채운 빨간 간선에 <code>∞</code>를 둡니다. <code>K=n</code>일 때 새 간선을 하나라도 쓰면 기준값을 넘으므로 탈락합니다. 따라서 비용 n 이하의 순회와 <code>G</code>의 Hamiltonian cycle이 정확히 대응합니다.</figcaption>
 </figure>
 
 </details>
